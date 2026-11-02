@@ -130,17 +130,26 @@ export const initWebMcp = async (searchJsonUrl: string) => {
                 'Content-type': 'application/json; charset=UTF-8',
               },
             });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const data: FeedbackResponse = await response.json();
 
-            if (data.pk && comment) {
-              await fetch(window.location.pathname, {
+            if (comment) {
+              if (!data.token)
+                throw new Error('Feedback response is missing a token');
+              const commentResponse = await fetch(window.location.pathname, {
                 method: 'POST',
-                body: JSON.stringify({ pk: data.pk, feedback_text: comment }),
+                body: JSON.stringify({
+                  token: data.token,
+                  feedback_text: comment,
+                }),
                 headers: {
                   'X-CSRFToken': String(getCsrfToken()),
                   'Content-type': 'application/json; charset=UTF-8',
                 },
               });
+              if (!commentResponse.ok) {
+                return `Feedback (${feedback}) submitted. Saving the comment failed (HTTP ${commentResponse.status}).`;
+              }
             }
 
             return `Feedback (${feedback}) submitted for this page.`;

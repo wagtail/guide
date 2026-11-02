@@ -9,9 +9,10 @@ import {
 import { handleFeedback } from '.';
 
 describe('handleFeedback', () => {
-  const fetchMock = vi.fn(async (_url: string, _options: { body: string }) => ({
-    json: async () => ({ pk: 1 }),
-  }));
+  const token = '9ab22050-b7d0-45a1-9ae0-d7e937c1b9a5';
+  const fetchMock = vi.fn(async (_url: string, _options: { body: string }) =>
+    Response.json({ token }),
+  );
 
   beforeEach(() => {
     fetchMock.mockClear();
@@ -96,8 +97,36 @@ describe('handleFeedback', () => {
     expect(document.activeElement).toBe(status);
     expect(status.isConnected).toBe(true);
     expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({
-      pk: 1,
+      token,
       feedback_text: 'Add a screenshot',
     });
+  });
+
+  it('keeps the comment and its focus when the update is rejected', async () => {
+    document.querySelector<HTMLButtonElement>('[data-happy-button]')!.click();
+    await vi.waitFor(() => {
+      expect(document.querySelector('[data-feedback-container]')).toBeNull();
+    });
+
+    const errorLog = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      fetchMock.mockResolvedValueOnce(new Response(null, { status: 404 }));
+      const comment = document.querySelector<HTMLTextAreaElement>(
+        '[data-feedback-text]',
+      )!;
+      comment.value = 'Add a screenshot';
+      const submit = document.querySelector<HTMLButtonElement>(
+        '[data-submit-button]',
+      )!;
+      submit.focus();
+      submit.click();
+
+      await vi.waitFor(() => expect(errorLog).toHaveBeenCalled());
+      expect(document.activeElement).toBe(submit);
+      expect(comment.isConnected).toBe(true);
+      expect(comment.value).toBe('Add a screenshot');
+    } finally {
+      errorLog.mockRestore();
+    }
   });
 });

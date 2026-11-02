@@ -1,7 +1,9 @@
 import json
+from uuid import UUID
 
 from bs4 import BeautifulSoup
-from django.http import HttpResponse
+from django.http import Http404, HttpResponseBadRequest, JsonResponse
+from django.shortcuts import get_object_or_404
 from django.utils.functional import cached_property
 from django.utils.html import format_html
 from django.utils.text import slugify
@@ -107,21 +109,35 @@ class ContentPage(MarkdownRouteMixin, Page):
         return context
 
     def serve(self, request, *args, **kwargs):
-        if request.method == "POST":
-            data = json.loads(request.body)
-            if "pk" in data:
-                feedback = Feedback.objects.get(pk=data["pk"])
-                feedback.feedback_text = data["feedback_text"]
-                feedback.save()
-                data = {"pk": feedback.pk}
-            else:
-                new_feedback = Feedback(
-                    feedback=data["feedback"],
-                    page=self,
-                )
-                new_feedback.save()
-                data = {"pk": new_feedback.pk}
-
-            return HttpResponse(json.dumps(data))
-        else:
+        if request.method != "POST":
             return super().serve(request, *args, **kwargs)
+
+        try:
+            data = json.loads(request.body)
+        except json.JSONDecodeError, UnicodeDecodeError:
+            return HttpResponseBadRequest()
+        if not isinstance(data, dict):
+            return HttpResponseBadRequest()
+
+        if "token" in data:
+            raw_token = data["token"]
+            if not isinstance(raw_token, str):
+                raise Http404
+            try:
+                token = UUID(raw_token)
+            except ValueError as error:
+                raise Http404 from error
+
+            feedback_text = data.get("feedback_text")
+            if not isinstance(feedback_text, str):
+                return HttpResponseBadRequest()
+            feedback = get_object_or_404(Feedback, token=token, page=self)
+            feedback.feedback_text = feedback_text
+            feedback.save(update_fields=["feedback_text"])
+        else:
+            vote = data.get("feedback")
+            if vote not in ("happy", "unhappy"):
+                return HttpResponseBadRequest()
+            feedback = Feedback.objects.create(feedback=vote, page=self)
+
+        return JsonResponse({"token": feedback.token})
