@@ -1,5 +1,3 @@
-from manifest_loader.templatetags.manifest import manifest
-
 """
 Schema.org JSON-LD describing the guide, its publisher and the software it documents.
 
@@ -50,7 +48,7 @@ SOFTWARE = {
 
 # Not Site.site_name: Google takes the name shown in results from here, and the
 # site name carries an emoji.
-WEBSITE_NAME = "Wagtail user guide"
+WEBSITE_NAME = "Wagtail Guide"
 WEBSITE_DESCRIPTION = (
     "Official user guide for Wagtail CMS: how to create, edit, publish and manage "
     "content in the Wagtail admin."
