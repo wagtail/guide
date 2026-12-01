@@ -5,13 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for taking the time to report an accessibility barrier. Reports like this help us make the guide work for everyone.
-
-        - You don't need to know which guideline or rule applies.
-        - You don't need to tell us anything about yourself, or why you use a particular technology.
-        - Screenshots and recordings are welcome, but entirely optional.
-
-        We will use your report to reproduce the barrier, fix it, and check for similar problems elsewhere in the guide.
+        Thank you for reporting an accessibility barrier. Describe the problem in your own words – screenshots and recordings are optional.
   - type: textarea
     id: barrier
     attributes:
