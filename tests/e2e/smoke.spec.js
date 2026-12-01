@@ -34,7 +34,12 @@ test('unknown page returns 404', async ({ request }) => {
   expect(response.status()).toBe(404);
 });
 
-test('dutch locale loads', async ({ page }) => {
-  const response = await page.goto('/nl/');
+test('french locale loads', async ({ page }) => {
+  const response = await page.goto('/fr/');
+  expect(response?.status()).toBe(200);
+});
+
+test('Brazilian Portuguese locale loads', async ({ page }) => {
+  const response = await page.goto('/pt-br/');
   expect(response?.status()).toBe(200);
 });
