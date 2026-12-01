@@ -1,3 +1,5 @@
+from manifest_loader.templatetags.manifest import manifest
+
 """
 Schema.org JSON-LD describing the guide, its publisher and the software it documents.
 
@@ -65,6 +67,7 @@ def build_graph(site, page=None, request=None):
             "@type": "WebSite",
             "@id": website_id,
             "name": WEBSITE_NAME,
+            "alternateName": "Wagtail user guide",
             "description": WEBSITE_DESCRIPTION,
             "url": f"{root_url}/",
             "publisher": {"@id": ORGANIZATION_ID},
@@ -73,12 +76,12 @@ def build_graph(site, page=None, request=None):
     ]
 
     if page is not None:
-        graph.extend(page_nodes(page, website_id, request))
+        graph.extend(page_nodes(page, website_id, root_url, request))
 
     return {"@context": "https://schema.org", "@graph": graph}
 
 
-def page_nodes(page, website_id, request=None):
+def page_nodes(page, website_id, root_url, request=None):
     is_article = isinstance(page, ContentPage)
     url = page.get_full_url(request)
     node = {
@@ -90,6 +93,7 @@ def page_nodes(page, website_id, request=None):
         "isPartOf": {"@id": website_id},
         "about": {"@id": SOFTWARE_ID},
         "publisher": {"@id": ORGANIZATION_ID},
+        "image": root_url + manifest("images/social-image.png"),
     }
     if is_article:
         node["author"] = {"@id": ORGANIZATION_ID}
