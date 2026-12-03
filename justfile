@@ -48,6 +48,11 @@ e2e-ui:
 e2e-report:
     npm run e2e:report
 
+# Regenerate the axe-core baseline of known accessibility violations.
+a11y-baseline:
+    npm run build
+    npm run e2e:a11y:update
+
 # Format the backend code with Ruff.
 format-backend:
     uv run ruff check . --fix

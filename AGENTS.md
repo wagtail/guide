@@ -9,7 +9,8 @@ Important context for AI coding agents working on this project.
 - `just lint`: Lint the project.
 - `just format`: Format project files.
 - `just test`: Run backend (Django) and frontend (Vitest) tests.
-- `just e2e`: Run end-to-end tests with Playwright (requires `just e2e-install` first; stop any dev server on :8000 before running).
+- `just e2e`: Run end-to-end tests with Playwright (requires `just e2e-install` first; stop any dev server on :8000 before running). Includes axe-core accessibility scans that fail on violations not in the `tests/e2e/axe-baseline.json` baseline.
+- `just a11y-baseline`: Regenerate the axe-core baseline of known accessibility violations (same requirements as `just e2e`).
 - `just translations`: Generate and compile translation strings.
 
 ## Setup & run commands

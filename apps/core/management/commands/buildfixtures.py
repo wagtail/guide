@@ -37,6 +37,7 @@ class Command(BaseCommand):
             ("fr", "French"),
             # Make sure languages with region code is handled correctly
             ("pt-br", "Portuguese (Brazil)"),
+            ("ar", "Arabic"),
         ]
         locales = [(code, name) for code, name in languages]
         for language_code, label in locales[1:]:
