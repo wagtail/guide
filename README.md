@@ -108,6 +108,7 @@ If you're a Python or Django developer, fork the repo and join us. You'll find a
 - Run linting (Ruff, Oxlint, Oxfmt, Stylelint) `just lint`
 - Run tests `just test`
 - Run end-to-end tests `just e2e` (first-time setup: `just e2e-install`)
+- The e2e run includes axe-core accessibility scans of the fixture site, in desktop and mobile viewports and in LTR and RTL locales: it fails on new violations and skips known ones recorded in the `tests/e2e/axe-baseline.json` baseline. After fixing or accepting violations, regenerate the baseline with `just a11y-baseline` and commit the change. The scans check the site's templates rather than editors' content, and are no substitute for manual testing.
 
 # Other Notes
 

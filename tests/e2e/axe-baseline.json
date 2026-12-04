@@ -1,0 +1,63 @@
+{
+  "comment": "Pre-existing axe-core violations. Only new ones fail CI. Regenerate with `npm run e2e:a11y:update` after intentional fixes.",
+  "pages": {
+    "/fr/": [],
+    "/en/search/?q=page": [
+      {
+        "rule": "html-has-lang",
+        "target": "html",
+        "impact": "serious",
+        "help": "<html> element must have a lang attribute",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright"
+      }
+    ],
+    "/en/test404/some-english-only-page/": [
+      {
+        "rule": "html-has-lang",
+        "target": "html",
+        "impact": "serious",
+        "help": "<html> element must have a lang attribute",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright"
+      }
+    ],
+    "/en/": [],
+    "/en/tutorial/getting-started/": [],
+    "/en/tutorial/": [],
+    "/en/how-to/": [],
+    "/en/how-to/add-a-user/": [],
+    "/en/explanation/": [],
+    "/en/ [mobile]": [],
+    "/en/how-to/ [mobile]": [],
+    "/en/tutorial/ [mobile]": [],
+    "/en/how-to/add-a-user/ [mobile]": [],
+    "/en/tutorial/getting-started/ [mobile]": [],
+    "/en/explanation/ [mobile]": [],
+    "/en/explanation/rich-text-vs-streamfield-blocks/": [],
+    "/en/reference/": [],
+    "/en/reference/glossary/": [],
+    "/en/explanation/rich-text-vs-streamfield-blocks/ [mobile]": [],
+    "/en/search/?q=page [mobile]": [
+      {
+        "rule": "html-has-lang",
+        "target": "html",
+        "impact": "serious",
+        "help": "<html> element must have a lang attribute",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright"
+      }
+    ],
+    "/en/reference/ [mobile]": [],
+    "/en/test404/some-english-only-page/ [mobile]": [
+      {
+        "rule": "html-has-lang",
+        "target": "html",
+        "impact": "serious",
+        "help": "<html> element must have a lang attribute",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright"
+      }
+    ],
+    "/fr/ [mobile]": [],
+    "/en/reference/glossary/ [mobile]": [],
+    "/ar/": [],
+    "/ar/ [mobile]": []
+  }
+}
