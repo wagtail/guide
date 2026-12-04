@@ -46,6 +46,8 @@ class TestStructuredData(TestCase):
 
         website = graph["website"]
         self.assertEqual(website["@type"], "WebSite")
+        self.assertEqual(website["name"], "Wagtail Guide")
+        self.assertEqual(website["alternateName"], "Wagtail user guide")
         self.assertTrue(website["description"])
         self.assertEqual(website["publisher"], {"@id": organization["@id"]})
 
@@ -62,6 +64,7 @@ class TestStructuredData(TestCase):
         self.assertEqual(webpage["url"], self.home.full_url)
         self.assertEqual(webpage["isPartOf"], {"@id": website["@id"]})
         self.assertEqual(webpage["about"], {"@id": software["@id"]})
+        self.assertTrue(webpage["image"].startswith("http"))
         self.assertNotIn("breadcrumb", webpage)
         self.assertNotIn("author", webpage)
 
@@ -90,6 +93,7 @@ class TestStructuredData(TestCase):
         self.assertEqual(article["url"], self.page.full_url)
         self.assertEqual(article["inLanguage"], "en")
         self.assertEqual(article["publisher"], {"@id": graph["organization"]["@id"]})
+        self.assertTrue(article["image"].startswith("http"))
         self.assertEqual(article["author"], {"@id": graph["organization"]["@id"]})
         self.assertIn("datePublished", article)
         self.assertIn("dateModified", article)
