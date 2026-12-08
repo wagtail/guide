@@ -3,6 +3,7 @@ from http import HTTPStatus
 
 from bs4 import BeautifulSoup
 from django.test import TestCase
+from manifest_loader.utils import manifest
 
 from apps.core.factories import ContentPageFactory, HomePageFactory, LocaleFactory
 
@@ -32,7 +33,11 @@ class TestStructuredData(TestCase):
             page.save_revision().publish()
 
     def test_homepage_identity(self):
-        graph = get_graph(self.client.get(self.home.url))
+        site = self.home.get_site()
+        site.site_name = "Wagtail user guide"
+        site.save(update_fields=["site_name"])
+        response = self.client.get(self.home.url)
+        graph = get_graph(response)
 
         organization = graph["organization"]
         self.assertEqual(organization["@type"], "Organization")
@@ -46,6 +51,8 @@ class TestStructuredData(TestCase):
 
         website = graph["website"]
         self.assertEqual(website["@type"], "WebSite")
+        self.assertEqual(website["name"], "Wagtail user guide")
+        self.assertEqual(website["alternateName"], "Wagtail Guide")
         self.assertTrue(website["description"])
         self.assertEqual(website["publisher"], {"@id": organization["@id"]})
 
@@ -62,6 +69,16 @@ class TestStructuredData(TestCase):
         self.assertEqual(webpage["url"], self.home.full_url)
         self.assertEqual(webpage["isPartOf"], {"@id": website["@id"]})
         self.assertEqual(webpage["about"], {"@id": software["@id"]})
+        image_url = site.root_url + manifest("images/social-image.png")
+        self.assertEqual(webpage["image"], image_url)
+        soup = BeautifulSoup(response.content, "html.parser")
+        self.assertEqual(
+            soup.find("meta", property="og:site_name")["content"], website["name"]
+        )
+        self.assertEqual(soup.find("meta", property="og:image")["content"], image_url)
+        self.assertEqual(
+            soup.find("meta", attrs={"name": "twitter:image"})["content"], image_url
+        )
         self.assertNotIn("breadcrumb", webpage)
         self.assertNotIn("author", webpage)
 
@@ -88,6 +105,10 @@ class TestStructuredData(TestCase):
         self.assertEqual(article["headline"], "Manage snippets")
         self.assertEqual(article["description"], "Create and edit snippets.")
         self.assertEqual(article["url"], self.page.full_url)
+        self.assertEqual(
+            article["image"],
+            self.page.get_site().root_url + manifest("images/social-image.png"),
+        )
         self.assertEqual(article["inLanguage"], "en")
         self.assertEqual(article["publisher"], {"@id": graph["organization"]["@id"]})
         self.assertEqual(article["author"], {"@id": graph["organization"]["@id"]})
