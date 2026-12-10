@@ -11,22 +11,23 @@ This project is a Wagtail site built on Django, managed with `uv` (Python) and `
 
 1. **Read the release notes and deprecations list** for the target Django version (docs.djangoproject.com release notes, especially the "Features removed" and "Miscellaneous" sections). Build a checklist of anything the project might use — settings, `Model.save()` signatures, `URLField` defaults, `DEFAULT_AUTO_FIELD`.
 2. **Bump the dependency** in `pyproject.toml` as a single new constraint range (for example `"django==6.1.*"` — this project pins a minor line, not `>=`). Bump related packages that must move together (for example `wagtail-localize` needed `>=1.13` for Django 6.0). Then `just backend` so `uv` resolves and installs.
-3. **Migrate settings to the built-in replacements.** For Django 6.0, this meant replacing the `django-csp` package with Django's built-in CSP support: remove `django-csp` from `pyproject.toml` and `INSTALLED_APPS`/middleware, and move the policies into the `SECURE_CSP` setting (dict form) in `apps/guide/settings/base.py`, with production-only overrides in `apps/guide/settings/production.py`. Also delete settings removed in the release (for example `SECURE_BROWSER_XSS_FILTER` was removed in Django 6.0 — Django now rejects unknown settings of that family).
-4. **Run the QA matrix** (below) before considering the upgrade done. `manage.py check` is what usually surfaces the real incompatibilities.
+3. **Migrate settings to the built-in replacements.** For Django 6.0, replace `django-csp` with Django's built-in CSP support: remove `django-csp` from `pyproject.toml` and `INSTALLED_APPS`, replace its middleware with `django.middleware.csp.ContentSecurityPolicyMiddleware`, and move the policies into the `SECURE_CSP` setting (dict form) in `apps/guide/settings/base.py`, with production-only overrides in `apps/guide/settings/production.py`. Audit the settings files for stale settings as well: `SECURE_BROWSER_XSS_FILTER` was removed in Django 4.0 and can remain silently ignored, so explicitly search for and delete obsolete settings rather than relying on system checks to detect them.
+4. **Run the QA matrix** (below) before considering the upgrade done. System checks do not replace the stale-setting audit or CSP response-header check.
 
 ## QA matrix
 
 Run all of these; every row must pass before you finish.
 
-| Check | Command | What it catches |
-|---|---|---|
-| Lint | `just lint` | Backend and frontend breakage |
-| Tests | `just test` | Backend (Django) + frontend (Vitest) regressions |
-| System checks | `DJANGO_SETTINGS_MODULE=apps.guide.settings.test uv run python manage.py check` | Removed settings, missing apps, invalid config |
-| Migrations drift | `DJANGO_SETTINGS_MODULE=apps.guide.settings.test uv run python manage.py makemigrations --check --dry-run` | Model/field behaviour changes (for example `URLField` scheme default) |
-| Deprecation warnings | `DJANGO_SETTINGS_MODULE=apps.guide.settings.test uv run python -Wa manage.py test` | Uses of APIs deprecated in the new version — clean these up now so the next upgrade is cheap |
-| Frontend build | `just frontend` | Template/asset pipeline unaffected |
-| Smoke run | `just run` plus clicking through a page and the Wagtail admin | Runtime-only breakage that checks miss |
+| Check                             | Command                                                                                                    | What it catches                                                                              |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Lint                              | `just lint`                                                                                                | Backend and frontend breakage                                                                |
+| Tests                             | `just test`                                                                                                | Backend (Django) + frontend (Vitest) regressions                                             |
+| System checks                     | `DJANGO_SETTINGS_MODULE=apps.guide.settings.test uv run python manage.py check`                            | Missing apps, invalid config                                                                 |
+| CSP response (when migrating CSP) | Run `just run`, then inspect a page response with `curl -I http://127.0.0.1:8000/` or browser devtools     | `Content-Security-Policy` is present and contains the intended directives                    |
+| Migrations drift                  | `DJANGO_SETTINGS_MODULE=apps.guide.settings.test uv run python manage.py makemigrations --check --dry-run` | Model/field behaviour changes (for example `URLField` scheme default)                        |
+| Deprecation warnings              | `DJANGO_SETTINGS_MODULE=apps.guide.settings.test uv run python -Wa manage.py test`                         | Uses of APIs deprecated in the new version — clean these up now so the next upgrade is cheap |
+| Frontend build                    | `just frontend`                                                                                            | Template/asset pipeline unaffected                                                           |
+| Smoke run                         | `just run` plus clicking through a page and the Wagtail admin                                              | Runtime-only breakage that checks miss                                                       |
 
 ## Known gotchas in this project
 

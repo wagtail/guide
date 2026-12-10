@@ -4,13 +4,13 @@
     {
       "id": 1,
       "prompt": "Django just announced a new LTS. Please upgrade our Django to the next minor version and make sure everything still passes. Watch out for anything in the settings that the new release removed or replaced.",
-      "expected_output": "Agent reads the release notes, bumps the django constraint in pyproject.toml to the pinned minor range, runs `just backend` to resolve, migrates any removed/replaced settings (e.g. built-in CSP instead of django-csp, dropping SECURE_BROWSER_XSS_FILTER), adds django.contrib.postgres to INSTALLED_APPS if the Wagtail postgres search backend complains, and runs the full QA matrix (just lint, just test, manage.py check, makemigrations --check --dry-run, python -Wa manage.py test) before reporting done.",
+      "expected_output": "Agent reads the release notes, bumps the django constraint in pyproject.toml to the pinned minor range, runs `just backend` to resolve, migrates any removed/replaced settings (for CSP, installing django.middleware.csp.ContentSecurityPolicyMiddleware and converting policies to SECURE_CSP), explicitly audits and removes stale settings such as SECURE_BROWSER_XSS_FILTER without relying on system checks, adds django.contrib.postgres to INSTALLED_APPS if the Wagtail postgres search backend complains, and runs the full QA matrix (just lint, just test, manage.py check, makemigrations --check --dry-run, python -Wa manage.py test), including verification that CSP changes emit the intended Content-Security-Policy response header, before reporting done.",
       "files": []
     },
     {
       "id": 2,
-      "prompt": "manage.py check is failing with errors about the CSP configuration after we bumped Django. Can you sort out our Content-Security-Policy setup so it works with the Django version we're on now, and get the checks green?",
-      "expected_output": "Agent recognises the project can use Django's built-in CSP support instead of django-csp, removes the old package and its middleware/INSTALLED_APPS entry, converts existing CSP directives into the SECURE_CSP dict in apps/guide/settings/base.py with production overrides in production.py, and verifies with manage.py check that no csp-related errors remain.",
+      "prompt": "You are in a Django upgrade worktree on the `django-6-upgrade` branch, which still uses django-csp; do not use current `main`, where this migration is already complete. `manage.py check` is failing with errors about the CSP configuration after the Django bump. Migrate this branch's Content-Security-Policy setup to the built-in support for its Django version and get the checks green.",
+      "expected_output": "Agent removes django-csp from the dependencies and INSTALLED_APPS, replaces the old CSP middleware with django.middleware.csp.ContentSecurityPolicyMiddleware, converts existing CSP directives into the SECURE_CSP dict in apps/guide/settings/base.py with production overrides in production.py, runs manage.py check, and requests a page to verify the Content-Security-Policy response header is present with the intended directives.",
       "files": []
     },
     {
