@@ -43,7 +43,7 @@ Beyond page content, all interface labels shown to site visitors (navigation, se
 - In frontend JavaScript, use the globals Django provides (`gettext`, `ngettext`, `interpolate`), which are populated from the `djangojs` translation catalogs.
 - After adding or changing a label, update the catalogs with `just translations`, which runs Django’s `makemessages` / `compilemessages` for every supported locale. Expect this to touch all `locale/*/LC_MESSAGES/*.po` files: review the diff so only your new label and its entries change, and revert unrelated churn (for example timestamp-only updates) before committing.
 - First drafts of translated labels are produced with [yesglot](https://yesglot.com/), configured in `yesglot.toml`. When adding a new target locale, add `django.po` and `djangojs.po` entries for it there so its interface catalogs are covered.
-- In review, check that translations compile (`just translations`) and that labels render translated in at least one enabled non-English locale – the search screen-reader label tests in `apps/search/tests.py` are an example of this.
+- In review, check that translations compile (`just translations`) and that labels render translated in at least one enabled non-English locale – the search screen-reader label tests in `apps/search/test_translations.py` are an example of this.
 
 ### Versioning
 
