@@ -154,6 +154,36 @@ Keep this special formatting to a minimum, when the noted information directly i
 - "Keep in mind that…"
 - "Note that…"
 
+## Choosing where content goes
+
+New content fits into one of the guide's existing sections — we don't invent new top-level categories. Use this table to decide, and to review whether a page is in the right place:
+
+| Ask: what does the reader need?                          | Section                                                 | Typical pages                                                                                                                                                                                                            |
+| -------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| To complete a task, step by step                         | **How-to** (`/en/how-to-guides/`)                       | "Manage pages" (`/en/how-to-guides/manage-pages/`), "Manage images" (`/en/how-to-guides/manage-images/`)                                                                                                                 |
+| To learn how something works or why it is the way it is  | **Concepts** (`/en/concepts/`, explanatory content)     | "Pages" (`/en/concepts/pages/`), "Reports" (`/en/concepts/reports/`), "Scheduled publishing" (`/en/concepts/scheduled-publishing/`)                                                                                      |
+| To look up a fact at a glance                            | **Reference** (`/en/reference/`)                        | "Account settings" (`/en/reference/account-settings/`), "Browser compatibility" (`/en/reference/browser-compatibility/`), "Content checks" (`/en/reference/content-checks/`), "Multi-site" (`/en/reference/multi-site/`) |
+| To learn the interface for the first time                | **Tutorial** / Getting started (`/en/getting-started/`) | "Overview" (`/en/getting-started/overview/`)                                                                                                                                                                             |
+| What changed in a Wagtail release                        | **Releases** (`/en/releases/`)                          | "New in Wagtail 8.0" (`/en/releases/new-in-wagtail-8-0/`)                                                                                                                                                                |
+| About the guide itself, the project, or ways to get help | **About** (`/en/about/`)                                | "About" (`/en/about/`)                                                                                                                                                                                                   |
+
+When in doubt, prefer the reader's goal over the feature name: a new UI feature usually starts as a How-to (or a Tutorial step for first-run features), with cross-links from Reference. Release notes link to those pages rather than duplicating them. The site uses one page type throughout — the difference between sections is editorial, not structural.
+
+### Review checklist for new and revised pages
+
+Dogfood the guide as you review. Check:
+
+- [ ] The page is in the right section per the table above (if not, move it or say why not).
+- [ ] Opening paragraph states what the reader will achieve or learn, before any steps.
+- [ ] Headings follow the heading rules (sentence case, verb-first for tasks, H1 once).
+- [ ] UI labels are bold, field/status values italic, navigation paths use **Settings > Workflows** style.
+- [ ] Steps work when followed in the default admin interface, as described — no stale UI references.
+- [ ] Links: key terms linked on first mention; developer-facing links framed for a non-developer audience.
+- [ ] Screenshots have long descriptive alt text and sit directly after the text describing them.
+- [ ] Notes/Warnings used sparingly and only where they impact task completion.
+- [ ] Terminology matches the canonical terms table; reader addressed as "you".
+- [ ] Cross-links added to/from related pages, and release-note features link to their new docs.
+
 ## Release notes guidance
 
 The "New in Wagtail X.Y" pages are derived from the [developer docs release notes](https://docs.wagtail.org/en/stable/releases/index.html), converted to make them more suitable for an audience of CMS users. Their content diverges from the rest of the style guide in a few respects. They’re intended to represent a "point in time", not a timeless record.
