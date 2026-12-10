@@ -46,6 +46,7 @@
     color: $color--light-grey;
     text-align: center;
     overflow-wrap: break-word;
+    overflow: visible;
 
     &::before {
       content: '';
@@ -54,6 +55,18 @@
       inset-inline-start: calc(50% - 6px);
       border: 6px solid transparent;
       border-bottom-color: $color--black;
+    }
+
+    &[data-placement='top'] {
+      margin: 0 0 ($gutter * 0.25);
+      transform: translate(-50%, -100%);
+
+      &::before {
+        top: 100%;
+        bottom: auto;
+        border-top-color: $color--black;
+        border-bottom-color: transparent;
+      }
     }
   }
 
