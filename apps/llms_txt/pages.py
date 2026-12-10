@@ -10,7 +10,7 @@ def get_root_page(site, localized):
         return site.root_page
     try:
         locale = Locale.objects.get_for_language(translation.get_language())
-    except Locale.DoesNotExist, LookupError:
+    except (Locale.DoesNotExist, LookupError):
         return None
     return site.root_page.get_translation_or_none(locale)
 
