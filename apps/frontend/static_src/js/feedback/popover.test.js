@@ -42,29 +42,83 @@ describe('feedback popovers', () => {
 
   afterEach(() => {
     document.body.innerHTML = '';
+    vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 
   it.each(['happy', 'unhappy'])(
     'shows and hides the %s popover on hover',
     (feedback) => {
+      vi.useFakeTimers();
       const trigger = document.querySelector(`[data-${feedback}-button]`);
       const popover = document.getElementById(`feedback-${feedback}-tooltip`);
 
       trigger.dispatchEvent(new Event('mouseenter'));
       expect(popover.showPopover).toHaveBeenCalledOnce();
       trigger.dispatchEvent(new Event('mouseleave'));
+      vi.advanceTimersByTime(200);
       expect(popover.hidePopover).toHaveBeenCalledOnce();
     },
   );
 
   it('shows the popover on focus and hides it on blur', () => {
+    vi.useFakeTimers();
     const trigger = document.querySelector('[data-happy-button]');
     const popover = document.getElementById('feedback-happy-tooltip');
 
     trigger.dispatchEvent(new Event('focus'));
     expect(popover.showPopover).toHaveBeenCalledOnce();
     trigger.dispatchEvent(new Event('blur'));
+    vi.advanceTimersByTime(200);
+    expect(popover.hidePopover).toHaveBeenCalledOnce();
+  });
+
+  it('allows the pointer to travel between the trigger and popover', () => {
+    vi.useFakeTimers();
+    const trigger = document.querySelector('[data-happy-button]');
+    const popover = document.getElementById('feedback-happy-tooltip');
+
+    trigger.dispatchEvent(new Event('mouseenter'));
+    trigger.dispatchEvent(new Event('mouseleave'));
+    vi.advanceTimersByTime(100);
+    popover.dispatchEvent(new Event('mouseenter'));
+    vi.advanceTimersByTime(200);
+    expect(popover.hidePopover).not.toHaveBeenCalled();
+
+    popover.dispatchEvent(new Event('mouseleave'));
+    vi.advanceTimersByTime(200);
+    expect(popover.hidePopover).toHaveBeenCalledOnce();
+  });
+
+  it('stays open when the pointer leaves a focused trigger', () => {
+    vi.useFakeTimers();
+    const trigger = document.querySelector('[data-happy-button]');
+    const popover = document.getElementById('feedback-happy-tooltip');
+
+    trigger.dispatchEvent(new Event('focus'));
+    trigger.dispatchEvent(new Event('mouseenter'));
+    trigger.dispatchEvent(new Event('mouseleave'));
+    vi.advanceTimersByTime(200);
+    expect(popover.hidePopover).not.toHaveBeenCalled();
+
+    trigger.dispatchEvent(new Event('blur'));
+    vi.advanceTimersByTime(200);
+    expect(popover.hidePopover).toHaveBeenCalledOnce();
+  });
+
+  it('stays open when a hovered trigger loses focus', () => {
+    vi.useFakeTimers();
+    const trigger = document.querySelector('[data-happy-button]');
+    const popover = document.getElementById('feedback-happy-tooltip');
+
+    trigger.dispatchEvent(new Event('mouseenter'));
+    trigger.dispatchEvent(new Event('focus'));
+    trigger.dispatchEvent(new Event('blur'));
+    vi.advanceTimersByTime(200);
+    expect(popover.hidePopover).not.toHaveBeenCalled();
+
+    trigger.dispatchEvent(new Event('mouseleave'));
+    vi.advanceTimersByTime(200);
     expect(popover.hidePopover).toHaveBeenCalledOnce();
   });
 

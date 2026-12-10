@@ -11,19 +11,77 @@ export const handleFeedback = () => {
       trigger.getAttribute('popovertarget'),
     );
 
-    tooltip.addEventListener('beforetoggle', (event) => {
-      if (event.newState !== 'open') return;
+    let triggerHovered = false;
+    let tooltipHovered = false;
+    let triggerFocused = false;
+    let hideTimeout;
+    const tooltipOffset =
+      parseFloat(window.getComputedStyle(tooltip).marginTop) || 0;
 
+    const positionTooltip = () => {
       const buttonRect = trigger.getBoundingClientRect();
+      const tooltipHeight = tooltip.getBoundingClientRect().height;
+      const placement =
+        buttonRect.bottom + tooltipOffset + tooltipHeight > window.innerHeight
+          ? 'top'
+          : 'bottom';
+
+      tooltip.dataset.placement = placement;
       tooltip.style.left = `${
         buttonRect.left + buttonRect.width / 2 + window.scrollX
       }px`;
-      tooltip.style.top = `${buttonRect.bottom + window.scrollY}px`;
+      tooltip.style.top = `${
+        (placement === 'top' ? buttonRect.top : buttonRect.bottom) +
+        window.scrollY
+      }px`;
+    };
+
+    const cancelHide = () => window.clearTimeout(hideTimeout);
+    const scheduleHide = () => {
+      cancelHide();
+      hideTimeout = window.setTimeout(() => {
+        if (!triggerHovered && !tooltipHovered && !triggerFocused) {
+          tooltip.hidePopover();
+        }
+      }, 200);
+    };
+    const showTooltip = () => {
+      cancelHide();
+      tooltip.showPopover();
+    };
+
+    tooltip.addEventListener('beforetoggle', (event) => {
+      if (event.newState !== 'open') return;
+
+      positionTooltip();
+      // Popover dimensions are only available once it has been displayed.
+      window.requestAnimationFrame(positionTooltip);
     });
-    trigger.addEventListener('mouseenter', () => tooltip.showPopover());
-    trigger.addEventListener('mouseleave', () => tooltip.hidePopover());
-    trigger.addEventListener('focus', () => tooltip.showPopover());
-    trigger.addEventListener('blur', () => tooltip.hidePopover());
+    window.addEventListener('resize', positionTooltip);
+    trigger.addEventListener('mouseenter', () => {
+      triggerHovered = true;
+      showTooltip();
+    });
+    trigger.addEventListener('mouseleave', () => {
+      triggerHovered = false;
+      scheduleHide();
+    });
+    tooltip.addEventListener('mouseenter', () => {
+      tooltipHovered = true;
+      showTooltip();
+    });
+    tooltip.addEventListener('mouseleave', () => {
+      tooltipHovered = false;
+      scheduleHide();
+    });
+    trigger.addEventListener('focus', () => {
+      triggerFocused = true;
+      showTooltip();
+    });
+    trigger.addEventListener('blur', () => {
+      triggerFocused = false;
+      scheduleHide();
+    });
   });
 
   const happyButton = document.querySelector('[data-happy-button]');
