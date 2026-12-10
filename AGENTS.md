@@ -48,6 +48,19 @@ Defined in `ruff.toml`, `vite.config.ts` (Oxlint and Oxfmt), `stylelint.config.m
 - **SCSS/CSS**: `stylelint` with `@wagtail/stylelint-config-wagtail` (strict color values)
 - **Tests**: Python modules named `test_*.py`, classes named `Test*`, methods named `test_*`. JavaScript tests use Vitest (`vp test`), in `*.test.js` files next to the code
 
+## Accessibility
+
+Target WCAG 2.2 AA (see `ACCESSIBILITY.md`). When changing templates, SCSS or JS:
+
+- **Structure**: use semantic headings in order (one `h1` per page, no skipped levels) and landmark elements (`header`, `nav`, `main`, `footer`) rather than styled `div`s.
+- **Accessible names**: every interactive control needs a programmatic name — visible text, `aria-label`, or `aria-labelledby`. Icons/buttons with no text must not rely on `placeholder` or `title`.
+- **Keyboard & focus**: everything reachable by mouse must be reachable by keyboard, in DOM order; keep a visible `:focus-visible` style in SCSS; use `<button>`/`<a href>` (not click handlers on `div`s); for dialogs/menus keep focus trapped and `Esc` to close.
+- **Live updates**: content that changes without a page load (search results, form status) needs `aria-live="polite"` / `role="status"`; never inject updates into an element that already has focus.
+- **RTL**: the site renders `dir="rtl"` for Arabic (`LANGUAGE_BIDI` in `apps/core/templates/base.html`). Use logical CSS properties (`margin-inline-start`, not `margin-left`), avoid `transform`-based mirroring, and test with `/ar/`.
+- **axe baseline**: `just e2e` runs axe-core on key pages (desktop + mobile viewports) and fails on violations not in `tests/e2e/axe-baseline.json`. New violations fail CI — fix them; only regenerate the baseline via `just a11y-baseline` when a violation is intentional or a pre-existing issue is being tracked, and say so in the PR.
+
+See `tests/e2e/accessibility.spec.js` for the scanned pages and `a11y-baseline.js` for how violations are compared.
+
 ## Commit & pull request guidelines
 
 - Be concise and to the point. Explain rationales that aren’t obvious.
