@@ -6,6 +6,7 @@ from wagtail.contrib.routable_page.models import RoutablePageMixin, route
 from wagtail.models import Site
 
 from .negotiation import MARKDOWN_CONTENT_TYPE
+from .pages import get_index_pages, get_llms_txt_url
 
 
 def estimate_tokens(content):
@@ -40,6 +41,9 @@ class MarkdownRouteMixin(RoutablePageMixin):
         Purge the markdown route along with the page, when the page changes.
         """
         return super().get_cached_paths() + ["/markdown/"]
+
+    def get_llms_txt_url(self):
+        return get_llms_txt_url(self.locale.language_code)
 
     def to_markdown(self, request=None, frontmatter=False):
         """
@@ -97,17 +101,10 @@ class MarkdownRouteMixin(RoutablePageMixin):
         discover the rest of the site without fetching llms.txt first.
         """
         site = Site.find_for_request(request)
-        pages = (
-            site.root_page.get_descendants(inclusive=True)
-            .live()
-            .public()
-            .exclude(pk=self.pk)
-            .order_by("path")
-        )
-        # Fetch specific page models last: `exclude()` and a `Site.root_page`
-        # that is the base Page (as when a site object is cached in memory)
-        # both yield pages without their subclass methods.
-        return pages.specific()
+        if site is None:
+            return []
+        pages = get_index_pages(site, request, self.locale.language_code)
+        return [page for page in pages if page.pk != self.pk]
 
     def markdown_response(self, request):
         content = self.to_markdown_from_html(request)

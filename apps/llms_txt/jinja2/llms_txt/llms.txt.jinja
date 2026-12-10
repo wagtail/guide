@@ -1,6 +1,5 @@
-{%- set current_site = wagtail_site() -%}
-{%- set root_url = current_site.root_url -%}
-{%- set root_page = current_site.root_page -%}
+{%- set root_url = site.root_url -%}
+{%- set root_page = pages[0] -%}
 
 # {{ root_page.title }}
 

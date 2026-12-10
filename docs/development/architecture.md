@@ -101,7 +101,7 @@ Template fragments and `llms.txt` output are stored in Django’s cache: Redis i
 
 The site serves its content to AI agents in several ways:
 
-- `/llms.txt`: an index of the guide’s pages (`apps/llms_txt/views.py`).
+- `/llms.txt` and `/en/llms.txt`: the English index. Other language prefixes, such as `/fr/llms.txt`, list live, public pages with Markdown URLs in the corresponding translation. The indexes are cached per site and language (`apps/llms_txt/views.py`).
 - Markdown for every page, converted from the page’s HTML (`MarkdownRouteMixin` in `apps/llms_txt/mixins.py`). Add `/markdown/` to a page’s URL, or request the page with an `Accept: text/markdown` header. Elements with a `data-markdown-ignore` attribute are left out.
 - An agent skill, under `/.well-known/agent-skills/`.
 - The [MCP server](mcp.md) at `/mcp`, and [WebMCP](https://webmachinelearning.github.io/webmcp/) tools registered in the browser (`apps/frontend/static_src/js/webmcp`).

@@ -124,7 +124,7 @@ Use the keyboard only for the scenarios that happen on the site, to check focus 
 
 1. In the CMS, change the title of a page that shows in the header menu, and publish it.
 2. On the site, go to a different page. The header menu should show the new title.
-3. Go to `/llms.txt`. It should show the new title too.
+3. Go to `/llms.txt` for English or the corresponding language index for a translation, such as `/fr/llms.txt`. It should show the new title too.
 4. Change the title back and publish.
 
 ### Formats for agents
@@ -139,8 +139,10 @@ curl -s -D - -o /dev/null -H 'Accept: text/markdown' http://localhost:8000/en/ho
 curl -s http://localhost:8000/en/how-to/markdown/
 # The same page as HTML, for browsers and clients with no preference.
 curl -s -D - -o /dev/null -H 'Accept: */*' http://localhost:8000/en/how-to/
-# Index and full copy of the content.
+# English index, also available at /en/llms.txt.
 curl -s http://localhost:8000/llms.txt
+# French index. Expect links to French Markdown pages.
+curl -s http://localhost:8000/fr/llms.txt
 # Discovery files.
 curl -s http://localhost:8000/.well-known/api-catalog
 curl -s http://localhost:8000/.well-known/agent-skills/index.json

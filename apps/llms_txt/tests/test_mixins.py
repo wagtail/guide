@@ -4,7 +4,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from wagtail.models import Site
 
-from apps.core.factories import ContentPageFactory, HomePageFactory
+from apps.core.factories import ContentPageFactory, HomePageFactory, LocaleFactory
 
 
 class TestMarkdownRouteMixin(TestCase):
@@ -342,6 +342,22 @@ class TestMarkdownFromHtml(TestCase):
             and self.page_link(self.section) not in line
         ]
         self.assertEqual(self.sitemap_lines(markdown), expected)
+
+    def test_translated_page_links_to_its_documentation_index(self):
+        home = self.home_page.copy_for_translation(LocaleFactory(language_code="fr"))
+        home.save_revision().publish()
+        section = self.section.copy_for_translation(home.locale)
+        section.save_revision().publish()
+        child = self.child.copy_for_translation(home.locale)
+        child.save_revision().publish()
+
+        markdown = self.get_markdown(section)
+        root_url = Site.objects.get(is_default_site=True).root_url
+
+        self.assertIn(f"{root_url}/fr/llms.txt", markdown)
+        self.assertIn(self.page_link(child), markdown)
+        self.assertNotIn(self.page_link(self.child), markdown)
+        self.assertContains(self.client.get(section.url), 'href="/fr/llms.txt"')
 
     def test_homepage_sitemap_lists_every_page_but_itself(self):
         markdown = self.get_markdown(self.home_page)
