@@ -35,6 +35,16 @@ The guide supports right-to-left languages, like Arabic and Hebrew. All layout a
 
 If you're unsure whether something should mirror or stay fixed, start a thread in [GitHub Discussions](https://github.com/wagtail/guide/discussions) or the #editor-guide channel of the [Wagtail Slack workspace](https://github.com/wagtail/wagtail/wiki/Slack).
 
+### Interface translations
+
+Beyond page content, all interface labels shown to site visitors (navigation, search, feedback prompts, theme toggle and similar) must be translatable too.
+
+- In Django templates, wrap every visitor-facing label in `{% trans %}` (or `{% blocktrans %}` where variables are needed). Labels hardcoded in templates or Python code are a bug.
+- In frontend JavaScript, use the globals Django provides (`gettext`, `ngettext`, `interpolate`), which are populated from the `djangojs` translation catalogs.
+- After adding or changing a label, update the catalogs with `just translations`, which runs Django’s `makemessages` / `compilemessages` for every supported locale. Expect this to touch all `locale/*/LC_MESSAGES/*.po` files: review the diff so only your new label and its entries change, and revert unrelated churn (for example timestamp-only updates) before committing.
+- First drafts of translated labels are produced with [yesglot](https://yesglot.com/), configured in `yesglot.toml`. When adding a new target locale, add `django.po` and `djangojs.po` entries for it there so its interface catalogs are covered.
+- In review, check that translations compile (`just translations`) and that labels render translated in at least one enabled non-English locale – the search screen-reader label tests in `apps/search/test_translations.py` are an example of this.
+
 ### Versioning
 
 The guide documents the current state of Wagtail, and we keep a single copy of the content per language. Versions are handled inside page content rather than with separate page trees, locales or collections. There is one page per topic per locale, and it describes how Wagtail behaves in the release the guide targets, annotated with the version in which each capability was added, changed or removed.

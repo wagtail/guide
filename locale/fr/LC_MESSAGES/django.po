@@ -91,7 +91,7 @@ msgid "Mobile menu toggle"
 msgstr ""
 
 msgid "Search"
-msgstr ""
+msgstr "Rechercher"
 
 msgid "Skip to main content"
 msgstr ""
