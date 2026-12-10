@@ -27,10 +27,11 @@ class TestSearchTranslation(TestCase):
 
     def test_search_label_is_translated_in_arabic(self):
         with translation.override("ar"):
+            expected_label = translation.gettext("Search")
             response = self.client.get("/ar/search/", {"query": "wagtail"})
 
-        self.assertEqual(response.status_code, 200)
-        # The Arabic translation must not fall back to the English source.
-        self.assertNotContains(
-            response, '<label for="search" class="u-sr-only">Search</label>'
+        self.assertNotEqual(expected_label, "Search")
+        self.assertContains(
+            response,
+            f'<label for="search" class="u-sr-only">{expected_label}</label>',
         )
