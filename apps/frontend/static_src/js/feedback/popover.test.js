@@ -1,0 +1,97 @@
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vite-plus/test';
+import { handleFeedback } from '.';
+
+describe('feedback popovers', () => {
+  let fetchMock;
+
+  beforeEach(() => {
+    vi.stubGlobal('gettext', (text) => text);
+    fetchMock = vi.fn(async () => ({ json: async () => ({ pk: 7 }) }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    document.body.innerHTML = `
+      <div class="feedback">
+        <input type="hidden" name="csrfmiddlewaretoken" value="test-csrf-token">
+        <div data-feedback-container>
+          <button data-feedback-tooltip-target popovertarget="feedback-happy-tooltip" popovertargetaction="show" aria-describedby="feedback-happy-tooltip" data-happy-button aria-label="Happy"></button>
+          <div id="feedback-happy-tooltip" popover="auto" role="tooltip">This page was helpful</div>
+          <button data-feedback-tooltip-target popovertarget="feedback-unhappy-tooltip" popovertargetaction="show" aria-describedby="feedback-unhappy-tooltip" data-unhappy-button aria-label="Unhappy"></button>
+          <div id="feedback-unhappy-tooltip" popover="auto" role="tooltip">This page could be improved</div>
+        </div>
+        <div data-additional-feedback-container>
+          <textarea data-feedback-text></textarea>
+          <button data-submit-button>Submit</button>
+        </div>
+      </div>
+    `;
+
+    for (const popover of document.querySelectorAll('[popover]')) {
+      popover.showPopover = vi.fn();
+      popover.hidePopover = vi.fn();
+    }
+
+    handleFeedback();
+  });
+
+  afterEach(() => {
+    document.body.innerHTML = '';
+    vi.unstubAllGlobals();
+  });
+
+  it.each(['happy', 'unhappy'])(
+    'shows and hides the %s popover on hover',
+    (feedback) => {
+      const trigger = document.querySelector(`[data-${feedback}-button]`);
+      const popover = document.getElementById(`feedback-${feedback}-tooltip`);
+
+      trigger.dispatchEvent(new Event('mouseenter'));
+      expect(popover.showPopover).toHaveBeenCalledOnce();
+      trigger.dispatchEvent(new Event('mouseleave'));
+      expect(popover.hidePopover).toHaveBeenCalledOnce();
+    },
+  );
+
+  it('shows the popover on focus and hides it on blur', () => {
+    const trigger = document.querySelector('[data-happy-button]');
+    const popover = document.getElementById('feedback-happy-tooltip');
+
+    trigger.dispatchEvent(new Event('focus'));
+    expect(popover.showPopover).toHaveBeenCalledOnce();
+    trigger.dispatchEvent(new Event('blur'));
+    expect(popover.hidePopover).toHaveBeenCalledOnce();
+  });
+
+  it('retains feedback and comment submission', async () => {
+    document.querySelector('[data-happy-button]').click();
+
+    await vi.waitFor(() => {
+      expect(document.querySelector('[data-happy-button]')).toBeNull();
+    });
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+      feedback: 'happy',
+    });
+    expect(
+      document.querySelector('[data-feedback-container]').textContent,
+    ).toBe('Thanks for your feedback!');
+    expect(document.getElementById('feedback-happy-tooltip')).toBeNull();
+
+    document.querySelector('[data-feedback-text]').value = 'Add an example';
+    const submit = document.querySelector('[data-submit-button]');
+    submit.click();
+
+    await vi.waitFor(() => {
+      expect(submit.isConnected).toBe(false);
+    });
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({
+      pk: 7,
+      feedback_text: 'Add an example',
+    });
+  });
+});

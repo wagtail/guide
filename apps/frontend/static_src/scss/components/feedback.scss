@@ -32,6 +32,31 @@
     width: $tap-target-size;
   }
 
+  &__tooltip {
+    position: absolute;
+    inset: auto;
+    width: max-content;
+    max-width: 200px;
+    margin: ($gutter * 0.25) 0 0;
+    padding: ($gutter * 0.2) ($gutter * 0.4);
+    transform: translateX(-50%);
+    border: 0;
+    border-radius: $border-radius--m;
+    background-color: $color--black;
+    color: $color--light-grey;
+    text-align: center;
+    overflow-wrap: break-word;
+
+    &::before {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      inset-inline-start: calc(50% - 6px);
+      border: 6px solid transparent;
+      border-bottom-color: $color--black;
+    }
+  }
+
   &__form {
     visibility: hidden;
     opacity: 0;

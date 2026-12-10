@@ -1,18 +1,30 @@
 /* global gettext */
-import { Tooltip } from 'bootstrap';
 import { getCsrfToken } from '../csrf-token';
 
-/**
- * Code to enable tooltip according to
- * https://getbootstrap.com/docs/5.2/components/tooltips/#enable-tooltips
- */
 export const handleFeedback = () => {
-  const tooltipTriggerList = document.querySelectorAll(
-    '[data-bs-toggle="tooltip"]',
+  const tooltipTriggers = document.querySelectorAll(
+    '[data-feedback-tooltip-target]',
   );
-  const tooltipList = [...tooltipTriggerList].map(
-    (tooltipTriggerEl) => new Tooltip(tooltipTriggerEl),
-  );
+
+  tooltipTriggers.forEach((trigger) => {
+    const tooltip = document.getElementById(
+      trigger.getAttribute('popovertarget'),
+    );
+
+    tooltip.addEventListener('beforetoggle', (event) => {
+      if (event.newState !== 'open') return;
+
+      const buttonRect = trigger.getBoundingClientRect();
+      tooltip.style.left = `${
+        buttonRect.left + buttonRect.width / 2 + window.scrollX
+      }px`;
+      tooltip.style.top = `${buttonRect.bottom + window.scrollY}px`;
+    });
+    trigger.addEventListener('mouseenter', () => tooltip.showPopover());
+    trigger.addEventListener('mouseleave', () => tooltip.hidePopover());
+    trigger.addEventListener('focus', () => tooltip.showPopover());
+    trigger.addEventListener('blur', () => tooltip.hidePopover());
+  });
 
   const happyButton = document.querySelector('[data-happy-button]');
   const unhappyButton = document.querySelector('[data-unhappy-button]');
@@ -38,9 +50,6 @@ export const handleFeedback = () => {
         },
       });
       const data = await res.json();
-      tooltipList.forEach((tooltip) => {
-        tooltip.dispose();
-      });
       feedbackContainer.innerHTML = `<span dir="auto">${gettext(
         'Thanks for your feedback!',
       )}</span>`;
