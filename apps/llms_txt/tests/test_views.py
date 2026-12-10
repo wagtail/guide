@@ -9,7 +9,7 @@ from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from wagtail.models import Site
 
-from apps.core.factories import ContentPageFactory, HomePageFactory
+from apps.core.factories import ContentPageFactory, HomePageFactory, LocaleFactory
 from apps.llms_txt.views import (
     LLMS_FULL_TXT_TEMPLATE,
     LLMS_TXT_TEMPLATE,
@@ -23,9 +23,25 @@ class TestLLMsTxtViews(TestCase):
         self.home_page = HomePageFactory()
         self.content_page = ContentPageFactory(parent=self.home_page)
         self.site = Site.objects.get(is_default_site=True)
+        cache.clear()
 
-    def cache_key(self, template_name):
-        return get_cache_key(self.site.pk, template_name)
+    def cache_key(self, template_name, locale_code="en"):
+        return get_cache_key(self.site.pk, locale_code, template_name)
+
+    def create_translation(self, language_code, title):
+        locale = LocaleFactory(language_code=language_code)
+        home = self.home_page.copy_for_translation(locale)
+        home.title = title
+        home.save()
+        home.save_revision().publish()
+        page = self.content_page.copy_for_translation(locale)
+        page.title = f"{title} page"
+        page.slug = f"page-{language_code}"
+        page.save()
+        page.save_revision().publish()
+        home.refresh_from_db()
+        page.refresh_from_db()
+        return home, page
 
     def test_llms_txt_renders_pages(self):
         response = self.client.get("/llms.txt")
@@ -46,6 +62,101 @@ class TestLLMsTxtViews(TestCase):
         for name in ("llms_full_txt", "agent_skill", "agent_skills_index", "mcp"):
             with self.subTest(name=name):
                 self.assertContains(response, f"]({root_url}{reverse(name)})")
+
+    def test_english_localized_files_match_root(self):
+        for path in ("/llms.txt", "/llms-full.txt"):
+            with self.subTest(path=path):
+                root_response = self.client.get(path)
+                localized_response = self.client.get(f"/en{path}")
+                self.assertEqual(root_response.status_code, 200)
+                self.assertEqual(localized_response.status_code, 200)
+                self.assertEqual(root_response.content, localized_response.content)
+
+    def test_localized_llms_files_use_translated_trees(self):
+        for language_code, title in (("fr", "Guide français"), ("ar", "دليل Wagtail")):
+            home, page = self.create_translation(language_code, title)
+            with self.subTest(language_code=language_code, template="index"):
+                response = self.client.get(f"/{language_code}/llms.txt")
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, f"# {home.title}")
+                self.assertContains(
+                    response,
+                    f"]({page.full_url}{page.reverse_subpage('markdown')})",
+                )
+                self.assertContains(
+                    response,
+                    f"]({self.site.root_url}/{language_code}/llms-full.txt)",
+                )
+                self.assertNotContains(response, self.content_page.title)
+            with self.subTest(language_code=language_code, template="full"):
+                response = self.client.get(f"/{language_code}/llms-full.txt")
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, f"# {home.title}")
+                self.assertContains(response, page.title)
+                self.assertContains(response, f"Page URL: {page.full_url}")
+                self.assertNotContains(response, self.content_page.title)
+
+    def test_localized_caches_are_isolated(self):
+        translations = {"fr": "Guide français", "ar": "دليل Wagtail"}
+        for language_code, title in translations.items():
+            self.create_translation(language_code, title)
+
+        for filename, template_name in (
+            ("llms.txt", LLMS_TXT_TEMPLATE),
+            ("llms-full.txt", LLMS_FULL_TXT_TEMPLATE),
+        ):
+            for language_code, title in {
+                "en": self.home_page.title,
+                **translations,
+            }.items():
+                path = (
+                    f"/{filename}"
+                    if language_code == "en"
+                    else f"/{language_code}/{filename}"
+                )
+                response = self.client.get(path)
+                cached = cache.get(self.cache_key(template_name, language_code))
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.content.decode(), cached)
+                self.assertIn(title, cached)
+
+            cached_values = [
+                cache.get(self.cache_key(template_name, language_code))
+                for language_code in ("en", "fr", "ar")
+            ]
+            self.assertEqual(len(set(cached_values)), 3)
+
+    def test_missing_translation_returns_404(self):
+        for path in ("/de/llms.txt", "/de/llms-full.txt"):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 404)
+
+    def test_unroutable_translated_page_is_omitted(self):
+        home, page = self.create_translation("fr", "Guide français")
+        type(page).objects.filter(pk=page.pk).update(url_path="/orphan/")
+        page.refresh_from_db()
+        self.assertIsNone(page.full_url)
+
+        for path in ("/fr/llms.txt", "/fr/llms-full.txt"):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, home.title)
+                self.assertNotContains(response, page.title)
+                self.assertNotContains(response, "Page URL: None")
+                self.assertNotContains(response, "](None")
+
+    def test_unroutable_translated_root_returns_404(self):
+        home, _ = self.create_translation("fr", "Guide français")
+        type(home).objects.filter(pk=home.pk).update(url_path="/orphan/")
+        home.refresh_from_db()
+        self.assertIsNone(home.full_url)
+
+        for path in ("/fr/llms.txt", "/fr/llms-full.txt"):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 404)
 
     def test_llms_txt_h2_sections_are_link_lists(self):
         # The llms.txt spec reserves H2 sections for link lists.
@@ -195,17 +306,24 @@ class TestLLMsTxtViews(TestCase):
         self.assertIn(b"cached content", response.content)
 
     def test_publish_invalidates_cache(self):
+        _, fr_page = self.create_translation("fr", "Guide français")
         self.client.get("/llms-full.txt")
-        self.content_page.save_revision().publish()
+        self.client.get("/fr/llms-full.txt")
+        fr_page.save_revision().publish()
 
         self.assertIsNone(cache.get(self.cache_key(LLMS_FULL_TXT_TEMPLATE)))
+        self.assertIsNone(cache.get(self.cache_key(LLMS_FULL_TXT_TEMPLATE, "fr")))
         self.assertIsNone(cache.get(self.cache_key(LLMS_TXT_TEMPLATE)))
+        self.assertIsNone(cache.get(self.cache_key(LLMS_TXT_TEMPLATE, "fr")))
 
     def test_unpublish_invalidates_cache(self):
+        _, fr_page = self.create_translation("fr", "Guide français")
         self.client.get("/llms.txt")
-        self.content_page.unpublish()
+        self.client.get("/fr/llms.txt")
+        fr_page.unpublish()
 
         self.assertIsNone(cache.get(self.cache_key(LLMS_TXT_TEMPLATE)))
+        self.assertIsNone(cache.get(self.cache_key(LLMS_TXT_TEMPLATE, "fr")))
 
     def test_delete_invalidates_cache(self):
         self.client.get("/llms.txt")
@@ -214,8 +332,11 @@ class TestLLMsTxtViews(TestCase):
         self.assertIsNone(cache.get(self.cache_key(LLMS_TXT_TEMPLATE)))
 
     def test_move_invalidates_cache(self):
-        second_page = ContentPageFactory(parent=self.home_page, title="Second page")
+        fr_home, fr_page = self.create_translation("fr", "Guide français")
+        second_page = ContentPageFactory(parent=fr_home, title="Second French page")
         self.client.get("/llms.txt")
-        self.content_page.move(second_page, pos="right")
+        self.client.get("/fr/llms.txt")
+        fr_page.move(second_page, pos="right")
 
         self.assertIsNone(cache.get(self.cache_key(LLMS_TXT_TEMPLATE)))
+        self.assertIsNone(cache.get(self.cache_key(LLMS_TXT_TEMPLATE, "fr")))

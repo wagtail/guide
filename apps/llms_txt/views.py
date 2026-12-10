@@ -1,11 +1,15 @@
 import hashlib
 
+from django.conf import settings
 from django.core.cache import cache
-from django.http import HttpResponse, JsonResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.template import loader
+from django.utils import translation
 from django.views.decorators.cache import cache_control
 from wagtail.contrib.sitemaps import Sitemap
 from wagtail.models import Site
+
+from apps.llms_txt.pages import get_llms_url, get_pages, get_root_page
 
 SKILL_NAME = "wagtail-guide-support"
 SKILL_DESCRIPTION = (
@@ -30,41 +34,45 @@ LLMS_FULL_TXT_TEMPLATE = "llms_txt/llms-full.txt.jinja"
 CACHE_TIMEOUT = 60 * 60 * 24  # 24 hours.
 
 
-def get_cache_key(site_pk, template_name):
-    return f"llms_txt:{site_pk}:{template_name}"
+def get_cache_key(site_pk, locale_code, template_name):
+    return f"llms_txt:{site_pk}:{locale_code}:{template_name}"
 
 
 def invalidate_cache():
-    """Drop cached llms.txt content for all sites."""
+    """Drop cached llms.txt content for all sites and locales."""
     site_pks = Site.objects.values_list("pk", flat=True)
     for site_pk in site_pks:
-        for template_name in (LLMS_TXT_TEMPLATE, LLMS_FULL_TXT_TEMPLATE):
-            cache.delete(get_cache_key(site_pk, template_name))
+        for locale_code, _ in settings.LANGUAGES:
+            for template_name in (LLMS_TXT_TEMPLATE, LLMS_FULL_TXT_TEMPLATE):
+                cache.delete(get_cache_key(site_pk, locale_code, template_name))
 
 
-def _get_pages(site, defer_streamfields):
-    """Same pages as Sitemap.items(), with optional StreamField deferral.
-
-    llms-full.txt renders every page body, so deferring StreamFields there
-    would fetch each body with its own query.
-    """
-    pages = (
-        site.root_page.get_descendants(inclusive=True).live().public().order_by("path")
-    )
-    if defer_streamfields:
-        pages = pages.defer_streamfields()
-    return pages.specific()
-
-
-def _render_llms_txt(request, template_name, defer_streamfields=True):
+def _render_llms_txt(request, template_name, localized, defer_streamfields=True):
     # Same site resolution as Sitemap.items(), so the cache key is in sync
     # with the pages being rendered.
     site = Sitemap(request).get_wagtail_site()
-    key = get_cache_key(site.pk, template_name)
+    locale_code = (
+        translation.get_language() if localized else site.root_page.locale.language_code
+    )
+    root_page = get_root_page(site, localized)
+    if (
+        root_page is None
+        or not root_page.live
+        or root_page.get_full_url(request) is None
+    ):
+        raise Http404("No llms file is available for this locale")
+    root_page = root_page.specific
+
+    key = get_cache_key(site.pk, locale_code, template_name)
     content = cache.get(key)
     if content is None:
+        pages = get_pages(root_page, request, defer_streamfields)
+        if not pages or pages[0].pk != root_page.pk:
+            raise Http404("No public llms pages are available for this locale")
         context = {
-            "pages": _get_pages(site, defer_streamfields),
+            "root_page": root_page,
+            "pages": pages,
+            "llms_full_url": get_llms_url("llms_full_txt", locale_code, localized),
             "skill_name": SKILL_NAME,
         }
         content = loader.get_template(template_name).render(context, request)
@@ -108,10 +116,15 @@ def agent_skills_index_view(request):
 
 
 @cache_control(max_age=3600)
-def llms_txt_view(request):
-    return _render_llms_txt(request, LLMS_TXT_TEMPLATE)
+def llms_txt_view(request, localized=False):
+    return _render_llms_txt(request, LLMS_TXT_TEMPLATE, localized)
 
 
 @cache_control(max_age=3600)
-def llms_full_txt_view(request):
-    return _render_llms_txt(request, LLMS_FULL_TXT_TEMPLATE, defer_streamfields=False)
+def llms_full_txt_view(request, localized=False):
+    return _render_llms_txt(
+        request,
+        LLMS_FULL_TXT_TEMPLATE,
+        localized,
+        defer_streamfields=False,
+    )

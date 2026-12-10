@@ -4,7 +4,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from wagtail.models import Site
 
-from apps.core.factories import ContentPageFactory, HomePageFactory
+from apps.core.factories import ContentPageFactory, HomePageFactory, LocaleFactory
 
 
 class TestMarkdownRouteMixin(TestCase):
@@ -275,6 +275,26 @@ class TestMarkdownFromHtml(TestCase):
         self.assertIn(f"[the details]({self.section.full_url}details/)", markdown)
         self.assertIn("Warning", markdown)
         self.assertIn("Save first.", markdown)
+
+    def test_localized_pages_use_localized_llms_links(self):
+        root_url = Site.objects.get(is_default_site=True).root_url
+        for language_code in ("fr", "ar"):
+            with self.subTest(language_code=language_code):
+                home = self.home_page.copy_for_translation(
+                    LocaleFactory(language_code=language_code)
+                )
+                home.save_revision().publish()
+                section = self.section.copy_for_translation(home.locale)
+                section.save_revision().publish()
+                child = self.child.copy_for_translation(home.locale)
+                child.save_revision().publish()
+
+                markdown = self.get_markdown(section)
+
+                self.assertIn(f"{root_url}/{language_code}/llms.txt", markdown)
+                self.assertIn(f"Page URL: {section.full_url}", markdown)
+                self.assertIn(self.page_link(child), markdown)
+                self.assertNotIn(self.page_link(self.child), markdown)
 
     def test_keeps_the_header(self):
         markdown = self.get_markdown(self.section)

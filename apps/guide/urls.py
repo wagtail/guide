@@ -78,6 +78,18 @@ if settings.DEBUG:
     )
 
 urlpatterns += i18n_patterns(
+    path(
+        "llms.txt",
+        llms_txt_views.llms_txt_view,
+        {"localized": True},
+        name="localized_llms_txt",
+    ),
+    path(
+        "llms-full.txt",
+        llms_txt_views.llms_full_txt_view,
+        {"localized": True},
+        name="localized_llms_full_txt",
+    ),
     path("search/", search_views.search, name="search"),
     path("search_json/", search_views.search_json, name="search_json"),
     path("jsi18n/", JavaScriptCatalog.as_view(), name="javascript-catalog"),
