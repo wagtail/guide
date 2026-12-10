@@ -6,6 +6,7 @@ from wagtail.contrib.routable_page.models import RoutablePageMixin, route
 from wagtail.models import Site
 
 from .negotiation import MARKDOWN_CONTENT_TYPE
+from .pages import get_llms_url, get_pages, get_root_page
 
 
 def estimate_tokens(content):
@@ -41,6 +42,9 @@ class MarkdownRouteMixin(RoutablePageMixin):
         """
         return super().get_cached_paths() + ["/markdown/"]
 
+    def get_llms_txt_url(self):
+        return get_llms_url("llms_txt", self.locale.language_code, localized=True)
+
     def to_markdown(self, request=None, frontmatter=False):
         """
         Render this page as Markdown.
@@ -55,6 +59,7 @@ class MarkdownRouteMixin(RoutablePageMixin):
         context = {
             "page": self,
             "frontmatter": frontmatter,
+            "llms_txt_url": self.get_llms_txt_url(),
         }
         return template.render(context, request)
 
@@ -85,6 +90,7 @@ class MarkdownRouteMixin(RoutablePageMixin):
             "request": request,
             "frontmatter": True,
             "body": body,
+            "llms_txt_url": self.get_llms_txt_url(),
             "sitemap_pages": self.get_sitemap_pages(request),
         }
         return template.render(context, request)
@@ -97,17 +103,18 @@ class MarkdownRouteMixin(RoutablePageMixin):
         discover the rest of the site without fetching llms.txt first.
         """
         site = Site.find_for_request(request)
-        pages = (
-            site.root_page.get_descendants(inclusive=True)
-            .live()
-            .public()
-            .exclude(pk=self.pk)
-            .order_by("path")
-        )
-        # Fetch specific page models last: `exclude()` and a `Site.root_page`
-        # that is the base Page (as when a site object is cached in memory)
-        # both yield pages without their subclass methods.
-        return pages.specific()
+        root_page = get_root_page(site, localized=True)
+        if (
+            root_page is None
+            or not root_page.live
+            or root_page.get_full_url(request) is None
+        ):
+            return []
+        return [
+            page
+            for page in get_pages(root_page, request, defer_streamfields=False)
+            if page.pk != self.pk
+        ]
 
     def markdown_response(self, request):
         content = self.to_markdown_from_html(request)
