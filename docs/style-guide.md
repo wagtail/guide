@@ -163,7 +163,7 @@ New content fits into one of the guide's existing sections — we don't invent n
 | To complete a task, step by step                         | **How-to** (`/en/how-to-guides/`)                       | "Add a user", "Assign permissions"                                                 |
 | To learn how something works or why it is the way it is  | **Concepts** (`/en/concepts/`, explanatory content)     | "Rich text vs StreamField blocks", "Customisations, why your site looks different" |
 | To look up a fact at a glance                            | **Reference** (`/en/reference/`)                        | "Glossary", "Rich text shortcuts", "Groups and permissions"                        |
-| To learn the interface for the first time                | **Tutorial** / Getting started (`/en/getting-started/`) | "Getting started", "Dashboard", "Images"                                           |
+| To learn the interface for the first time                | **Tutorial** / Getting started (`/en/getting-started/`) | "Overview" (`/en/getting-started/overview/`)                                       |
 | What changed in a Wagtail release                        | **Releases** (`/en/releases/`)                          | "New in Wagtail X.Y" pages                                                         |
 | About the guide itself, the project, or ways to get help | **About** (`/en/about/`)                                | "About", feedback and community pages                                              |
 
