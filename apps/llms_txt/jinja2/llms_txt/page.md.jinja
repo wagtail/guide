@@ -1,6 +1,6 @@
 {% include "llms_txt/frontmatter.md.jinja" %}# {{ page.seo_title if page.seo_title else page.title }}
 
-Page URL: {{ page.full_url }}
+Page URL: {{ fullpageurl(page) }}
 {% if page.search_description %}
 > {{ page.search_description }}
 {% endif %}
@@ -23,7 +23,7 @@ Page URL: {{ page.full_url }}
 {#- Homepage support -#}
 {%- if page.sections -%}
 {%- for block in page.sections[0].value -%}
-## [{{ block.page.title }}]({{ block.page.full_url }})
+## [{{ block.page.title }}]({{ fullpageurl(block.page) }})
 
 {{ block.text }}
 

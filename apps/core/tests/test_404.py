@@ -55,6 +55,7 @@ class TestPageNotFoundFallbackPages(TestCase):
             "/de/only-in-english/", headers={"Accept": "text/markdown"}
         )
         self.assertEqual(response.status_code, HTTPStatus.NOT_FOUND)
+        self.assertTrue(self.page_en.full_url.startswith("http"))
         self.assertIn(
             f"[{self.page_en.title} - {self.page_en.locale}]({self.page_en.full_url})",
             response.content.decode(),
