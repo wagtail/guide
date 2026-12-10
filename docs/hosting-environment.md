@@ -15,6 +15,64 @@ Dockerized Django application on Heroku, Europe region (`eu-west-1`, Dublin).
 
 See [MCP server](mcp.md) for `/mcp` operational requirements.
 
+## Production architecture
+
+Solid arrows show traffic and service integrations. Dotted arrows show the production deployment path.
+
+```mermaid
+flowchart TB
+    accTitle: Wagtail Guide production architecture
+    accDescr: Cloudflare routes site traffic to the Wagtail app on Heroku and public image requests to S3. The app uses Postgres, Redis, S3, and external services. Heroku deploys the app after GitHub Actions CI passes.
+
+    users(["Site visitors and editors"])
+    github["GitHub<br/>main branch and Actions CI"]
+
+    subgraph cloudflare["Cloudflare"]
+        site(["guide.wagtail.org"])
+        media(["guide-media.wagtail.org"])
+        edge["CDN, WAF and caching worker"]
+    end
+
+    subgraph heroku["Heroku Europe · Dublin"]
+        builder["Docker builder and release phase"]
+        router["Heroku router"]
+        web["Basic web dyno<br/>Gunicorn, Django and Wagtail"]
+        postgres[("Heroku Postgres<br/>Database and search")]
+        redis[("Heroku Data for Redis<br/>Default and rendition caches")]
+        scheduler["Heroku Scheduler<br/>Management commands on one-off dynos"]
+        logplex["Heroku Logplex"]
+    end
+
+    s3[("AWS S3<br/>Images and documents")]
+    mailgun["Mailgun SMTP"]
+    scaleway["Scaleway Generative APIs"]
+    papertrail["Papertrail"]
+    sentry["Sentry"]
+    scout["Scout APM"]
+
+    users --> site --> edge --> router --> web
+    users --> media -->|Public images| s3
+    web -->|Storage and document reads| s3
+    web --> postgres
+    web --> redis
+    web -->|Purge on publish| edge
+    web --> mailgun
+    web --> scaleway
+    web --> sentry
+    web --> scout
+    web -->|stdout| logplex -->|Log drain| papertrail
+    scheduler --> postgres
+
+    github -.->|After CI passes| builder
+    builder -.->|Run migrations| postgres
+    builder -.->|Deploy container| web
+
+    classDef hostname fill:#e3f2d7,stroke:#678747,color:#182416
+    class site,media hostname
+    style cloudflare fill:#fff3cd,stroke:#677384,color:#17212d
+    style heroku fill:#e3deef,stroke:#677384,color:#17212d
+```
+
 ## Web process
 
 Gunicorn, configured in [`gunicorn.conf.py`](../gunicorn.conf.py) and sized by `WEB_CONCURRENCY`. Can be overridden per app via a Config Var.
