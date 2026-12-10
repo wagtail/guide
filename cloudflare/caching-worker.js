@@ -86,7 +86,9 @@ function responseIsCachable(response) {
   if (
     cacheControl &&
     cacheControl.split(',').some((directive) => {
-      const directiveName = directive.trim().toLowerCase();
+      // Directives may be qualified with quoted or unquoted arguments,
+      // e.g. private="X-User". Only compare the name before '='.
+      const directiveName = directive.split('=')[0].trim().toLowerCase();
       return directiveName === 'private' || directiveName === 'no-store';
     })
   ) {

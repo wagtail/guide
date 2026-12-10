@@ -110,6 +110,23 @@ describe('caching worker', () => {
     assert.strictEqual(env.fetchCalls.length, 2);
   });
 
+  it('never stores responses with a qualified private directive and refetches', async () => {
+    const env = makeEnvironment({
+      originResponse: publicResponse({
+        'Cache-Control': ' max-age=3600 ,  Private="X-User" , No-Store',
+      }),
+    });
+
+    await env.run({ url: 'https://example.com/qualified-private/' });
+    await env.run({ url: 'https://example.com/qualified-private/' });
+
+    assert.deepStrictEqual(env.stored, []);
+    assert.deepStrictEqual(env.fetchCalls, [
+      'https://example.com/qualified-private/',
+      'https://example.com/qualified-private/',
+    ]);
+  });
+
   it('does not store responses with non-cachable status codes', async () => {
     const env = makeEnvironment({
       originResponse: new Response('oops', { status: 404 }),
