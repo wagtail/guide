@@ -12,7 +12,7 @@
     "lint:js": "vp lint --report-unused-disable-directives",
     "lint:format": "vp fmt --check",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:format",
-    "test": "vp test run",
+    "test": "vp test run && node --test 'cloudflare/*.test.js'",
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
     "e2e:report": "playwright show-report",
