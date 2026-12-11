@@ -4,21 +4,19 @@ description: 'Learn how to manage Wagtail sites: list, add, edit, copy, and dele
 last_modified: '2026-10-14'
 ---
 
-# Manage sites
-
 Page URL: https://guide.wagtail.org/en/how-to-guides/manage-sites/
 
-> Learn how to manage Wagtail sites: list, add, edit, copy, and delete the site configurations that map hostnames to your page tree.
+# Manage sites
 
 ## **About sites**
 
 A site in Wagtail is a configuration that connects a domain name (like "example.org") to a section of the page tree. When a visitor requests a page, Wagtail looks up the site whose domain name matches the request, then uses that site’s root page as the starting point to serve the right content.
 
-Most projects have a single site, but Wagtail also supports [_multi-site_](https://docs.wagtail.org/en/stable/advanced_topics/multi_site_multi_instance_multi_tenancy.html#multi-site) installations, where one admin interface manages the content of several websites. In a multi-site project, you configure one site entry per hostname and point each one at a different root page. See [Multi-site](/en/reference/multi-site/) for more on how multi-site projects work.
+Most projects have a single site, but Wagtail also supports [_multi-site_](https://docs.wagtail.org/en/stable/advanced_topics/multi_site_multi_instance_multi_tenancy.html#multi-site) installations, where one admin interface manages the content of several websites. In a multi-site project, you configure one site entry per hostname and point each one at a different root page. See [Multi-site](https://guide.wagtail.org/en/reference/multi-site/) for more on how multi-site projects work.
 
 ## **List sites**
 
-Go to **Settings > Sites** from the [Sidebar](/en/how-to-guides/find-your-way-around/) to see all of the sites configured for your project. The Sites listing shows the following columns for each site:
+Go to **Settings > Sites** from the [Sidebar](https://guide.wagtail.org/en/how-to-guides/find-your-way-around/) to see all of the sites configured for your project. The Sites listing shows the following columns for each site:
 
 - **Site**: the hostname the site responds on.
 - **Port**: the port number the site responds on.
@@ -49,4 +47,6 @@ From the edit screen you can also:
 - **Copy** the site, which opens the **Add a site** form pre-filled with the existing site’s values. This is useful when setting up a new hostname that is similar to an existing one.
 - **Delete** the site, which takes you to a confirmation page before the site is removed.
 
-Warning: Site operations are dangerous and often limited to "superadmin" users only. Deleting a site is permanent and cannot be undone. It removes the site configuration only; the pages in the site’s root page and below are not deleted. Be careful not to delete the default site or a site that is in use.
+Warning
+
+Site operations are dangerous and often limited to "superadmin" users only. Deleting a site is permanent and cannot be undone. It removes the site configuration only; the pages in the site’s root page and below are not deleted. Be careful not to delete the default site or a site that is in use.

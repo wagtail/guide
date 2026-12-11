@@ -1,24 +1,22 @@
 ---
 title: 'New in Wagtail 8.0'
 description: 'Discover Wagtail 8.0: the new v3 API to create, edit, and publish content programmatically, plus improvements to the site switcher, workflow details, and image handling.'
-last_modified: '2026-08-26'
+last_modified: '2026-11-12'
 ---
-
-# New in Wagtail 8.0
 
 Page URL: https://guide.wagtail.org/en/releases/new-in-wagtail-8-0/
 
-> Discover Wagtail 8.0: the new v3 API to create, edit, and publish content programmatically, plus improvements to the site switcher, workflow details, and image handling.
+# New in Wagtail 8.0
 
 Here are highlights from Wagtail 8.0. For full technical details, view the complete [v8.0 release notes](https://docs.wagtail.org/en/stable/releases/8.0.html).
 
 ## Manage content with the new v3 API
 
-![Preview of the Wagtail v3 API documentation showing an OpenAPI schema generated from a site's models, with a list of pages endpoints and example request and response](https://guide-media.wagtail.org/images/Wagtail_API_v3_schema_docs_viewer_with_pages_o.width-900.png)
+![Preview of the Wagtail v3 API documentation showing an OpenAPI schema generated from a site&#x27;s models, with a list of pages endpoints and example request and response](https://guide-media.wagtail.org/images/Wagtail_API_v3_schema_docs_viewer_with_pages_o.width-900.png)
 
 Wagtail now offers new v3 API in preview, that lets applications and integrations create, edit, publish, unpublish, move, copy, and revert content. It covers pages, sites, locales, redirects, images, documents, and snippets, with authentication tied to user accounts and permissions.
 
-This opens up new ways to automate content operations, such as site-wide content improvements, automated imports from external systems, or external LLM feedback on site content. Once enabled by a developer according to the [v3 API developer documentation](https://docs.wagtail.org/en/latest/advanced_topics/api/v3/index.html), integrations can interact with your content through it.
+This opens up new ways to automate content operations, such as site-wide content improvements, automated imports from external systems, or external LLM feedback on site content. Once enabled by a developer according to the [v3 API developer documentation](https://docs.wagtail.org/en/latest/advanced_topics/api/v3/index.html), integrations can interact with your content through it. To learn more, read about the [Wagtail API](https://guide.wagtail.org/en/concepts/wagtail-api/) and how to [manage API tokens](https://guide.wagtail.org/en/how-to-guides/manage-api-tokens/).
 
 ## Permission policies
 
@@ -26,7 +24,7 @@ Wagtail now supports reusing its permissions model in custom code, so projects c
 
 ## **Guide website improvements**
 
-The [Wagtail user guide](/en/) has been updated to use a new versioning scheme, better search and navigation, and better support for Right-to-Left (RTL) languages.
+The [Wagtail user guide](https://guide.wagtail.org/en/) has been updated to use a new versioning scheme, better search and navigation, and better support for Right-to-Left (RTL) languages.
 
 Thank you to Raghad Dahi for leading this work. For more information, read her project report: [Streamlining content ops with LLMs: Wagtail user guide](https://wagtail.org/blog/streamlining-content-operations-with-llms-wagtail-user-guide/).
 

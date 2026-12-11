@@ -4,17 +4,15 @@ description: 'Reference for running multiple websites with Wagtail: how sites ma
 last_modified: '2026-10-13'
 ---
 
-# Multi-site
-
 Page URL: https://guide.wagtail.org/en/reference/multi-site/
 
-> Reference for running multiple websites with Wagtail: how sites map hostnames to pages, and multi-site, multi-instance and multi-tenancy compared.
+# Multi-site
 
 ## **What is multi-site?**
 
 Multi-site is a Wagtail project configuration where you manage the content of several websites from a single admin interface. A multi-site project is a single code repository, on a single server, with a single database and a single media directory. Content can be shared between sites.
 
-Wagtail supports multi-site out of the box. Each site maps a domain name to a separate root page. When a visitor requests a page, Wagtail takes the domain and port from the request, looks up the matching site, and resolves the URL starting from that site’s root page. See [Manage sites](/en/how-to-guides/manage-sites/) for how to configure sites.
+Wagtail supports multi-site out of the box. Each site maps a domain name to a separate root page. When a visitor requests a page, Wagtail takes the domain and port from the request, looks up the matching site, and resolves the URL starting from that site’s root page. See [Manage sites](https://guide.wagtail.org/en/how-to-guides/manage-sites/) for how to configure sites.
 
 ## **Multi-site, multi-instance and multi-tenancy**
 
@@ -50,4 +48,6 @@ The following can be separated or restricted per site:
 - Images and documents, using collections restricted to specific groups.
 - Site settings, which store additional information for a single site, such as social media settings or a logo.
 
-Note: Permission configuration for Sites, site settings, users, and groups is not site-specific. Any user with permission to edit a single entry can edit all of them, so it is usually best to only allow superusers to manage these.
+Note
+
+Permission configuration for Sites, site settings, users, and groups is not site-specific. Any user with permission to edit a single entry can edit all of them, so it is usually best to only allow superusers to manage these.

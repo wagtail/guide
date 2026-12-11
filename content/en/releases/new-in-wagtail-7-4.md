@@ -4,11 +4,9 @@ description: "Explore Wagtail\u202f7.4: refined autosave, draft\u2011saving inco
 last_modified: '2026-07-10'
 ---
 
-# New in Wagtail 7.4
-
 Page URL: https://guide.wagtail.org/en/releases/new-in-wagtail-7-4/
 
-> Explore Wagtail 7.4: refined autosave, draft‑saving incomplete blocks, customizable listings, enhanced search, content checks, UI tweaks, and security fixes.
+# New in Wagtail 7.4
 
 Here are highlights from Wagtail 7.4. For full technical details, view the complete [v7.4 release notes](https://docs.wagtail.org/en/stable/releases/7.4.html).
 
@@ -24,11 +22,11 @@ You can now save a draft of a page or snippet that contains incomplete StreamFie
 
 ## **Customizable page listings**
 
-Once enabled by a developer, the [page explorer](/en/how-to-guides/manage-pages/) and per-page-type listings can now be tailored for individual page types. That means custom columns, custom filters, and other refinements that make it easier to find and manage pages in large sites. Depending on how your site is configured, you may see different listings depending on which section of the site you're browsing.
+Once enabled by a developer, the [page explorer](https://guide.wagtail.org/en/how-to-guides/manage-pages/) and per-page-type listings can now be tailored for individual page types. That means custom columns, custom filters, and other refinements that make it easier to find and manage pages in large sites. Depending on how your site is configured, you may see different listings depending on which section of the site you're browsing.
 
 ## **Search improvements**
 
-Wagtail's [built-in search](/en/how-to-guides/manage-pages/) has been upgraded with several enhancements:
+Wagtail's [built-in search](https://guide.wagtail.org/en/how-to-guides/manage-pages/) has been upgraded with several enhancements:
 
 - Fuzzy matching is now supported on PostgreSQL, so small typos still surface relevant results.
 - Searching and filtering can reach deeper into related content, with no nesting limit.
@@ -37,7 +35,7 @@ Wagtail's [built-in search](/en/how-to-guides/manage-pages/) has been upgraded w
 
 ![Wagtail page editor with live preview to the side, with a content checker annotation for a heading hierarchy issue](https://guide-media.wagtail.org/images/Content_checker_inline_error_highlight.width-900.png)
 
-The built-in [content checks](/en/reference/content-checks/) get three improvements in this release:
+The built-in [content checks](https://guide.wagtail.org/en/reference/content-checks/) get three improvements in this release:
 
 - Issues found by the checker are now shown as annotations directly inside the preview panel, so you can see exactly which part of the page they relate to.
 - A new SEO check flags pages with an empty meta description, helping search engines and link previews show useful summaries of your pages.
@@ -60,7 +58,7 @@ This release also includes a range of smaller enhancements that improve day-to-d
 - Long workflow task names are now truncated in admin tables, keeping listings tidy.
 - The **Add child page** button is hidden when limits configured by your developer prevent more children of that type.
 - Choice fields now display their human-friendly label in snippet and content listings, instead of the raw stored value.
-- The Pages menu in the [Sidebar](/en/how-to-guides/find-your-way-around/) now closes correctly when you click the sidebar search.
+- The Pages menu in the [Sidebar](https://guide.wagtail.org/en/how-to-guides/find-your-way-around/) now closes correctly when you click the sidebar search.
 - Hover and focus styles for the comment button on the page title have been refined.
 - Users with the right permissions can now reliably cancel a workflow task that's in progress.
 

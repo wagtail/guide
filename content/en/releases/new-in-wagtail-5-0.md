@@ -4,11 +4,9 @@ description: 'Here are highlights from Wagtail 5.0. For more details, view the f
 last_modified: '2026-02-09'
 ---
 
-# New in Wagtail 5.0
-
 Page URL: https://guide.wagtail.org/en/releases/new-in-wagtail-5-0/
 
-> Here are highlights from Wagtail 5.0. For more details, view the full v5.0 release notes.
+# New in Wagtail 5.0
 
 Here are highlights from Wagtail 5.0. For more details, view the full [v5.0 release notes](https://docs.wagtail.org/en/latest/releases/5.0.html).
 

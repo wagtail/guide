@@ -4,11 +4,9 @@ description: 'Our reference material gets to the point, giving the key informati
 last_modified: '2022-10-25'
 ---
 
-# Reference
-
 Page URL: https://guide.wagtail.org/en/reference/
 
-> Our reference material gets to the point, giving the key information at a glance.
+# Reference
 
 What is a Snippet? What does a permission do?
 

@@ -4,13 +4,11 @@ description: 'This section describes the different pages that you will see as yo
 last_modified: '2025-01-22'
 ---
 
-# Find your way around
-
 Page URL: https://guide.wagtail.org/en/how-to-guides/find-your-way-around/
 
-> This section describes the different pages that you will see as you navigate around the CMS, and how you can find the content that you are looking for.
+# Find your way around
 
-This section describes the different pages that you are going to see as you navigate around the Wagtail [Admin interface](/en/concepts/wagtail-interfaces/).
+This section describes the different pages that you are going to see as you navigate around the Wagtail [Admin interface](https://guide.wagtail.org/en/concepts/wagtail-interfaces/).
 
 ## The Dashboard
 
@@ -20,7 +18,9 @@ If you access a new version of Wagtail for the first time, your **Dashboard** sh
 
 ![Wagtail dashboard with new Things in Wagtail 4 have changed banner](https://guide-media.wagtail.org/images/Wagtail_dashboard_with_new_Things_in_Wagtail_4.width-900_RFwEK1H.png)
 
-Note: What you see in your **Dashboard** depends on your user role. Common user roles include editors, moderators, and administrators.
+Note
+
+What you see in your **Dashboard** depends on your user role. Common user roles include editors, moderators, and administrators.
 
 Wagtail is highly customizable, so your **Dashboard** may look different from the one in this demonstration. This User guide uses the Wagtail Bakery for demonstration purposes. If you have trouble locating a panel or feature, you may want to ask your webmaster or developer if they added any customizations.
 
@@ -59,7 +59,7 @@ From the panel, you can perform the following actions:
 
 The _Your most recent edits_ panel displays the five pages you last edited.
 
-The panel also shows the date that you last edited the pages as well as the [current status of the page](/en/reference/page-status-definitions/)s.
+The panel also shows the date that you last edited the pages as well as the [current status of the page](https://guide.wagtail.org/en/reference/page-status-definitions/)s.
 
 #### Your locked pages
 
@@ -71,7 +71,9 @@ On the left-hand side of the dashboard and throughout Wagtail is a menu called t
 
 The **Sidebar** helps you quickly access your content as well as Wagtail features and settings. The items on the **Sidebar** can vary depending on what your developer or webmaster decides to give you access to. A standard Wagtail installation has the main Wagtail features in the sidebar. These features include Search, Documents, Snippets, Forms, Reports, Settings, and Help.
 
-Note: If you want the **Sidebar** to take up less space, you can click the white arrow near the top of the **Sidebar** to switch it into _slim_ mode and give yourself more space for writing.
+Note
+
+If you want the **Sidebar** to take up less space, you can click the white arrow near the top of the **Sidebar** to switch it into _slim_ mode and give yourself more space for writing.
 
 ### The Explorer page
 

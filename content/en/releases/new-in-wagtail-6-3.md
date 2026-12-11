@@ -4,11 +4,9 @@ description: 'Highlights from the new admin features in Wagtail 6.3'
 last_modified: '2024-10-28'
 ---
 
-# New in Wagtail 6.3
-
 Page URL: https://guide.wagtail.org/en/releases/new-in-wagtail-6-3/
 
-> Highlights from the new admin features in Wagtail 6.3
+# New in Wagtail 6.3
 
 Here are highlights from Wagtail 6.3. For more details 👉️ view the full [v6.3 release notes](https://docs.wagtail.org/en/stable/releases/6.3.html).
 
