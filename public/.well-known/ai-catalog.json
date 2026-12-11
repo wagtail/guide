@@ -38,6 +38,7 @@
       "identifier": "urn:air:guide.wagtail.org:mcp:wagtail-guide",
       "type": "application/mcp-server-card+json",
       "url": "https://guide.wagtail.org/mcp/server-card",
+      "description": "Search and read the Wagtail user guide, for people using the Wagtail CMS.",
       "tags": ["mcp", "docs", "search"],
       "publisher": {
         "identifier": "did:web:guide.wagtail.org",

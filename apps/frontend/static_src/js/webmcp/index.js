@@ -29,6 +29,7 @@ export const initWebMcp = async () => {
         name: 'search_docs',
         description:
           'Search the Wagtail documentation. Returns a list of matching pages with title, description, URL and parent section.',
+        annotations: { readOnlyHint: true },
         inputSchema: {
           type: 'object',
           properties: {
@@ -63,6 +64,8 @@ export const initWebMcp = async () => {
         name: 'submit_page_feedback',
         description:
           'Submit feedback about the current documentation page. Use after reading a page, or when the user says a page was helpful/unhelpful.',
+        // Feedback changes stored state, but is not a significant or irreversible action.
+        annotations: { readOnlyHint: false, consequentialHint: false },
         inputSchema: {
           type: 'object',
           properties: {
@@ -113,6 +116,7 @@ export const initWebMcp = async () => {
         name: 'fetch_page_markdown',
         description:
           "Fetch the current page's content as Markdown, a cleaner representation for LLM consumption than the HTML. Only works when the current page has a Markdown representation.",
+        annotations: { readOnlyHint: true },
         inputSchema: {
           type: 'object',
           properties: {},
@@ -145,6 +149,7 @@ export const initWebMcp = async () => {
         name: 'fetch_llms_index',
         description:
           "Fetch the site's llms.txt index, listing all documentation pages with their URLs and descriptions.",
+        annotations: { readOnlyHint: true },
         inputSchema: {
           type: 'object',
           properties: {},

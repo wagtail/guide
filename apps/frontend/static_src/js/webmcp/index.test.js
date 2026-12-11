@@ -88,6 +88,26 @@ describe('initWebMcp', () => {
     );
   });
 
+  it('annotates read tools and low-consequence feedback', async () => {
+    document.modelContext = createModelContext();
+
+    await initWebMcp();
+
+    for (const name of [
+      'search_docs',
+      'fetch_page_markdown',
+      'fetch_llms_index',
+    ]) {
+      expect(registeredTools.get(name).annotations).toEqual({
+        readOnlyHint: true,
+      });
+    }
+    expect(registeredTools.get('submit_page_feedback').annotations).toEqual({
+      readOnlyHint: false,
+      consequentialHint: false,
+    });
+  });
+
   it('aborts the tools on pagehide', async () => {
     document.modelContext = createModelContext();
     await initWebMcp();

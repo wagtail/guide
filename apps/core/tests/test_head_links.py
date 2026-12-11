@@ -51,6 +51,17 @@ class TestHeadLinks(TestCase):
         )
         self.assertEqual(openapi[0]["auth"]["status"], "none")
 
+    def test_ai_catalog_describes_the_mcp_server(self):
+        mcp = next(
+            entry
+            for entry in self.get_ai_catalog_entries()
+            if entry["identifier"] == "urn:air:guide.wagtail.org:mcp:wagtail-guide"
+        )
+        self.assertEqual(
+            mcp["description"],
+            "Search and read the Wagtail user guide, for people using the Wagtail CMS.",
+        )
+
     def get_ai_catalog_entries(self):
         response = self.client.get("/.well-known/ai-catalog.json")
         content = b"".join(response.streaming_content)

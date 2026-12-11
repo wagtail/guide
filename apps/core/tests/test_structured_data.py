@@ -77,6 +77,10 @@ class TestStructuredData(TestCase):
         )
         self.assertEqual(soup.find("meta", property="og:image")["content"], image_url)
         self.assertEqual(
+            soup.find("meta", property="og:image:alt")["content"],
+            "Wagtail bird logo on a teal background",
+        )
+        self.assertEqual(
             soup.find("meta", attrs={"name": "twitter:image"})["content"], image_url
         )
         self.assertNotIn("breadcrumb", webpage)
