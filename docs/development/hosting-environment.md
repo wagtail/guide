@@ -2,16 +2,16 @@
 
 Dockerized Django application on Heroku, Europe region (`eu-west-1`, Dublin).
 
-| Component | Service                                                                               |
-| --------- | ------------------------------------------------------------------------------------- |
-| Dyno      | 1 × `basic` web dyno, [`Dockerfile`](../Dockerfile) via [`heroku.yml`](../heroku.yml) |
-| Database  | Heroku Postgres `standard-0` for production, `essential-0` otherwise                  |
-| Cache     | Heroku Data for Redis `mini`                                                          |
-| Logs      | Papertrail (via Heroku log drain)                                                     |
-| Files     | AWS S3                                                                                |
-| Email     | Mailgun SMTP                                                                          |
-| Errors    | Sentry                                                                                |
-| APM       | Scout                                                                                 |
+| Component | Service                                                                                     |
+| --------- | ------------------------------------------------------------------------------------------- |
+| Dyno      | 1 × `basic` web dyno, [`Dockerfile`](../../Dockerfile) via [`heroku.yml`](../../heroku.yml) |
+| Database  | Heroku Postgres `standard-0` for production, `essential-0` otherwise                        |
+| Cache     | Heroku Data for Redis `mini`                                                                |
+| Logs      | Papertrail (via Heroku log drain)                                                           |
+| Files     | AWS S3                                                                                      |
+| Email     | Mailgun SMTP                                                                                |
+| Errors    | Sentry                                                                                      |
+| APM       | Scout                                                                                       |
 
 See [MCP server](mcp.md) for `/mcp` operational requirements.
 
@@ -75,7 +75,7 @@ flowchart TB
 
 ## Web process
 
-Gunicorn, configured in [`gunicorn.conf.py`](../gunicorn.conf.py) and sized by `WEB_CONCURRENCY`. Can be overridden per app via a Config Var.
+Gunicorn, configured in [`gunicorn.conf.py`](../../gunicorn.conf.py) and sized by `WEB_CONCURRENCY`. Can be overridden per app via a Config Var.
 
 |        |                                                                           |
 | ------ | ------------------------------------------------------------------------- |
@@ -104,7 +104,7 @@ No registry: Heroku's legacy Docker builder. Builds and stores the image itself,
 
 ## Environment variables
 
-All config via Heroku Config Vars. No secrets in the repo. Defaults: [`settings/base.py`](../apps/guide/settings/base.py).
+All config via Heroku Config Vars. No secrets in the repo. Defaults: [`settings/base.py`](../../apps/guide/settings/base.py).
 
 ## SSL / TLS
 
@@ -154,13 +154,13 @@ Not used for sessions or jobs — no Celery or worker process.
 
 ## CDN / Firewall
 
-|        |                                                                                                                                                                                                                                                         |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CDN    | Cloudflare in front of the site.                                                                                                                                                                                                                        |
-| Purge  | `wagtail.contrib.frontend_cache` (`CloudflareBackend`) on publish; enabled by `FRONTEND_CACHE_CLOUDFLARE_BEARER_TOKEN` or `..._TOKEN`.                                                                                                                  |
-| Worker | [`cloudflare/caching-worker.js`](../cloudflare/caching-worker.js): skips private-cookie requests (`csrftoken`, `sessionid`), strips marketing params, caches a fixed set of status codes. A "Cache Everything" page rule would break the cookie bypass. |
-| Media  | `guide-media.wagtail.org`, not purged by Wagtail.                                                                                                                                                                                                       |
-| WAF    | Set up in Cloudflare, sysadmin-managed.                                                                                                                                                                                                                 |
+|        |                                                                                                                                                                                                                                                            |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CDN    | Cloudflare in front of the site.                                                                                                                                                                                                                           |
+| Purge  | `wagtail.contrib.frontend_cache` (`CloudflareBackend`) on publish; enabled by `FRONTEND_CACHE_CLOUDFLARE_BEARER_TOKEN` or `..._TOKEN`.                                                                                                                     |
+| Worker | [`cloudflare/caching-worker.js`](../../cloudflare/caching-worker.js): skips private-cookie requests (`csrftoken`, `sessionid`), strips marketing params, caches a fixed set of status codes. A "Cache Everything" page rule would break the cookie bypass. |
+| Media  | `guide-media.wagtail.org`, not purged by Wagtail.                                                                                                                                                                                                          |
+| WAF    | Set up in Cloudflare, sysadmin-managed.                                                                                                                                                                                                                    |
 
 ## Email
 
@@ -221,7 +221,7 @@ Auto-deployed by Heroku on push to `main`, only after CI passes.
 
 ### Releases
 
-The `release` phase in [`heroku.yml`](../heroku.yml) runs `migrate` only. See [Rollbacks](#rollbacks) for what that means when a migration needs undoing.
+The `release` phase in [`heroku.yml`](../../heroku.yml) runs `migrate` only. See [Rollbacks](#rollbacks) for what that means when a migration needs undoing.
 
 ### Continuous integration
 

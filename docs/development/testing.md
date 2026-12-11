@@ -1,0 +1,210 @@
+# Testing and QA
+
+How to run the automated checks, and how to test changes manually.
+
+## Automated checks
+
+| Command              | Purpose                                                      |
+| -------------------- | ------------------------------------------------------------ |
+| `just test`          | Run the backend and frontend tests.                          |
+| `just test-backend`  | Run the Django tests, with the test settings.                |
+| `just test-frontend` | Run the JavaScript tests, with Vitest.                       |
+| `just test-coverage` | Run the Django tests and report on coverage.                 |
+| `just lint`          | Check code style and formatting, including Markdown.         |
+| `just e2e`           | Run the end-to-end and accessibility tests, with Playwright. |
+
+To run a subset of the tests:
+
+```sh
+# One Django test module.
+DJANGO_SETTINGS_MODULE=apps.guide.settings.test uv run python manage.py test apps.core.tests.test_header
+# JavaScript tests matching a name.
+npm test -- debounce
+```
+
+Django tests are in each app’s `tests` folder, in modules named `test_*.py`. They create their data with the factories in `apps/core/factories.py` and `apps/custom_media/factories.py`. JavaScript tests are `*.test.js` files next to the code they cover.
+
+CI runs on every pull request, and on `main`. It checks the Dockerfiles, builds and lints the front end, then runs both test suites, Django’s system checks, and a check for missing migrations, with PostgreSQL as the database. See `.github/workflows/ci.yml`.
+
+Add or update tests with every change in behavior.
+
+## End-to-end and accessibility tests
+
+End-to-end tests run the site with Playwright in Chromium, Firefox and Edge, on the sample content from `just buildfixtures`. They’re in `tests/e2e`.
+
+- Install the browsers once with `just e2e-install`.
+- Stop any development server on port 8000 before running `just e2e`: the tests start their own, with the `apps.guide.settings.e2e` settings and a separate database.
+- `just e2e-ui` runs them interactively, and `just e2e-report` opens the last report.
+
+The run includes axe-core accessibility scans of key pages, in desktop and mobile viewports, and in left-to-right and right-to-left languages. They fail on new violations, and skip known ones recorded in `tests/e2e/axe-baseline.json`. After fixing or accepting violations, regenerate the baseline with `just a11y-baseline` and commit the change. The scans check the site’s templates rather than editors’ content, and are no substitute for manual testing.
+
+CI runs the end-to-end tests too, and keeps the Playwright report as an artifact of the run.
+
+## Manual QA
+
+Test changes in the browser as well: the end-to-end tests only check that key pages load and have no new accessibility violations.
+
+### Where to test
+
+- **Locally**, with the sample content from `just buildfixtures`. See [Development setup](setup.md).
+- **On a review app**. Pull requests from branches of this repository get one, with the same sample content. Log in to its CMS as the `admin` user from the fixtures.
+- **In production**, after a deployment. Only make changes there that you would make as an editor.
+
+The sample content has a homepage in English, French, Portuguese (Brazil) and Arabic, and “Tutorial”, “How-to”, “Explanation” and “Reference” sections in English only.
+
+### What to test
+
+Run the scenarios for the parts of the site your change touches:
+
+| Change                                     | Scenarios                                                      |
+| ------------------------------------------ | -------------------------------------------------------------- |
+| Templates, styles or scripts               | Site navigation, site search, feedback form, themes, languages |
+| Page models, blocks or CMS customizations  | Content editing and moderation                                 |
+| URLs, middleware or error pages            | Legacy URLs, error pages                                       |
+| Markdown, `llms.txt`, MCP or API           | Formats for agents                                             |
+| Caching or signals                         | Cache invalidation                                             |
+| Wagtail or Django upgrades, infrastructure | All of them                                                    |
+
+Use the keyboard only for the scenarios that happen on the site, to check focus order and focus styles as you go.
+
+## Scenarios
+
+### Site navigation
+
+1. Go to the homepage.
+2. Go to the “How-to” page.
+3. Go to the first content page within “How-to”.
+4. Go to the next page.
+5. Go back to the previous page.
+6. Go to the first section under “On this page”.
+7. Narrow the window to the width of a phone, open the menu, and go to another page.
+
+### Site search
+
+1. Go to the homepage.
+2. Open the search form by focusing on the header search icon and pressing <kbd>Enter</kbd>.
+3. Search for “collections”. There should be results.
+4. Search for “potato”. There should be no results.
+
+### Feedback form
+
+1. Go to a content page.
+2. Go to the feedback form at the end of the page.
+3. Press the “happy” button.
+4. When the form field shows, add further details.
+5. Submit the form. A success message should appear.
+6. In the CMS, check that the feedback and its details are saved, under “Feedback items” in the snippets.
+
+### Themes
+
+1. Switch theme with the toggle in the header. The whole page should change, with readable text and visible focus styles.
+2. Reload the page. The theme should stay the same, without a flash of the other theme.
+3. Check a content page with a note, a warning and a version badge in both themes.
+
+### Languages
+
+1. On the homepage, switch to French with the language selector. The French homepage should show, with the interface in French.
+2. Go to a page that isn’t translated. In production, change `/en/` to `/fr/` in the URL of a page that only exists in English. Locally, go to `/fr/test404/how-to/add-a-user/`. The “page not found” page should link to the English page.
+3. Check a right-to-left layout. Go to an Arabic page, like the homepage at `/ar/`. The layout should be mirrored, with nothing overlapping or cut off.
+
+### Content editing and moderation
+
+1. In the CMS, go to the “How-to” page.
+2. Edit the first page under “How-to”.
+3. Preview the page’s contents. The preview should work as expected.
+4. Submit the page to the “Moderators approval” workflow.
+5. Go to the dashboard and “Request changes” on the newly-submitted page.
+6. Go to the page editing UI and cancel the workflow.
+
+### Cache invalidation
+
+1. In the CMS, change the title of a page that shows in the header menu, and publish it.
+2. On the site, go to a different page. The header menu should show the new title.
+3. Go to `/llms.txt`. It should show the new title too.
+4. Change the title back and publish.
+
+### Formats for agents
+
+Replace the address with the one of the site you are testing.
+
+```sh
+# Markdown for a page, from its own URL. Expect `Content-Type: text/markdown`,
+# `Vary: Accept`, and `Cache-Control: private`.
+curl -s -D - -o /dev/null -H 'Accept: text/markdown' http://localhost:8000/en/how-to/
+# Markdown for a page, from its Markdown URL.
+curl -s http://localhost:8000/en/how-to/markdown/
+# The same page as HTML, for browsers and clients with no preference.
+curl -s -D - -o /dev/null -H 'Accept: */*' http://localhost:8000/en/how-to/
+# Index and full copy of the content.
+curl -s http://localhost:8000/llms.txt
+curl -s http://localhost:8000/llms-full.txt
+# Discovery files.
+curl -s http://localhost:8000/.well-known/api-catalog
+curl -s http://localhost:8000/.well-known/agent-skills/index.json
+# MCP tools. Expect `search_docs` and `fetch_docs_page`.
+curl -s -X POST http://localhost:8000/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+See [MCP server](mcp.md#development) to test the MCP server with a client.
+
+### Legacy URLs
+
+URLs from the former per-version copies of the content redirect to the current pages:
+
+```sh
+# Expect a redirect to /en/how-to/?target_version=7.4.x
+curl -s -o /dev/null -w '%{redirect_url}\n' http://localhost:8000/en-7.4.x/how-to/
+# Expect a redirect to /en/how-to/
+curl -s -o /dev/null -w '%{redirect_url}\n' http://localhost:8000/en/latest/how-to/
+```
+
+### Error pages
+
+With `DEBUG` on, locally and on review apps:
+
+1. Go to `/en/test404/missing/`. The “page not found” page should show.
+2. Request it as Markdown, with `curl -H 'Accept: text/markdown' http://localhost:8000/en/test404/missing/`. A Markdown “page not found” page should show.
+3. Go to `/test500/`. The “server error” page should show.
+
+### Redirects from docs.wagtail.org
+
+The site’s initial content came from the editor manual in Wagtail’s developer documentation. Requests to that manual should all redirect to the guide. This script retrieves the pages they redirect to:
+
+```sh
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/intro.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/getting_started.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/finding_your_way_around/index.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/finding_your_way_around/the_dashboard.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/finding_your_way_around/the_explorer_menu.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/finding_your_way_around/using_search.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/finding_your_way_around/the_explorer_page.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/new_pages/index.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/new_pages/selecting_a_page_type.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/new_pages/creating_body_content.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/new_pages/inserting_images.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/new_pages/inserting_links.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/new_pages/inserting_videos.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/new_pages/inserting_documents.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/new_pages/adding_multiple_items.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/new_pages/required_fields.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/new_pages/the_promote_tab.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/new_pages/previewing_and_submitting_for_moderation.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/editing_existing_pages.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/copying_aliasing_existing_pages.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/documents_images_snippets/index.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/documents_images_snippets/documents.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/documents_images_snippets/images.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/documents_images_snippets/snippets.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/documents_images_snippets/collections.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/managing_redirects.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/administrator_tasks/index.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/administrator_tasks/managing_users.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/administrator_tasks/managing_workflows.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/administrator_tasks/promoted_search_results.html | grep location
+curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/browser_issues.html | grep location
+```
+
+For each URL returned by this script, make sure it resolves with a 200 on the site.

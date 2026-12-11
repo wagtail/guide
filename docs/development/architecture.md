@@ -1,0 +1,121 @@
+# Architecture
+
+A map of how the site is built, to find your way around the code and understand how a change in one part affects the others. For why it’s built this way, see [Design goals](../design-goals.md).
+
+## Overview
+
+The guide is a [Wagtail](https://wagtail.org/) site. Pages are rendered on the server from Django templates, with a small amount of JavaScript on top. Content is written and translated in the CMS and stored in the database: nothing under `content/` is served by the site.
+
+See [Hosting environment](hosting-environment.md) for a diagram of the production services, and deployment.
+
+## Repository layout
+
+| Path                | Contents                                                                                                         |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `apps/guide`        | Project configuration: settings per environment, URLs, API routers, WSGI entry point, Jinja2 environment.        |
+| `apps/core`         | Page models, StreamField blocks, templates, navigation, cache invalidation, structured data, CMS customizations. |
+| `apps/frontend`     | Styles, scripts and images in `static_src`, built into `static`.                                                 |
+| `apps/search`       | Search results page and JSON endpoint.                                                                           |
+| `apps/llms_txt`     | `llms.txt` files, Markdown versions of pages, and the agent skill.                                               |
+| `apps/mcp_server`   | The [MCP server](mcp.md).                                                                                        |
+| `apps/richtext`     | Adds `id` attributes to rich text headings, for in-page links.                                                   |
+| `apps/custom_user`  | Custom user model.                                                                                               |
+| `apps/custom_media` | Custom image, rendition and document models.                                                                     |
+| `content`           | A versioned copy of the published content, and LLM evals. See its [README](../../content/README.md).             |
+| `tests/e2e`         | End-to-end and accessibility tests, with Playwright.                                                             |
+| `locale`            | Translations of the site’s interface strings.                                                                    |
+| `public`            | Files served from the site root: `robots.txt`, `favicon.ico`, and discovery files under `.well-known`.           |
+| `cloudflare`        | A Cloudflare Worker script for edge caching.                                                                     |
+| `docs`, `.agents`   | Contributor documentation, and skills for AI coding agents.                                                      |
+
+Each app keeps its tests in a `tests` folder. JavaScript tests sit next to the code they cover. End-to-end tests are in `tests/e2e`, configured in `playwright.config.js`.
+
+## Content model
+
+Models are in `apps/core/models`, and blocks in `apps/core/blocks.py`.
+
+- `HomePage`: one per language, with an introduction and a grid of links to the main sections.
+- `ContentPage`: every other page. Content pages nest, so a section like “How-to guides” is a content page with child pages. Its `body` is a StreamField with three blocks:
+  - `text`: rich text.
+  - `text_annotated`: rich text with an optional Wagtail version and change type, shown as a badge like “Added in Wagtail 7.3”.
+  - `alert`: a note or a warning.
+- `FooterContent` and `FooterItem`: translatable snippets for the footer.
+- `Feedback`: the “Was this page helpful?” answers. The page’s own URL accepts them as `POST` requests (`ContentPage.serve`), and they are listed in the CMS.
+
+Navigation comes from the page tree rather than from separate menu models:
+
+- The header menu lists the live pages shown in menus, down to three levels below the homepage (`header` in `apps/core/templatetags/core_tags.py`).
+- “Previous” and “next” links follow the page tree’s order (`ContentPage.get_context`).
+- “On this page” is built from the `h2` to `h4` headings of the page body (`create_table_of_contents`), which link to the `id` attributes added by `apps/richtext`.
+
+CMS customizations are in `apps/core/wagtail_hooks.py`: the dashboard panel and Help menu links to the contributor documentation, extra rich text features, and the Wagtail AI panels.
+
+## Languages and translations
+
+- Page URLs start with a language code, like `/en/` or `/pt-br/` (`i18n_patterns` in `apps/guide/urls.py`).
+- `WAGTAIL_GUIDE_LANGUAGES` in `apps/guide/settings/base.py` lists the languages the site serves. To enable a language, publish its content, uncomment it, and deploy.
+- Content is translated with [Wagtail Localize](https://wagtail-localize.org/): each language has its own page tree, synced from the English pages.
+- Machine translation uses `LLMTranslator` in `apps/core/translator.py`. It treats bold and italic text as labels from the Wagtail interface, and gives the model Wagtail’s official translations of those labels as a glossary.
+- When a page isn’t translated, the 404 page links to the same page in other languages (`get_fallback_pages` in `apps/core/views.py`).
+- Interface strings are in `locale`, for templates (`django.po`) and scripts (`djangojs.po`). Update them with `just translations`. `yesglot.toml` configures their machine translation with Yesglot.
+- Right-to-left languages get `dir="rtl"` on the page. Styles use logical properties like `margin-inline`, so most layouts mirror without separate rules.
+- The guide used to have one copy of its content per Wagtail version, with URLs like `/en-6.0.x/`. `VersionedUrlRedirectMiddleware` redirects those to the current URLs.
+
+## Caching
+
+Changes to pages have to reach each of these caches:
+
+| Cache              | What is cached                                                          | How it’s invalidated                                                       |
+| ------------------ | ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Template fragments | The header, per language. The language selector, per language and page. | Signal handlers in `apps/core/signals.py`.                                 |
+| `llms.txt` views   | The rendered `llms.txt` and `llms-full.txt`.                            | Signal handlers in `apps/llms_txt/signals.py`.                             |
+| Cloudflare         | Responses at the edge, in front of the site.                            | Wagtail’s front-end cache module purges a page’s URLs when it’s published. |
+
+HTML pages aren’t cached at the edge for now. See [#519](https://github.com/wagtail/guide/issues/519) and [#498](https://github.com/wagtail/guide/issues/498) for the decisions in progress.
+
+Read the docstring of `apps/core/signals.py` before changing what the header or language selector display: anything they show has to be covered by a signal.
+
+Template fragments and `llms.txt` output are stored in Django’s cache: Redis in production, and otherwise a database table, which `just backend` creates.
+
+## Agent-facing features
+
+The site serves its content to AI agents in several ways:
+
+- `/llms.txt` and `/llms-full.txt`: an index and a full copy of the content (`apps/llms_txt/views.py`).
+- Markdown for every page, converted from the page’s HTML (`MarkdownRouteMixin` in `apps/llms_txt/mixins.py`). Add `/markdown/` to a page’s URL, or request the page with an `Accept: text/markdown` header. Elements with a `data-markdown-ignore` attribute are left out.
+- An agent skill, under `/.well-known/agent-skills/`.
+- The [MCP server](mcp.md) at `/mcp`, and [WebMCP](https://webmachinelearning.github.io/webmcp/) tools registered in the browser (`apps/frontend/static_src/js/webmcp`).
+- The Wagtail API: read-only at `/api/v2/`, and the v3 preview at `/api/v3-preview/`.
+- Discovery files: an API catalog at `/.well-known/api-catalog` (`apps/core/views.py`), static catalogs in `public/.well-known`, and JSON-LD structured data in pages (`apps/core/structured_data.py`).
+
+Markdown responses chosen from the `Accept` header are marked as private, because Cloudflare ignores `Vary: Accept` by default and could otherwise serve Markdown to browsers.
+
+## Search
+
+Search uses Wagtail’s database search backend, on live public pages in the current language (`apps/search/views.py`):
+
+- `/<language>/search/` is the results page.
+- `/<language>/search_json/` returns results as JSON, matching partial words, for the search dialog in the header.
+
+Both record searches as query hits, which the CMS uses for promoted search results. Searches through MCP aren’t recorded.
+
+## Front end
+
+- Templates are in `apps/core/templates`, with one file per component in `components`. `base.html` is the layout for every page.
+- The Markdown and `llms.txt` templates are Jinja2 templates, in `apps/llms_txt/jinja2`. `apps/guide/jinja2.py` turns off HTML escaping for them.
+- Styles are SCSS, built on Bootstrap 5, with one file per component in `apps/frontend/static_src/scss/components`.
+- Scripts are plain JavaScript modules. `blocking.js` sets the light or dark theme before the page renders. `main.js` loads everything else.
+- Vite+ (`vp`) builds, lints, formats and tests the front end, configured in `vite.config.ts`. The build writes a manifest that templates read with the `{% manifest %}` tag, so file names can include a hash.
+- The site sets a Content Security Policy. Inline scripts need the `csp_nonce` from the template context.
+
+## AI features in the CMS
+
+The CMS uses [Wagtail AI](https://wagtail.org/wagtail-ai/) to suggest page titles and descriptions, and to describe images. `WAGTAIL_AI` in the base settings defines three providers, configured with environment variables: `default`, `translator` and `vision`.
+
+## Environments
+
+| Environment | Settings                         | Notes                                                                   |
+| ----------- | -------------------------------- | ----------------------------------------------------------------------- |
+| Development | `apps.guide.settings.dev`        | `DEBUG` is on, which adds the `/test404/` and `/test500/` preview URLs. |
+| Tests       | `apps.guide.settings.test`       | Used by `just test` and CI.                                             |
+| Production  | `apps.guide.settings.production` | Also used by review apps, with `DEBUG` on and fixtures as content.      |

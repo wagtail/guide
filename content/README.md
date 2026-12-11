@@ -73,7 +73,7 @@ Last updated: 2026-12-11, token counts (gpt-oss-120b):
 
 ## Website prompts
 
-We use LLMs to help manage the site’s contents and experiment with the [Wagtail AI](content/https://wagtail.org/wagtail-ai/) package. The main goals are:
+We use LLMs to help manage the site’s contents and experiment with the [Wagtail AI](https://wagtail.org/wagtail-ai/) package. The main goals are:
 
 - Increased automation for site upkeep. The site and its contents is very time-consuming to maintain, as it has to keep up with updates to Wagtail.
 - Increased reusability of the contents. We want the content to be simple to access in its original format but also reusable for custom guides.
@@ -94,3 +94,11 @@ promptfoo eval -c content/evals/llms-txt/llms-txt.yaml
 ```bash
 promptfoo eval -c content/evals/page-meta.yaml
 ```
+
+## Other evals
+
+These evals have their own documentation:
+
+- [Agent readiness evals](evals/agent-readiness/README.md): which of the guide’s agent readiness features agents use, and whether they help agents answer users’ questions.
+- [Agent readiness with Harbor](evals/agent-readiness-harbor/README.md): the same questions, across coding agents and models.
+- [Translation eval with Inspect AI](evals/translations-inspect_ai/README.md): translation quality of candidate LLMs.

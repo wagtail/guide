@@ -38,6 +38,17 @@ DJANGO_SETTINGS_MODULE=apps.guide.settings.dev
   and Node, so the same `just` commands (e.g. `just backend`, `just frontend`) work from there.
 - `docker compose build`: Rebuild the image after a dependency change.
 
+## Documentation
+
+Contributor documentation is in `docs/`, listed by role in `docs/README.md`:
+
+- `docs/development/architecture.md`: how the site is built. Read it before working in an unfamiliar part of the code.
+- `docs/design-goals.md`: browser, language and accessibility support, and other goals to weigh changes against.
+- `docs/development/testing.md`: automated checks and manual QA scenarios.
+- `docs/content/style-guide.md`: writing style for the guide’s content.
+
+Update the docs in the same pull request as the change they describe.
+
 ## Coding style & naming conventions
 
 Defined in `ruff.toml`, `vite.config.ts` (Oxlint and Oxfmt), `stylelint.config.mjs`:

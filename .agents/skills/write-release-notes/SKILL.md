@@ -10,7 +10,7 @@ metadata:
 
 ## Overview
 
-Generate a CMS-user-facing release page from the official Wagtail developer release notes. The output is a Markdown file ready for review and screenshot insertion, following the [release notes guidance](../../../docs/style-guide.md#release-notes-guidance) in the style guide.
+Generate a CMS-user-facing release page from the official Wagtail developer release notes. The output is a Markdown file ready for review and screenshot insertion, following the [release notes guidance](../../../docs/content/style-guide.md#release-notes-guidance) in the style guide.
 
 Usage:
 
@@ -41,7 +41,7 @@ To detect from the context or request from the user if unclear:
 
 Always fetch the latest information from the canonical sources rather than relying on local caches.
 
-- **Style guide**: [Release notes guidance](../../../docs/style-guide.md#release-notes-guidance) — the source of truth for page structure, tone, what to include/exclude, and how to translate developer jargon.
+- **Style guide**: [Release notes guidance](../../../docs/content/style-guide.md#release-notes-guidance) — the source of truth for page structure, tone, what to include/exclude, and how to translate developer jargon.
 - **Developer release notes**: `https://docs.wagtail.org/en/latest/releases/<X.Y>.html.md`.
 - **Recent precedents**: `content/en/releases/new-in-wagtail-<previous>.md` — read at least the two most recent for tone calibration.
 - **User guide pages worth linking to**: search `content/en/` for destinations matching each new feature. Feel free to suggest documentation changes to link to.
@@ -64,11 +64,11 @@ After writing the file, report:
 - [ ] Confirm the target version with the user, or resolve "latest" via the [release schedule](https://github.com/wagtail/wagtail/wiki/Release-schedule).
 - [ ] Compute the output filename: `content/en/releases/new-in-wagtail-<X-Y>.md` (dash separator, not dot). Read it if it already exists.
 - [ ] Fetch the developer release notes Markdown source. Detect LTS designation by looking for "(LTS)" in the page title.
-- [ ] Read the [Release notes guidance](../../../docs/style-guide.md#release-notes-guidance) section of the style guide and the two most recent precedent files.
+- [ ] Read the [Release notes guidance](../../../docs/content/style-guide.md#release-notes-guidance) section of the style guide and the two most recent precedent files.
 
 ### 2. Categorize every item from the developer release notes
 
-For each entry under "What's new", "Other features", and "Bug fixes", apply the [include/exclude rules](../../../docs/style-guide.md#what-to-include-and-exclude) from the style guide:
+For each entry under "What's new", "Other features", and "Bug fixes", apply the [include/exclude rules](../../../docs/content/style-guide.md#what-to-include-and-exclude) from the style guide:
 
 - [ ] **Headline section**: significant features with CMS-user value, each becoming an H2.
 - [ ] **Other-improvements bullet**: smaller user-visible changes.
@@ -77,7 +77,7 @@ For each entry under "What's new", "Other features", and "Bug fixes", apply the 
 ### 3. Draft the page
 
 - [ ] Follow the guidance from the style guide. Preserve the closing call-to-action paragraph wording from past release pages as a starter.
-- [ ] For each headline H2, write 1–2 sentences from the user's perspective, translating developer wording per the [Content style](../../../docs/style-guide.md#content-style) guidance.
+- [ ] For each headline H2, write 1–2 sentences from the user's perspective, translating developer wording per the [Content style](../../../docs/content/style-guide.md#content-style) guidance.
 - [ ] Include a screenshot placeholder near the top of every headline section:
 
   ```html
