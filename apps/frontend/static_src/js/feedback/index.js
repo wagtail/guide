@@ -1,18 +1,88 @@
 /* global gettext */
-import { Tooltip } from 'bootstrap';
 import { getCsrfToken } from '../csrf-token';
 
-/**
- * Code to enable tooltip according to
- * https://getbootstrap.com/docs/5.2/components/tooltips/#enable-tooltips
- */
 export const handleFeedback = () => {
-  const tooltipTriggerList = document.querySelectorAll(
-    '[data-bs-toggle="tooltip"]',
+  const tooltipTriggers = document.querySelectorAll(
+    '[data-feedback-tooltip-target]',
   );
-  const tooltipList = [...tooltipTriggerList].map(
-    (tooltipTriggerEl) => new Tooltip(tooltipTriggerEl),
-  );
+
+  tooltipTriggers.forEach((trigger) => {
+    const tooltip = document.getElementById(
+      trigger.getAttribute('popovertarget'),
+    );
+
+    let triggerHovered = false;
+    let tooltipHovered = false;
+    let triggerFocused = false;
+    let hideTimeout;
+    const tooltipOffset =
+      parseFloat(window.getComputedStyle(tooltip).marginTop) || 0;
+
+    const positionTooltip = () => {
+      const buttonRect = trigger.getBoundingClientRect();
+      const tooltipHeight = tooltip.getBoundingClientRect().height;
+      const placement =
+        buttonRect.bottom + tooltipOffset + tooltipHeight > window.innerHeight
+          ? 'top'
+          : 'bottom';
+
+      tooltip.dataset.placement = placement;
+      tooltip.style.left = `${
+        buttonRect.left + buttonRect.width / 2 + window.scrollX
+      }px`;
+      tooltip.style.top = `${
+        (placement === 'top' ? buttonRect.top : buttonRect.bottom) +
+        window.scrollY
+      }px`;
+    };
+
+    const cancelHide = () => window.clearTimeout(hideTimeout);
+    const scheduleHide = () => {
+      cancelHide();
+      hideTimeout = window.setTimeout(() => {
+        if (!triggerHovered && !tooltipHovered && !triggerFocused) {
+          tooltip.hidePopover();
+        }
+      }, 200);
+    };
+    const showTooltip = () => {
+      cancelHide();
+      tooltip.showPopover();
+    };
+
+    tooltip.addEventListener('beforetoggle', (event) => {
+      if (event.newState !== 'open') return;
+
+      positionTooltip();
+      // Popover dimensions are only available once it has been displayed.
+      window.requestAnimationFrame(positionTooltip);
+    });
+    window.addEventListener('resize', positionTooltip);
+    trigger.addEventListener('mouseenter', () => {
+      triggerHovered = true;
+      showTooltip();
+    });
+    trigger.addEventListener('mouseleave', () => {
+      triggerHovered = false;
+      scheduleHide();
+    });
+    tooltip.addEventListener('mouseenter', () => {
+      tooltipHovered = true;
+      showTooltip();
+    });
+    tooltip.addEventListener('mouseleave', () => {
+      tooltipHovered = false;
+      scheduleHide();
+    });
+    trigger.addEventListener('focus', () => {
+      triggerFocused = true;
+      showTooltip();
+    });
+    trigger.addEventListener('blur', () => {
+      triggerFocused = false;
+      scheduleHide();
+    });
+  });
 
   const happyButton = document.querySelector('[data-happy-button]');
   const unhappyButton = document.querySelector('[data-unhappy-button]');
@@ -38,9 +108,6 @@ export const handleFeedback = () => {
         },
       });
       const data = await res.json();
-      tooltipList.forEach((tooltip) => {
-        tooltip.dispose();
-      });
       feedbackContainer.innerHTML = `<span dir="auto">${gettext(
         'Thanks for your feedback!',
       )}</span>`;

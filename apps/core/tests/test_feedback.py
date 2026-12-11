@@ -1,5 +1,6 @@
 import json
 
+from bs4 import BeautifulSoup
 from django.conf import settings
 from django.test import TestCase
 
@@ -87,6 +88,30 @@ class TestFeedback(TestCase):
         self.assertEqual(feedback_obj.feedback_text, "some happy feedback text")
         self.assertEqual(feedback_obj.feedback, "happy")
         self.assertEqual(feedback_obj.page.specific, self.target_page)
+
+    def test_feedback_buttons_use_native_popovers(self):
+        response = self.client.get(self.target_page.url)
+        soup = BeautifulSoup(response.content, "html.parser")
+
+        cases = [
+            ("happy", "Happy", "This page was helpful"),
+            ("unhappy", "Unhappy", "This page could be improved"),
+        ]
+        for feedback, label, description in cases:
+            with self.subTest(feedback=feedback):
+                button = soup.select_one(f"[data-{feedback}-button]")
+                popover_id = f"feedback-{feedback}-tooltip"
+                self.assertEqual(button["aria-label"], label)
+                self.assertEqual(button["aria-describedby"], popover_id)
+                self.assertEqual(button["popovertarget"], popover_id)
+                self.assertEqual(button["popovertargetaction"], "show")
+                self.assertIn("data-feedback-tooltip-target", button.attrs)
+                self.assertNotIn("data-bs-toggle", button.attrs)
+
+                popover = soup.find(id=popover_id)
+                self.assertEqual(popover["popover"], "auto")
+                self.assertEqual(popover["role"], "tooltip")
+                self.assertEqual(popover.get_text(strip=True), description)
 
     def test_csrf_token_exists(self):
         cookie = self.client.cookies.get(settings.CSRF_COOKIE_NAME)
