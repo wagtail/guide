@@ -24,11 +24,11 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
-    "@wagtail/stylelint-config-wagtail": "^2.0.1",
+    "@wagtail/stylelint-config-wagtail": "^3.0.0",
     "browserslist": "^4.30.0",
     "happy-dom": "^21.0.4",
     "sass": "^2.2.0",
-    "stylelint": "17.16.0",
+    "stylelint": "18.2.0",
     "typescript": "^7.1.2",
     "vite-plus": "^1.11.1"
   },
