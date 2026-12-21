@@ -21,6 +21,20 @@ def header(context):
     if not home:
         home = HomePage.objects.first()
 
+    page = context.get("page")
+    return {
+        "site_title": home.title,
+        "home": home,
+        "page": page,
+        "request": context.get("request"),
+        "translations": (
+            page.get_translations().live().select_related("locale") if page else []
+        ),
+    }
+
+
+@register.simple_tag
+def navigation_links(home):
     pages = (
         Page.objects.descendant_of(home)
         .filter(depth__gt=2, depth__lte=5)
@@ -28,17 +42,7 @@ def header(context):
         .public()
         .in_menu()
     )
-    page = context.get("page")
-    return {
-        "site_title": home.title,
-        "current_page": page,
-        "annotated_list": Page.get_annotated_list_qs(pages),
-        "page": page,
-        "request": context.get("request"),
-        "translations": (
-            page.get_translations().live().select_related("locale") if page else []
-        ),
-    }
+    return Page.get_annotated_list_qs(pages)
 
 
 @register.inclusion_tag("components/hreflangs.html", takes_context=True)

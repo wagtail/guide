@@ -77,8 +77,7 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        // Bootstrap 5 and our own stylesheets still use `@import`.
-        quietDeps: true,
+        // Our stylesheets still use `@import`.
         silenceDeprecations: ['import'],
       },
     },

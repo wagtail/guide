@@ -21,10 +21,6 @@ const expectSameTabLinks = async (widget) => {
 test('copy menu links use the current tab in desktop and mobile widgets', async ({
   page,
 }) => {
-  // Anonymous fixtures have no userbar, which main.js expects to register metrics.
-  await page.addInitScript(() => {
-    window.wagtail = { userbar: { registerMetric: () => {} } };
-  });
   await page.goto('/en/');
 
   await expectSameTabLinks(page.locator('.page-tools [data-copy-widget]'));

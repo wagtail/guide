@@ -94,10 +94,7 @@
 
         <div class="grid">
             <div class="app__header">
-                {# The header only varies by language - the active menu item is highlighted client-side. #}
-                {% wagtailcache 86400 header LANGUAGE_CODE %}
-                    {% header %}
-                {% endwagtailcache %}
+                {% header %}
             </div>
 
             <div class="app__content">
@@ -107,7 +104,7 @@
                         {% include "components/copy_button.html" %}
                     {% endif %}
                     {# The selector only changes when the page's translations do. #}
-                    {% wagtailcache 86400 language_selector LANGUAGE_CODE page.id %}
+                    {% wagtailcache 86400 page_language_selector LANGUAGE_CODE page.id %}
                         {% language_selector %}
                     {% endwagtailcache %}
                 </div>

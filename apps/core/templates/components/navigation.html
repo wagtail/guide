@@ -1,14 +1,18 @@
-{% load wagtailcore_tags %}
+{% load core_tags i18n wagtail_cache wagtailcore_tags %}
+{% get_current_language as LANGUAGE_CODE %}
 
 <nav class="primary-nav" data-mobile-menu>
     <div class="primary-nav__tools">
         {% include "components/theme_toggle.html" %}
         {% if page.has_markdown_route %}
-            {% include "components/copy_button.html" %}
+            {% include "components/copy_button.html" with mobile=True %}
         {% endif %}
-        {% include "components/language_selector.html" %}
+        {% include "components/language_selector.html" with mobile=True %}
     </div>
 
+    {# Only the navigation links are shared across pages in a language. #}
+    {% wagtailcache 86400 navigation LANGUAGE_CODE %}
+    {% navigation_links home as annotated_list %}
     {% for item, info in annotated_list %}
         {% if info.open %}
             <ul class="navigation"><li class="navigation__item">
@@ -22,4 +26,5 @@
         </ul>
         {% endfor %}
     {% endfor %}
+    {% endwagtailcache %}
 </nav>

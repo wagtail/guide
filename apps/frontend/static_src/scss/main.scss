@@ -4,13 +4,6 @@
 @import './functions';
 @import './mixins';
 
-// Bootstrap components and config
-@import 'bootstrap/scss/functions';
-@import 'bootstrap/scss/variables';
-@import 'bootstrap/scss/mixins';
-@import 'bootstrap/scss/dropdown';
-@import 'bootstrap/scss/modal';
-
 // Project-wide elements styles.
 @import './components/base';
 
@@ -21,7 +14,7 @@
 @import './components/copy-button';
 @import './components/autocomplete';
 @import './components/burger';
-@import './components/dropdown-toggle';
+@import './components/dropdown';
 @import './components/error-page';
 @import './components/feedback-emoji';
 @import './components/feedback';
