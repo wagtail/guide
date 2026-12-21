@@ -1,82 +1,70 @@
-@use '../mixins';
-@use '../variables';
+@use '../mixins' as *;
+@use '../variables' as *;
 
 .copy-button {
   display: inline-flex;
-  margin-inline-end: (variables.$gutter * 0.5);
+  margin-inline-end: ($gutter * 0.5);
   min-width: 130px;
 
   &__btn {
     // Prevent shift when changing text.
     min-width: 95px;
     border-radius: 0;
-    border-start-start-radius: variables.$border-radius--m;
-    border-end-start-radius: variables.$border-radius--m;
+    border-start-start-radius: $border-radius--m;
+    border-end-start-radius: $border-radius--m;
     // Prevent double border
     margin-inline-end: -1px;
   }
 
   &__toggle {
-    min-width: variables.$tap-target-size;
+    min-width: $tap-target-size;
     border-radius: 0;
-    border-start-end-radius: variables.$border-radius--m;
-    border-end-end-radius: variables.$border-radius--m;
-    padding-inline-start: (variables.$gutter * 0.4);
-    padding-inline-end: (variables.$gutter * 0.4);
+    border-start-end-radius: $border-radius--m;
+    border-end-end-radius: $border-radius--m;
+    padding-inline-start: ($gutter * 0.4);
+    padding-inline-end: ($gutter * 0.4);
     justify-content: center;
     height: 100%;
   }
 
   &__btn,
   &__toggle {
-    @include mixins.fs(xxs);
+    @include fs(xxs);
     display: flex;
     align-items: center;
-    min-height: variables.$tap-target-size;
+    min-height: $tap-target-size;
     font-weight: 500;
     padding: 10px;
-    background-color: light-dark(
-      variables.$color--white,
-      variables.$color--black
-    );
-    border: 1px solid rgba(variables.$color--grey, 0.4);
-    color: light-dark(
-      variables.$color--off-black,
-      variables.$color--light-grey
-    );
+    background-color: light-dark($color--white, $color--black);
+    border: 1px solid rgba($color--grey, 0.4);
+    color: light-dark($color--off-black, $color--light-grey);
     cursor: pointer;
-    transition: color variables.$transition;
+    transition: color $transition;
     position: relative;
 
-    @include mixins.media-query(large) {
-      @include mixins.fs(xs);
+    @include media-query(large) {
+      @include fs(xs);
       font-weight: 700;
     }
 
     &:hover,
     &:focus {
-      color: light-dark(variables.$color--active, variables.$color--light-teal);
-      border-color: light-dark(
-        variables.$color--active,
-        variables.$color--light-teal
-      );
+      color: light-dark($color--active, $color--light-teal);
+      border-color: light-dark($color--active, $color--light-teal);
       // Show a full outline around the button.
       z-index: 3;
     }
   }
 
   .dropdown-item {
-    @include mixins.fs(xs);
+    @include fs(xs);
     padding-block: 0.35rem;
     cursor: pointer;
 
     &:hover,
     &:active {
-      color: light-dark(variables.$color--active, variables.$color--light-teal);
-      background-color: light-dark(
-        transparent,
-        rgba(variables.$color--white, 0.1)
-      );
+      color: light-dark($color--active, $color--light-teal);
+      background-color: light-dark(transparent, rgba($color--white, 0.1));
     }
   }
 }

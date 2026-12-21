@@ -1,33 +1,33 @@
-@use '../variables';
+@use '../variables' as *;
 
 .version-badge {
   display: inline-block;
   margin-inline-end: 0.4em;
   padding: 1px 7px;
-  border-radius: variables.$border-radius--m;
+  border-radius: $border-radius--m;
   font-size: 0.8em;
   font-weight: 600;
   line-height: 1.4;
   vertical-align: baseline;
   background-color: light-dark(
-    rgba(variables.$color--grey, 0.12),
-    rgba(variables.$color--light-grey, 0.1)
+    rgba($color--grey, 0.12),
+    rgba($color--light-grey, 0.1)
   );
-  color: light-dark(variables.$color--grey, variables.$color--light-grey);
+  color: light-dark($color--grey, $color--light-grey);
 
   &--added {
     background-color: light-dark(
-      variables.$color--extra-light-teal,
-      rgba(variables.$color--light-teal, 0.12)
+      $color--extra-light-teal,
+      rgba($color--light-teal, 0.12)
     );
-    color: light-dark(variables.$color--teal, variables.$color--light-teal);
+    color: light-dark($color--teal, $color--light-teal);
   }
 
   &--changed {
     background-color: light-dark(
-      variables.$color--extra-light-blue,
-      rgba(variables.$color--light-blue, 0.12)
+      $color--extra-light-blue,
+      rgba($color--light-blue, 0.12)
     );
-    color: light-dark(variables.$color--blue, variables.$color--light-blue);
+    color: light-dark($color--blue, $color--light-blue);
   }
 }

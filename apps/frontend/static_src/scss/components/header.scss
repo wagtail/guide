@@ -1,15 +1,15 @@
-@use '../mixins';
-@use '../variables';
+@use '../mixins' as *;
+@use '../variables' as *;
 
 .header {
-  margin-top: variables.$gutter;
+  margin-top: $gutter;
   width: calc(100% + 16px); // burger align with right edge of lang
 
-  @include mixins.media-query(large) {
+  @include media-query(large) {
     position: sticky;
     width: auto;
-    top: (variables.$gutter * 2.5);
-    margin-top: (variables.$gutter * 2.5);
+    top: ($gutter * 2.5);
+    margin-top: ($gutter * 2.5);
   }
 
   &__identity {
@@ -17,9 +17,9 @@
     z-index: 6; // sit above primary nav overlay
     display: flex;
 
-    @include mixins.media-query(large) {
+    @include media-query(large) {
       flex-direction: column;
-      margin-bottom: (variables.$gutter * 2);
+      margin-bottom: ($gutter * 2);
     }
 
     // Mask off menu behind logo
@@ -32,26 +32,14 @@
         inset: -20px;
         background: linear-gradient(
           180deg,
-          light-dark(
-              rgba(variables.$color--page-bg, 1),
-              rgba(variables.$color--off-black, 1)
-            )
-            0%,
-          light-dark(
-              rgba(variables.$color--page-bg, 1),
-              rgba(variables.$color--off-black, 1)
-            )
-            40%,
-          light-dark(
-              rgba(variables.$color--page-bg, 0),
-              rgba(variables.$color--off-black, 0)
-            )
-            100%
+          light-dark(rgba($color--page-bg, 1), rgba($color--off-black, 1)) 0%,
+          light-dark(rgba($color--page-bg, 1), rgba($color--off-black, 1)) 40%,
+          light-dark(rgba($color--page-bg, 0), rgba($color--off-black, 0)) 100%
         );
         height: 160px;
 
         // stylelint-disable-next-line max-nesting-depth
-        @include mixins.media-query(large) {
+        @include media-query(large) {
           content: none;
         }
       }
@@ -60,24 +48,24 @@
 
   &__logo {
     .light {
-      fill: light-dark(variables.$color--white, variables.$color--black);
+      fill: light-dark($color--white, $color--black);
     }
 
     .dark {
-      fill: light-dark(variables.$color--black, variables.$color--white);
+      fill: light-dark($color--black, $color--white);
     }
   }
 
   &__logo-link {
     display: block;
     position: relative;
-    transition: opacity variables.$transition;
+    transition: opacity $transition;
     width: 48px;
-    margin-inline-end: (variables.$gutter * 0.5);
+    margin-inline-end: ($gutter * 0.5);
     overflow: hidden;
     direction: ltr;
 
-    @include mixins.media-query(large) {
+    @include media-query(large) {
       width: auto;
       inset-inline-start: -48px;
       margin-inline-end: 0;
@@ -95,16 +83,16 @@
   }
 
   &__strapline {
-    @include mixins.rem-font-size(29px); // one off font size
+    @include rem-font-size(29px); // one off font size
     font-weight: 300;
     letter-spacing: -0.5px;
 
-    @include mixins.media-query(large) {
-      @include mixins.rem-font-size(21px); // prevent wrapping
+    @include media-query(large) {
+      @include rem-font-size(21px); // prevent wrapping
     }
 
-    @media only screen and (min-width: variables.$header-large-width) {
-      @include mixins.rem-font-size(29px); // one off font size
+    @media only screen and (min-width: $header-large-width) {
+      @include rem-font-size(29px); // one off font size
     }
   }
 
@@ -113,9 +101,9 @@
     align-items: center;
     inset-inline-start: 48px;
 
-    @include mixins.media-query(large) {
+    @include media-query(large) {
       position: relative;
-      top: -(variables.$gutter);
+      top: -$gutter;
       inset-inline-start: 0;
 
       [dir='rtl'] & {
@@ -129,7 +117,7 @@
     position: absolute;
     inset-block-start: 15px;
     inset-inline-end: 12px;
-    @include mixins.media-query(large) {
+    @include media-query(large) {
       display: none;
     }
   }
@@ -142,15 +130,15 @@
     margin: 0;
     border: 0;
     background-color: transparent;
-    height: variables.$tap-target-size;
-    width: variables.$tap-target-size;
+    height: $tap-target-size;
+    width: $tap-target-size;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-inline-start: 20px;
-    transition: opacity variables.$transition;
+    transition: opacity $transition;
 
-    @include mixins.media-query(large) {
+    @include media-query(large) {
       position: relative;
       inset: auto;
 
@@ -160,10 +148,7 @@
         inset-inline-start: -24px;
         height: 30px;
         width: 1px;
-        background-color: light-dark(
-          variables.$color--off-black,
-          variables.$color--light-grey
-        );
+        background-color: light-dark($color--off-black, $color--light-grey);
         margin-inline-start: 20px;
         margin-inline-end: 20px;
       }
@@ -177,6 +162,6 @@
 
   &__search-icon {
     display: block;
-    fill: light-dark(variables.$color--black, variables.$color--white);
+    fill: light-dark($color--black, $color--white);
   }
 }

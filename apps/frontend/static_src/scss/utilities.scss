@@ -1,4 +1,4 @@
-@use 'variables';
+@use 'variables' as *;
 
 // stylelint-disable declaration-no-important
 // Using !important because we want to enforce only one style is used across the UI.
@@ -7,11 +7,11 @@
 // Set global focus outline styles so they are consistent across the UI,
 // without individual components having to explicitly define focus styles.
 *:focus-visible {
-  outline: variables.$focus-outline-width solid variables.$color-focus-outline !important;
+  outline: $focus-outline-width solid $color-focus-outline !important;
 }
 
 *:focus {
-  outline: variables.$focus-outline-width solid variables.$color-focus-outline !important;
+  outline: $focus-outline-width solid $color-focus-outline !important;
 
   &:not(:focus-visible) {
     outline: none !important;

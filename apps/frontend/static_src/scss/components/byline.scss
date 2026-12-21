@@ -1,7 +1,7 @@
-@use '../mixins';
-@use '../variables';
+@use '../mixins' as *;
+@use '../variables' as *;
 
 .byline {
-  @include mixins.fs(xs);
-  margin-bottom: variables.$gutter * 1.5;
+  @include fs(xs);
+  margin-bottom: $gutter * 1.5;
 }

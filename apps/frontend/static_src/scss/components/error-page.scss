@@ -1,4 +1,4 @@
-@use '../mixins';
+@use '../mixins' as *;
 
 .error-page {
   &__icon {
@@ -10,7 +10,7 @@
     inset: 30% 70%;
     display: none;
 
-    @include mixins.media-query(large) {
+    @include media-query(large) {
       display: block;
     }
   }

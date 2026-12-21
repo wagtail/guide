@@ -1,29 +1,28 @@
-@use '../mixins';
-@use '../variables';
+@use '../mixins' as *;
+@use '../variables' as *;
 
 .nav-buttons {
   display: flex;
   justify-content: space-between;
-  margin-bottom: (variables.$gutter * 3);
+  margin-bottom: ($gutter * 3);
   flex-direction: column;
 
-  @include mixins.media-query(medium) {
+  @include media-query(medium) {
     flex-direction: row;
   }
 
   &__link {
     display: flex;
     align-items: center;
-    padding: (variables.$gutter * 0.5) variables.$gutter;
-    border: 1px solid
-      light-dark(variables.$color--off-black, variables.$color--light-grey);
-    border-radius: variables.$border-radius--lg;
-    color: light-dark(variables.$color--blue, variables.$color--white);
+    padding: ($gutter * 0.5) $gutter;
+    border: 1px solid light-dark($color--off-black, $color--light-grey);
+    border-radius: $border-radius--lg;
+    color: light-dark($color--blue, $color--white);
     text-decoration: none;
-    transition: color variables.$transition;
-    margin-bottom: (variables.$gutter * 0.5);
+    transition: color $transition;
+    margin-bottom: ($gutter * 0.5);
 
-    @include mixins.media-query(medium) {
+    @include media-query(medium) {
       margin-bottom: 0;
     }
 
@@ -32,7 +31,7 @@
 
       width: 30px;
       height: 25px;
-      fill: light-dark(variables.$color--teal, variables.$color--light-teal);
+      fill: light-dark($color--teal, $color--light-teal);
       transform: rotateZ(calc(90deg + var(--direction-deg)));
     }
 
@@ -42,7 +41,7 @@
   }
 
   &__label {
-    @include mixins.fs(xs);
+    @include fs(xs);
     font-weight: 700;
   }
 }
