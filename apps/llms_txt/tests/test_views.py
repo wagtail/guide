@@ -4,7 +4,7 @@ import unittest
 
 from django.core.cache import cache
 from django.db import connection
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from wagtail.models import Site
@@ -120,6 +120,7 @@ class TestLLMsTxtViews(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response["Content-Type"], "text/markdown;charset=utf-8")
         self.assertIn(self.content_page.title.encode(), response.content)
+        self.assertContains(response, f"Page URL: {self.content_page.full_url}")
 
     def test_llms_full_txt_does_not_fetch_body_per_page(self):
         names = ("Second", "Third", "Fourth")
@@ -145,6 +146,35 @@ class TestLLMsTxtViews(TestCase):
         self.assertEqual(len(body_queries), 1)
         for name in names:
             self.assertIn(f"{name} page body content.".encode(), response.content)
+
+    @override_settings(
+        CACHES={
+            "default": {
+                "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+                "LOCATION": "database_cache",
+            }
+        }
+    )
+    def test_url_generation_reuses_site_root_paths(self):
+        for name in ("Second", "Third", "Fourth"):
+            ContentPageFactory(parent=self.home_page, title=f"{name} page")
+
+        for path in ("/llms.txt", "/llms-full.txt"):
+            cache.clear()
+            with self.subTest(path=path), CaptureQueriesContext(connection) as ctx:
+                response = self.client.get(path)
+
+            self.assertEqual(response.status_code, 200)
+            # One read for the rendered response and one for site root paths.
+            # Request-less URL generation repeats the latter for every page.
+            cache_read_queries = [
+                query
+                for query in ctx.captured_queries
+                if query["sql"].startswith("SELECT")
+                and 'FROM "database_cache"' in query["sql"]
+                and 'WHERE "cache_key" IN' in query["sql"]
+            ]
+            self.assertLessEqual(len(cache_read_queries), 2, cache_read_queries)
 
     def test_responses_are_cached(self):
         for path, template_name in (
