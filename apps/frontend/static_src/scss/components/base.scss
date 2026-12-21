@@ -2,7 +2,7 @@
 
 html {
   font-family: $font-family-base;
-  font-size: calc(($base-font-size / 16px) * 100%);
+  font-size: 100%;
   line-height: $base-line-height;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -25,6 +25,7 @@ html {
 }
 
 body {
+  font-size: var(--font-size-xs);
   background-color: light-dark($color--page-bg, $color--off-black);
   color: light-dark($color--off-black, $color--light-grey);
 

@@ -1,7 +1,6 @@
 // Setup
 @use 'vendor/normalize';
-@use 'breakpoints';
-@use 'font-sizes';
+@use '../css/variables.css';
 
 // Project-wide elements styles.
 @use 'components/base';

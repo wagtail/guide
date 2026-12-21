@@ -1,4 +1,0 @@
-// Preserve the gap between 598px and 599px at fractional viewport widths.
-@custom-media --small only screen and (width <= 598px);
-@custom-media --medium only screen and (width >= 599px);
-@custom-media --large only screen and (width >= 1023px);
