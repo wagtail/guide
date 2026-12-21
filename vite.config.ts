@@ -74,6 +74,14 @@ export default defineConfig({
   base: './',
   publicDir: false,
   plugins: [djangoManifest()],
+  css: {
+    transformer: 'lightningcss',
+    lightningcss: {
+      drafts: { customMedia: true },
+      // Expand aliases without Vite's default CSS down-leveling in this pass.
+      targets: {},
+    },
+  },
   build: {
     target,
     outDir: destination,

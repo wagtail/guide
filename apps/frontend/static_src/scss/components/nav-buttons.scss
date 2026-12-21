@@ -1,4 +1,3 @@
-@use '../mixins' as *;
 @use '../variables' as *;
 
 .nav-buttons {
@@ -7,7 +6,7 @@
   margin-bottom: ($gutter * 3);
   flex-direction: column;
 
-  @include media-query(medium) {
+  @media (--medium) {
     flex-direction: row;
   }
 
@@ -22,7 +21,7 @@
     transition: color $transition;
     margin-bottom: ($gutter * 0.5);
 
-    @include media-query(medium) {
+    @media (--medium) {
       margin-bottom: 0;
     }
 
@@ -41,7 +40,7 @@
   }
 
   &__label {
-    @include fs(xs);
+    font-size: var(--font-size-xs);
     font-weight: 700;
   }
 }

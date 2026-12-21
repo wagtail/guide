@@ -1,4 +1,3 @@
-@use '../mixins' as *;
 @use '../variables' as *;
 
 .feedback {
@@ -10,7 +9,7 @@
   }
 
   &__heading {
-    @include fs(s);
+    font-size: var(--font-size-s);
     font-weight: 500;
     margin-bottom: ($gutter * 0.5);
   }

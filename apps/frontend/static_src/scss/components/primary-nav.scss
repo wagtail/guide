@@ -1,4 +1,3 @@
-@use '../mixins' as *;
 @use '../variables' as *;
 
 .primary-nav {
@@ -14,12 +13,12 @@
   overflow-x: scroll;
   width: calc(100% - 10px); // compensate for reading line adjustment
 
-  @include media-query(medium) {
+  @media (--medium) {
     inset-inline-end: -($gutter * 3);
     padding: ($gutter * 6) ($gutter * 3) ($gutter * 2);
   }
 
-  @include media-query(large) {
+  @media (--large) {
     display: block;
     padding: 0;
     padding-inline-end: $gutter;
@@ -43,7 +42,7 @@
   border-bottom: 1px solid
     light-dark(rgba($color--off-black, 0.1), rgba($color--white, 0.1));
 
-  @include media-query(large) {
+  @media (--large) {
     display: none;
   }
 

@@ -1,4 +1,3 @@
-@use '../mixins' as *;
 @use '../variables' as *;
 
 .link-block {
@@ -19,14 +18,14 @@
   }
 
   &__heading {
-    font-size: $base-font-size;
+    font-size: var(--font-size-xs);
     font-weight: 700;
     line-height: 1.2;
     margin-bottom: 5px;
   }
 
   &__description {
-    @include fs(xxs);
+    font-size: var(--font-size-xxs);
     line-height: 1.2;
   }
 

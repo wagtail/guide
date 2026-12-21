@@ -1,4 +1,3 @@
-@use '../mixins' as *;
 @use '../variables' as *;
 
 .app {
@@ -7,7 +6,7 @@
     padding-bottom: $gutter;
     grid-column: 1 / span 2;
 
-    @include media-query(large) {
+    @media (--large) {
       grid-column: 1 / span 2;
       padding-bottom: ($gutter * 2);
     }
@@ -18,7 +17,7 @@
     z-index: 4;
     grid-column: 1 / span 2;
 
-    @include media-query(large) {
+    @media (--large) {
       grid-column: 4 / span 7;
       min-height: 950px; // never go below the height of the left column
       margin-top: ($gutter * 3);

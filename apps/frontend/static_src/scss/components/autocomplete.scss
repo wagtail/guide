@@ -1,4 +1,3 @@
-@use '../mixins' as *;
 @use '../variables' as *;
 
 .autocomplete {
@@ -7,7 +6,7 @@
   $meta-color: light-dark($color--grey, $color--light-teal);
 
   &__count {
-    @include fs(s);
+    font-size: var(--font-size-s);
     top: $gutter;
     text-align: end;
     color: $meta-color;
@@ -49,7 +48,7 @@
   }
 
   &__heading {
-    @include fs(s);
+    font-size: var(--font-size-s);
     font-weight: 700;
     margin-bottom: 5px;
     color: light-dark($color--off-black, $color--light-grey);
@@ -57,14 +56,14 @@
   }
 
   &__meta {
-    @include fs(xxs);
+    font-size: var(--font-size-xxs);
     // stylelint-disable-next-line property-disallowed-list
     text-transform: uppercase;
     color: $meta-color;
   }
 
   &__description {
-    @include fs(xs);
+    font-size: var(--font-size-xs);
     color: $meta-color;
     margin-bottom: 0;
   }

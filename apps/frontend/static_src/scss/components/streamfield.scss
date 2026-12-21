@@ -1,4 +1,3 @@
-@use '../mixins' as *;
 @use '../variables' as *;
 
 .streamfield {
@@ -6,20 +5,20 @@
   max-width: 900px;
 
   h2 {
-    @include fs(xxl);
+    font-size: var(--font-size-xxl);
     margin-top: ($gutter * 2);
     margin-bottom: $gutter;
     font-weight: 700;
   }
 
   h3 {
-    @include fs(l);
+    font-size: var(--font-size-l);
     margin-bottom: $gutter;
     font-weight: 700;
   }
 
   h4 {
-    font-size: $base-font-size;
+    font-size: var(--font-size-xs);
     margin-bottom: $gutter;
     font-weight: 700;
   }

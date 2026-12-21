@@ -1,4 +1,3 @@
-@use '../mixins' as *;
 @use '../variables' as *;
 
 .navigation {
@@ -15,7 +14,7 @@
   }
 
   &__link {
-    @include fs(xxs);
+    font-size: var(--font-size-xxs);
     display: flex;
     align-items: center;
     padding: 5px 10px;
@@ -32,7 +31,7 @@
     }
 
     &--heading {
-      @include fs(xs);
+      font-size: var(--font-size-xs);
       font-weight: 700;
     }
 
