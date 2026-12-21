@@ -1,4 +1,4 @@
-enableGlobalVirtualStore: true
+virtualStoreType: global
 
 overrides:
   # Keep Vite and Vitest aligned with the versions bundled by Vite+.
