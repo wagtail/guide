@@ -104,6 +104,7 @@ Both record searches as query hits, which the CMS uses for promoted search resul
 - Templates are in `apps/core/templates`, with one file per component in `components`. `base.html` is the layout for every page.
 - The Markdown and `llms.txt` templates are Jinja2 templates, in `apps/llms_txt/jinja2`. `apps/guide/jinja2.py` turns off HTML escaping for them.
 - Styles are written in Sass, with one file per component in `apps/frontend/static_src/scss/components`. The copy and language dropdowns use native popovers with CSS anchor positioning, and search uses a native modal dialog.
+- Shared viewport queries live in `breakpoints.scss` as named `@custom-media` rules. Vite runs Lightning CSS after Sass to expand the aliases in both development and builds. `font-sizes.scss` defines the responsive type scale as CSS custom properties in `rem`.
 - Scripts are strict TypeScript modules. `blocking.ts` sets the light or dark theme before the page renders. `main.ts` loads everything else. Django still resolves the compiled assets as `blocking.js` and `main.js` in the manifest.
 - Vite+ (`vp`) builds, lints, formats and tests the front end, configured in `vite.config.ts`. The build writes a manifest that templates read with the `{% manifest %}` tag, so file names can include a hash.
 - The site sets a Content Security Policy. Inline scripts need the `csp_nonce` from the template context.

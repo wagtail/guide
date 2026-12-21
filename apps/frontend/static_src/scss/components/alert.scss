@@ -1,4 +1,3 @@
-@use '../mixins' as *;
 @use '../variables' as *;
 
 .alert {
@@ -56,7 +55,7 @@
   // Extra specificity to override default StreamField values
   .streamfield & {
     #{$root}__heading {
-      @include rem-font-size($base-font-size);
+      font-size: var(--font-size-xs);
       font-weight: 700;
       /* stylelint-disable-next-line declaration-no-important */
       margin: 0 !important;

@@ -1,6 +1,7 @@
 // Setup
 @use 'vendor/normalize';
-@use 'mixins';
+@use 'breakpoints';
+@use 'font-sizes';
 
 // Project-wide elements styles.
 @use 'components/base';

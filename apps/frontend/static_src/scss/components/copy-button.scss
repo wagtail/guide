@@ -1,4 +1,3 @@
-@use '../mixins' as *;
 @use '../variables' as *;
 
 .copy-button {
@@ -29,7 +28,7 @@
 
   &__btn,
   &__toggle {
-    @include fs(xxs);
+    font-size: var(--font-size-xxs);
     display: flex;
     align-items: center;
     min-height: $tap-target-size;
@@ -42,8 +41,8 @@
     transition: color $transition;
     position: relative;
 
-    @include media-query(large) {
-      @include fs(xs);
+    @media (--large) {
+      font-size: var(--font-size-xs);
       font-weight: 700;
     }
 
@@ -57,7 +56,7 @@
   }
 
   .dropdown-item {
-    @include fs(xs);
+    font-size: var(--font-size-xs);
     padding-block: 0.35rem;
     cursor: pointer;
 

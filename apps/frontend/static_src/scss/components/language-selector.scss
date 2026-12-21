@@ -1,9 +1,8 @@
-@use '../mixins' as *;
 @use '../variables' as *;
 
 .language-selector {
   &__toggle {
-    @include fs(xxs);
+    font-size: var(--font-size-xxs);
     min-height: $tap-target-size;
     display: inline-flex;
     align-items: center;
@@ -16,8 +15,8 @@
     cursor: pointer;
     transition: color $transition;
 
-    @include media-query(large) {
-      @include fs(xs);
+    @media (--large) {
+      font-size: var(--font-size-xs);
       font-weight: 700;
     }
 
@@ -29,7 +28,7 @@
   }
 
   &__dropdown-item {
-    @include fs(xxs);
+    font-size: var(--font-size-xxs);
     max-inline-size: 200px;
 
     &:hover,

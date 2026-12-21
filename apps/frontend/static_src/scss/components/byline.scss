@@ -1,7 +1,6 @@
-@use '../mixins' as *;
 @use '../variables' as *;
 
 .byline {
-  @include fs(xs);
+  font-size: var(--font-size-xs);
   margin-bottom: $gutter * 1.5;
 }

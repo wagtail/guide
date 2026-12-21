@@ -1,8 +1,7 @@
-@use '../mixins' as *;
 @use '../variables' as *;
 
 .dropdown-toggle {
-  @include fs(xs);
+  font-size: var(--font-size-xs);
   font-weight: 700;
 
   white-space: nowrap;
