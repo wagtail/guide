@@ -4,25 +4,26 @@ How to run the automated checks, and how to test changes manually.
 
 ## Automated checks
 
-| Command              | Purpose                                                      |
-| -------------------- | ------------------------------------------------------------ |
-| `just test`          | Run the backend and frontend tests.                          |
-| `just test-backend`  | Run the Django tests, with the test settings.                |
-| `just test-frontend` | Run the JavaScript tests, with Vitest.                       |
-| `just test-coverage` | Run the Django tests and report on coverage.                 |
-| `just lint`          | Check code style and formatting, including Markdown.         |
-| `just e2e`           | Run the end-to-end and accessibility tests, with Playwright. |
+| Command              | Purpose                                                         |
+| -------------------- | --------------------------------------------------------------- |
+| `just test`          | Run the backend and frontend tests.                             |
+| `just test-backend`  | Run the Django tests, with the test settings.                   |
+| `just test-frontend` | Run the TypeScript tests, with Vitest.                          |
+| `just typecheck`     | Check TypeScript for the frontend, tests and Cloudflare worker. |
+| `just test-coverage` | Run the Django tests and report on coverage.                    |
+| `just lint`          | Check code style and formatting, including Markdown.            |
+| `just e2e`           | Run the end-to-end and accessibility tests, with Playwright.    |
 
 To run a subset of the tests:
 
 ```sh
 # One Django test module.
 DJANGO_SETTINGS_MODULE=apps.guide.settings.test uv run python manage.py test apps.core.tests.test_header
-# JavaScript tests matching a name.
-npm test -- debounce
+# TypeScript tests matching a name.
+pnpm test debounce
 ```
 
-Django tests are in each app’s `tests` folder, in modules named `test_*.py`. They create their data with the factories in `apps/core/factories.py` and `apps/custom_media/factories.py`. JavaScript tests are `*.test.js` files next to the code they cover.
+Django tests are in each app’s `tests` folder, in modules named `test_*.py`. They create their data with the factories in `apps/core/factories.py` and `apps/custom_media/factories.py`. TypeScript tests are `*.test.ts` files next to the code they cover.
 
 CI runs on every pull request, and on `main`. It checks the Dockerfiles, builds and lints the front end, then runs both test suites, Django’s system checks, and a check for missing migrations, with PostgreSQL as the database. See `.github/workflows/ci.yml`.
 

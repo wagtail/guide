@@ -1,3 +1,6 @@
+@use '../mixins';
+@use '../variables';
+
 .link-block {
   $root: &;
 
@@ -7,29 +10,29 @@
   &__container {
     display: flex;
     align-items: center;
-    margin-inline-end: ($gutter * 2);
+    margin-inline-end: (variables.$gutter * 2);
   }
 
   &__icon {
     width: 50px;
-    margin-inline-end: ($gutter * 0.5);
+    margin-inline-end: (variables.$gutter * 0.5);
   }
 
   &__heading {
-    font-size: $base-font-size;
+    font-size: variables.$base-font-size;
     font-weight: 700;
     line-height: 1.2;
     margin-bottom: 5px;
   }
 
   &__description {
-    @include fs(xxs);
+    @include mixins.fs(xxs);
     line-height: 1.2;
   }
 
   &:hover,
   &:focus {
     cursor: pointer;
-    color: $color--secondary;
+    color: variables.$color--secondary;
   }
 }

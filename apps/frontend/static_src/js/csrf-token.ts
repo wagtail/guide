@@ -5,4 +5,5 @@
  * @returns {string?}
  */
 export const getCsrfToken = () =>
-  document.querySelector('[name="csrfmiddlewaretoken"]')?.value;
+  document.querySelector<HTMLInputElement>('[name="csrfmiddlewaretoken"]')
+    ?.value;

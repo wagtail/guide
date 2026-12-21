@@ -1,25 +1,32 @@
+@use '../mixins';
+@use '../variables';
+
 .primary-nav {
   display: none;
   position: absolute;
   z-index: 5;
-  background-color: light-dark($color--page-bg, $color--off-black);
-  padding: ($gutter * 6) $gutter ($gutter * 2);
+  background-color: light-dark(
+    variables.$color--page-bg,
+    variables.$color--off-black
+  );
+  padding: (variables.$gutter * 6) variables.$gutter (variables.$gutter * 2);
   top: 0;
-  inset-inline: -10px (-$gutter); // ensure vertical reading line is aligned
+  inset-inline: -10px (-(variables.$gutter)); // ensure vertical reading line is aligned
   max-height: 100vh;
   height: 100vh;
   overflow-x: scroll;
   width: calc(100% - 10px); // compensate for reading line adjustment
 
-  @include media-query(medium) {
-    inset-inline-end: -($gutter * 3);
-    padding: ($gutter * 6) ($gutter * 3) ($gutter * 2);
+  @include mixins.media-query(medium) {
+    inset-inline-end: -(variables.$gutter * 3);
+    padding: (variables.$gutter * 6) (variables.$gutter * 3)
+      (variables.$gutter * 2);
   }
 
-  @include media-query(large) {
+  @include mixins.media-query(large) {
     display: block;
     padding: 0;
-    padding-inline-end: $gutter;
+    padding-inline-end: variables.$gutter;
     background-color: transparent;
     overflow: visible auto;
     position: relative;
@@ -34,13 +41,16 @@
 }
 
 .primary-nav__tools {
-  margin-top: ($gutter * 2);
-  margin-bottom: ($gutter * 2);
-  padding-bottom: $gutter;
+  margin-top: (variables.$gutter * 2);
+  margin-bottom: (variables.$gutter * 2);
+  padding-bottom: variables.$gutter;
   border-bottom: 1px solid
-    light-dark(rgba($color--off-black, 0.1), rgba($color--white, 0.1));
+    light-dark(
+      rgba(variables.$color--off-black, 0.1),
+      rgba(variables.$color--white, 0.1)
+    );
 
-  @include media-query(large) {
+  @include mixins.media-query(large) {
     display: none;
   }
 
@@ -49,7 +59,7 @@
   }
 
   .copy-button {
-    margin-top: $gutter;
+    margin-top: variables.$gutter;
     margin-inline-end: 0;
 
     .copy-button__toggle {
@@ -58,6 +68,6 @@
   }
 
   .language-selector {
-    margin-top: $gutter;
+    margin-top: variables.$gutter;
   }
 }

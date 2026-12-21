@@ -1,12 +1,15 @@
+@use '../mixins';
+@use '../variables';
+
 .app {
   &__header {
     position: relative;
-    padding-bottom: $gutter;
+    padding-bottom: variables.$gutter;
     grid-column: 1 / span 2;
 
-    @include media-query(large) {
+    @include mixins.media-query(large) {
       grid-column: 1 / span 2;
-      padding-bottom: ($gutter * 2);
+      padding-bottom: (variables.$gutter * 2);
     }
   }
 
@@ -15,12 +18,12 @@
     z-index: 4;
     grid-column: 1 / span 2;
 
-    @include media-query(large) {
+    @include mixins.media-query(large) {
       grid-column: 4 / span 7;
       min-height: 950px; // never go below the height of the left column
-      margin-top: ($gutter * 3);
+      margin-top: (variables.$gutter * 3);
       // prevent content butting up against footer
-      padding-bottom: ($gutter * 5);
+      padding-bottom: (variables.$gutter * 5);
     }
   }
 }

@@ -74,14 +74,6 @@ export default defineConfig({
   base: './',
   publicDir: false,
   plugins: [djangoManifest()],
-  css: {
-    preprocessorOptions: {
-      scss: {
-        // Our stylesheets still use `@import`.
-        silenceDeprecations: ['import'],
-      },
-    },
-  },
   build: {
     target,
     outDir: destination,
@@ -90,8 +82,8 @@ export default defineConfig({
     modulePreload: false,
     rolldownOptions: {
       input: {
-        blocking: join(source, 'js', 'blocking.js'),
-        main: join(source, 'js', 'main.js'),
+        blocking: join(source, 'js', 'blocking.ts'),
+        main: join(source, 'js', 'main.ts'),
       },
       output: {
         entryFileNames: '[name]-[hash].js',
@@ -107,17 +99,23 @@ export default defineConfig({
       suspicious: 'error',
       perf: 'error',
     },
-    ignorePatterns: ['apps/frontend/static/**', 'cloudflare/**'],
+    ignorePatterns: ['apps/frontend/static/**', 'cloudflare/dist/**'],
   },
   fmt: {
     printWidth: 80,
     singleQuote: true,
     trailingComma: 'all',
     quoteProps: 'consistent',
-    ignorePatterns: ['apps/frontend/static/**', '**/vendor/**', '*.html'],
+    ignorePatterns: [
+      'apps/frontend/static/**',
+      '**/vendor/**',
+      'cloudflare/dist/**',
+      'pnpm-lock.yaml',
+      '*.html',
+    ],
   },
   test: {
     environment: 'happy-dom',
-    include: ['apps/frontend/static_src/**/*.test.js'],
+    include: ['apps/frontend/static_src/**/*.test.ts'],
   },
 });

@@ -19,7 +19,7 @@ An API token is a secret key that an integration sends with each request to the 
 A few things to know about tokens:
 
 - **A token is only shown once.** Wagtail only stores a scrambled version of each token, so nobody can view it again after creation, not even administrators.
-- **Tokens start with** **`wagtail_`****.** This makes it easier for security tools to detect a token that's been shared by mistake, for example in a public code repository.
+- **Tokens start with `wagtail_`.** This makes it easier for security tools to detect a token that's been shared by mistake, for example in a public code repository.
 - **Revoking is immediate.** Once you revoke a token, the API stops accepting it for anything other than public content.
 
 Warning

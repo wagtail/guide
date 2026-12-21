@@ -70,6 +70,7 @@ test.describe('mobile page controls', () => {
     const menu = page.locator('#copy-options-mobile');
     await expect(menu).toBeVisible();
     const bounds = await menu.boundingBox();
+    if (!bounds) throw new Error('Copy menu has no bounding box');
     expect(bounds.x).toBeGreaterThanOrEqual(0);
     expect(bounds.x + bounds.width).toBeLessThanOrEqual(320);
     await expect(

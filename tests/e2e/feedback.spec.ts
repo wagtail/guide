@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+import type { Feedback } from '../../apps/frontend/static_src/js/api-types';
+
 const contentPage = '/en/tutorial/getting-started/';
 
 test('feedback popovers support hover and keyboard focus and dismissal', async ({
@@ -88,12 +90,18 @@ test('feedback popover flips above its trigger at the bottom viewport edge', asy
     .poll(async () => {
       const buttonBox = await happy.boundingBox();
       const tooltipBox = await tooltip.boundingBox();
-      return tooltipBox.y + tooltipBox.height <= buttonBox.y;
+      return (
+        !!buttonBox &&
+        !!tooltipBox &&
+        tooltipBox.y + tooltipBox.height <= buttonBox.y
+      );
     })
     .toBe(true);
 
   const buttonBox = await happy.boundingBox();
   const tooltipBox = await tooltip.boundingBox();
+  if (!buttonBox || !tooltipBox)
+    throw new Error('Feedback controls have no bounding box');
   expect(tooltipBox.y).toBeGreaterThanOrEqual(0);
   expect(tooltipBox.y + tooltipBox.height).toBeLessThanOrEqual(500);
   expect(tooltipBox.y + tooltipBox.height).toBeLessThanOrEqual(buttonBox.y);
@@ -121,6 +129,7 @@ test('feedback popover follows its trigger when the viewport resizes', async ({
     .poll(async () => {
       const buttonBox = await happy.boundingBox();
       const tooltipBox = await tooltip.boundingBox();
+      if (!buttonBox || !tooltipBox) return Infinity;
       return Math.abs(
         tooltipBox.x +
           tooltipBox.width / 2 -
@@ -130,6 +139,8 @@ test('feedback popover follows its trigger when the viewport resizes', async ({
     .toBeLessThanOrEqual(1);
 
   const resizedButtonBox = await happy.boundingBox();
+  if (!initialButtonBox || !resizedButtonBox)
+    throw new Error('Feedback button has no bounding box');
   expect(resizedButtonBox.x).toBeGreaterThan(initialButtonBox.x + 100);
 });
 
@@ -138,7 +149,7 @@ test('feedback popover is centered below its trigger on an RTL page', async ({
 }) => {
   await page.goto(contentPage);
   await page.locator('html').evaluate((element) => {
-    element.dir = 'rtl';
+    element.setAttribute('dir', 'rtl');
   });
 
   const happy = page.getByRole('button', { name: 'Happy', exact: true });
@@ -153,6 +164,8 @@ test('feedback popover is centered below its trigger on an RTL page', async ({
 
   const buttonBox = await happy.boundingBox();
   const tooltipBox = await tooltip.boundingBox();
+  if (!buttonBox || !tooltipBox)
+    throw new Error('Feedback controls have no bounding box');
   expect(tooltipBox.x + tooltipBox.width / 2).toBeCloseTo(
     buttonBox.x + buttonBox.width / 2,
     0,
@@ -166,11 +179,12 @@ test.describe('touch', () => {
   test('tap shows the popover and feedback submission still works', async ({
     page,
   }) => {
-    const feedbackRequests = [];
-    let releaseFeedback;
-    const feedbackGate = new Promise((resolve) => {
-      releaseFeedback = resolve;
-    });
+    const feedbackRequests: (
+      | { feedback: Feedback }
+      | { pk: number; feedback_text: string }
+    )[] = [];
+    const { promise: feedbackGate, resolve: releaseFeedback } =
+      Promise.withResolvers<void>();
 
     await page.route(`**${contentPage}`, async (route) => {
       if (route.request().method() === 'POST') {

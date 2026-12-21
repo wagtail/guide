@@ -3,7 +3,7 @@
 // applied after this worker runs.
 
 // When any cookie in this list is present in the request, cache will be skipped
-const PRIVATE_COOKIES = ['csrftoken', 'sessionid'];
+const PRIVATE_COOKIES = new Set(['csrftoken', 'sessionid']);
 
 // These querystring keys are stripped from the request as they are generally not
 // needed by the origin.
@@ -29,17 +29,15 @@ const STRIP_VALUELESS_QUERYSTRING_KEYS = true;
 
 // Only these status codes should be considered cacheable
 // (from https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html#sec13.4)
-const CACHABLE_HTTP_STATUS_CODES = [200, 203, 206, 300, 301, 410];
+const CACHABLE_HTTP_STATUS_CODES = new Set([200, 203, 206, 300, 301, 410]);
 
-addEventListener('fetch', (event) => {
+addEventListener('fetch', (event: FetchEvent) => {
   event.respondWith(main(event));
 });
 
-async function main(event) {
+async function main(event: FetchEvent) {
   const cache = caches.default;
-  let request = event.request;
-  let strippedParams;
-  [request, strippedParams] = stripQuerystring(request);
+  const [request, strippedParams] = stripQuerystring(event.request);
 
   if (!requestIsCachable(request)) {
     // If the request isn't cacheable, return a Response directly from the origin.
@@ -67,7 +65,7 @@ async function main(event) {
 /*
  * Cacheability Utilities
  */
-function requestIsCachable(request) {
+function requestIsCachable(request: Request) {
   /*
    * Given a Request, determine if it should be cached.
    * Only GET and HEAD requests can be cached (the Cache API rejects others,
@@ -76,18 +74,20 @@ function requestIsCachable(request) {
   return ['GET', 'HEAD'].includes(request.method) && !hasPrivateCookie(request);
 }
 
-function responseIsCachable(response) {
+function responseIsCachable(response: Response) {
   /*
    * Given a Response, determine if it should be cached.
    * Currently the only factor here is whether the status code is cachable.
    */
-  return CACHABLE_HTTP_STATUS_CODES.includes(response.status);
+  return CACHABLE_HTTP_STATUS_CODES.has(response.status);
 }
 
 /*
  * Request Utilities
  */
-function stripQuerystring(request) {
+type StrippedParams = Record<string, string | string[]>;
+
+function stripQuerystring(request: Request): [Request, StrippedParams] {
   /**
    * Given a Request, return a new Request with the ignored or blank querystring keys stripped out,
    * along with an object representing the stripped values.
@@ -98,14 +98,11 @@ function stripQuerystring(request) {
     url.searchParams.has(v),
   );
 
-  let strippedParams = {};
+  const strippedParams: StrippedParams = {};
 
-  if (stripKeys.length) {
-    stripKeys.reduce((acc, key) => {
-      acc[key] = url.searchParams.getAll(key);
-      url.searchParams.delete(key);
-      return acc;
-    }, strippedParams);
+  for (const key of stripKeys) {
+    strippedParams[key] = url.searchParams.getAll(key);
+    url.searchParams.delete(key);
   }
 
   if (STRIP_VALUELESS_QUERYSTRING_KEYS) {
@@ -121,7 +118,7 @@ function stripQuerystring(request) {
   return [new Request(url, request), strippedParams];
 }
 
-function hasPrivateCookie(request) {
+function hasPrivateCookie(request: Request) {
   /*
    * Given a Request, determine if one of the 'private' cookies are present.
    */
@@ -134,16 +131,17 @@ function hasPrivateCookie(request) {
     .split(';')
     .map((cookie) => cookie.split('=')[0].trim());
 
-  return PRIVATE_COOKIES.some((privateCookieName) =>
-    requestCookieNames.includes(privateCookieName),
-  );
+  return requestCookieNames.some((name) => PRIVATE_COOKIES.has(name));
 }
 
 /**
  * Response Utilities
  */
 
-function replaceStrippedQsOnRedirectResponse(response, strippedParams) {
+function replaceStrippedQsOnRedirectResponse(
+  response: Response,
+  strippedParams: StrippedParams,
+) {
   /**
    * Given an existing Response, and an object of stripped querystring keys,
    * determine if the response is a redirect.
@@ -171,7 +169,7 @@ function replaceStrippedQsOnRedirectResponse(response, strippedParams) {
     }
 
     for (const [key, value] of Object.entries(strippedParams)) {
-      locationUrl.searchParams.append(key, value);
+      locationUrl.searchParams.append(key, String(value));
     }
 
     let newLocation;
@@ -191,6 +189,6 @@ function replaceStrippedQsOnRedirectResponse(response, strippedParams) {
 /**
  * URL Utilities
  */
-function isUrlAbsolute(url) {
+function isUrlAbsolute(url: string) {
   return url.indexOf('://') > 0 || url.indexOf('//') === 0;
 }

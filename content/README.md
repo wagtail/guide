@@ -1,6 +1,6 @@
 ## Website contents
 
-We version the site’s contents as a [historical record](https://guide.wagtail.org/en/about/#historical-copies) and to simplify content reuse and experimentation with agents. Run `./content/fetch_content.py && npm run format` to retrieve the latest copy.
+We version the site’s contents as a [historical record](https://guide.wagtail.org/en/about/#historical-copies) and to simplify content reuse and experimentation with agents. Run `./content/fetch_content.py && pnpm run format` to retrieve the latest copy.
 
 ### Versioned content
 

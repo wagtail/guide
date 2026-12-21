@@ -1,3 +1,5 @@
+@use '../mixins';
+
 .grid {
-  @include grid-layout();
+  @include mixins.grid-layout();
 }

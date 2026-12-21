@@ -1,4 +1,44 @@
+import type { Feedback, FeedbackResponse, SearchResult } from '../api-types';
 import { getCsrfToken } from '../csrf-token';
+
+interface ToolInputs {
+  search_docs: { query: string; limit?: number };
+  submit_page_feedback: { feedback: Feedback; comment?: string };
+  fetch_page_markdown: Record<string, never>;
+  fetch_llms_index: Record<string, never>;
+}
+
+export type WebMcpTool = {
+  [Name in keyof ToolInputs]: {
+    name: Name;
+    description: string;
+    annotations?: { readOnlyHint?: boolean; consequentialHint?: boolean };
+    inputSchema: {
+      type: 'object';
+      properties: Record<
+        string,
+        { type: 'string' | 'integer'; description: string; enum?: string[] }
+      >;
+      required?: (keyof ToolInputs[Name])[];
+    };
+    execute: (input: ToolInputs[Name]) => Promise<unknown>;
+    signal: AbortSignal;
+  };
+}[keyof ToolInputs];
+
+interface ModelContext {
+  registerTool(tool: WebMcpTool): void | Promise<void>;
+}
+
+declare global {
+  interface Document {
+    modelContext?: ModelContext;
+  }
+
+  interface Navigator {
+    modelContext?: ModelContext;
+  }
+}
 
 /**
  * Register WebMCP tools so AI agents can search the docs and submit
@@ -52,10 +92,10 @@ export const initWebMcp = async () => {
 
           try {
             const response = await fetch(searchUrl);
-            const results = await response.json();
+            const results: SearchResult[] = await response.json();
             return results.slice(0, limit || 10);
           } catch (err) {
-            return `Search failed: ${err.message}`;
+            return `Search failed: ${err instanceof Error ? err.message : String(err)}`;
           }
         },
         ...requestOptions,
@@ -88,18 +128,18 @@ export const initWebMcp = async () => {
               method: 'POST',
               body: JSON.stringify({ feedback }),
               headers: {
-                'X-CSRFToken': getCsrfToken(),
+                'X-CSRFToken': String(getCsrfToken()),
                 'Content-type': 'application/json; charset=UTF-8',
               },
             });
-            const data = await response.json();
+            const data: FeedbackResponse = await response.json();
 
             if (data.pk && comment) {
               await fetch(window.location.pathname, {
                 method: 'POST',
                 body: JSON.stringify({ pk: data.pk, feedback_text: comment }),
                 headers: {
-                  'X-CSRFToken': getCsrfToken(),
+                  'X-CSRFToken': String(getCsrfToken()),
                   'Content-type': 'application/json; charset=UTF-8',
                 },
               });
@@ -107,7 +147,7 @@ export const initWebMcp = async () => {
 
             return `Feedback (${feedback}) submitted for this page.`;
           } catch (err) {
-            return `Feedback submission failed: ${err.message}`;
+            return `Feedback submission failed: ${err instanceof Error ? err.message : String(err)}`;
           }
         },
         ...requestOptions,
@@ -122,7 +162,7 @@ export const initWebMcp = async () => {
           properties: {},
         },
         execute: async () => {
-          const url = document.querySelector(
+          const url = document.querySelector<HTMLLinkElement>(
             'link[rel="alternate"][type^="text/markdown"]',
           )?.href;
 
@@ -140,7 +180,7 @@ export const initWebMcp = async () => {
               ...(tokens !== null && { tokens: parseInt(tokens, 10) }),
             };
           } catch (err) {
-            return `Markdown fetch failed: ${err.message}`;
+            return `Markdown fetch failed: ${err instanceof Error ? err.message : String(err)}`;
           }
         },
         ...requestOptions,
@@ -161,7 +201,7 @@ export const initWebMcp = async () => {
             const response = await fetch(url);
             return { url, markdown: await response.text() };
           } catch (err) {
-            return `llms.txt fetch failed: ${err.message}`;
+            return `llms.txt fetch failed: ${err instanceof Error ? err.message : String(err)}`;
           }
         },
         ...requestOptions,

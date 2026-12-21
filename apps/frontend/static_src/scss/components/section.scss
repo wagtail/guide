@@ -1,21 +1,24 @@
+@use '../mixins';
+@use '../variables';
+
 .section {
   $root: &;
-  margin-bottom: ($gutter * 2);
-  max-width: $content-max-width;
+  margin-bottom: (variables.$gutter * 2);
+  max-width: variables.$content-max-width;
 
   &__container {
     display: flex;
     text-decoration: none;
     flex-direction: column;
 
-    @include media-query(large) {
+    @include mixins.media-query(large) {
       flex-direction: row;
     }
 
     &:hover,
     &:focus {
       #{$root}__heading {
-        color: $color--primary;
+        color: variables.$color--primary;
       }
 
       .svg-icon__animated-path {
@@ -30,10 +33,10 @@
     flex-basis: 100px;
     min-width: 100px;
     max-width: 100px;
-    margin-inline-end: ($gutter * 2);
+    margin-inline-end: (variables.$gutter * 2);
 
     .svg-icon__original-path {
-      fill: light-dark(currentcolor, $color--white);
+      fill: light-dark(currentcolor, variables.$color--white);
     }
 
     .svg-icon--flip-rtl {
@@ -42,16 +45,16 @@
   }
 
   &__heading {
-    @include fs(xl);
-    color: light-dark($color--black, $color--white);
-    margin-bottom: ($gutter * 0.25);
+    @include mixins.fs(xl);
+    color: light-dark(variables.$color--black, variables.$color--white);
+    margin-bottom: (variables.$gutter * 0.25);
     font-weight: 700;
-    transition: color $transition;
+    transition: color variables.$transition;
   }
 
   &__description {
-    @include fs(xs);
-    color: light-dark($color--grey, $color--light-grey);
+    @include mixins.fs(xs);
+    color: light-dark(variables.$color--grey, variables.$color--light-grey);
     margin: 0;
   }
 }

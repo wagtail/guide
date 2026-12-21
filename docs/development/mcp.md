@@ -40,7 +40,7 @@ The server doesn't offer change notifications (`subscriptions/listen`), as its t
 To try the server locally, run the development server and connect the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) to `http://localhost:8000/mcp`, using its proxy connection rather than a direct one. Direct connections come from the Inspector's own origin, which the server rejects.
 
 ```sh
-npx @modelcontextprotocol/inspector
+pnpm dlx @modelcontextprotocol/inspector
 ```
 
 ## Operations

@@ -1,0 +1,13 @@
+enableGlobalVirtualStore: true
+
+overrides:
+  # Keep Vite and Vitest aligned with the versions bundled by Vite+.
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vitest: 5.1.2
+
+  # The modern Sass API used by this Vite release also works with Sass 2.
+  '@voidzero-dev/vite-plus-core@8.4.4001>sass:peer': '^1.70.0 || ^2.0.0'
+
+# Sass resolves the watcher's prebuilt binaries on supported platforms.
+allowBuilds:
+  '@parcel/watcher': false
