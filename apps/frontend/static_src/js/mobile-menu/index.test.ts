@@ -2,9 +2,9 @@ import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 import MobileMenu from '.';
 
 describe('MobileMenu', () => {
-  let instance;
-  let toggle;
-  let menu;
+  let instance: MobileMenu;
+  let toggle: HTMLButtonElement;
+  let menu: Element;
 
   beforeEach(() => {
     document.body.className = '';
@@ -12,8 +12,10 @@ describe('MobileMenu', () => {
             <button data-mobile-menu-toggle aria-expanded="false"></button>
             <nav data-mobile-menu></nav>
         `;
-    toggle = document.querySelector('[data-mobile-menu-toggle]');
-    menu = document.querySelector('[data-mobile-menu]');
+    toggle = document.querySelector<HTMLButtonElement>(
+      '[data-mobile-menu-toggle]',
+    )!;
+    menu = document.querySelector('[data-mobile-menu]')!;
     instance = new MobileMenu(toggle);
   });
 

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vite-plus/test';
 import {
+  type ContentMetric,
   countInternalLinks,
   estimatePageEmissions,
   formatPageEmissions,
@@ -141,7 +142,7 @@ describe('formatPageEmissions', () => {
 
 describe('initContentMetrics', () => {
   it('registers the content metrics with the userbar', () => {
-    const registered = [];
+    const registered: ContentMetric[] = [];
     window.wagtail = {
       userbar: { registerMetric: (metric) => registered.push(metric) },
     };

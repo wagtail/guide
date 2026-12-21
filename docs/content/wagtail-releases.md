@@ -36,7 +36,7 @@ For pages with changed content or images, sync translations in the CMS without p
 
 ## 5. Update the copy of the content
 
-Run `./content/fetch_content.py && npm run format` to update the versioned copy of the published content. See [Website contents](../../content/README.md).
+Run `./content/fetch_content.py && pnpm run format` to update the versioned copy of the published content. See [Website contents](../../content/README.md).
 
 ## Upgrading the site
 

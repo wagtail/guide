@@ -3,15 +3,10 @@ class MobileMenu {
     return '[data-mobile-menu-toggle]';
   }
 
-  constructor(node) {
-    this.node = node;
-    this.body = document.querySelector('body');
-    this.mobileMenu = document.querySelector('[data-mobile-menu]');
+  private mobileMenu = document.querySelector('[data-mobile-menu]');
+  state = { open: false };
 
-    this.state = {
-      open: false,
-    };
-
+  constructor(private node: HTMLElement) {
     this.bindEventListeners();
   }
 
@@ -40,8 +35,8 @@ class MobileMenu {
     document.dispatchEvent(menuOpenEvent);
     this.node.classList.add('is-open');
     this.node.setAttribute('aria-expanded', 'true');
-    this.body.classList.add('no-scroll');
-    this.mobileMenu.classList.add('is-visible');
+    document.body.classList.add('no-scroll');
+    this.mobileMenu?.classList.add('is-visible');
 
     this.state.open = true;
   }
@@ -49,8 +44,8 @@ class MobileMenu {
   close() {
     this.node.classList.remove('is-open');
     this.node.setAttribute('aria-expanded', 'false');
-    this.body.classList.remove('no-scroll');
-    this.mobileMenu.classList.remove('is-visible');
+    document.body.classList.remove('no-scroll');
+    this.mobileMenu?.classList.remove('is-visible');
 
     this.state.open = false;
   }

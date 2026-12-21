@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { checkAccessibility } from './a11y-baseline.js';
+import { checkAccessibility } from './a11y-baseline';
 
 const paths = [
   '/en/',

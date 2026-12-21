@@ -1,3 +1,6 @@
+@use '../mixins';
+@use '../variables';
+
 .search {
   $search-medium-breakpoint: 576px;
   $search-wide-breakpoint: 992px;
@@ -13,10 +16,14 @@
   padding: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  background-color: light-dark($color--white, $color--off-black);
-  color: light-dark($color--off-black, $color--light-grey);
-  border-radius: $border-radius--lg;
-  border: 1px solid light-dark($color--light-grey, $color--grey);
+  background-color: light-dark(
+    variables.$color--white,
+    variables.$color--off-black
+  );
+  color: light-dark(variables.$color--off-black, variables.$color--light-grey);
+  border-radius: variables.$border-radius--lg;
+  border: 1px solid
+    light-dark(variables.$color--light-grey, variables.$color--grey);
 
   @media (min-width: $search-medium-breakpoint) {
     --search-margin: 1.75rem;
@@ -28,7 +35,7 @@
   }
 
   &::backdrop {
-    background-color: rgba($color--black, 0.5);
+    background-color: rgba(variables.$color--black, 0.5);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -48,25 +55,29 @@
     content: '';
     display: block;
     position: absolute;
-    inset-inline-end: ($gutter * 1.6);
+    inset-inline-end: (variables.$gutter * 1.6);
     inset-block-start: 50%;
     transform: translateY(-50%);
     width: 21px;
     height: 21px;
-    border: 2px solid light-dark($color--light-grey, $color--grey);
-    border-top-color: light-dark($color--off-black, $color--light-grey);
+    border: 2px solid
+      light-dark(variables.$color--light-grey, variables.$color--grey);
+    border-top-color: light-dark(
+      variables.$color--off-black,
+      variables.$color--light-grey
+    );
     border-radius: 50%;
     animation: spin 1s linear infinite;
     pointer-events: none;
   }
 
   &__input {
-    @include fs(m);
-    line-height: $base-line-height;
-    border: 1px solid $color--black;
+    @include mixins.fs(m);
+    line-height: variables.$base-line-height;
+    border: 1px solid variables.$color--black;
     width: 100%;
-    padding: $gutter;
-    border-radius: $border-radius--m;
+    padding: variables.$gutter;
+    border-radius: variables.$border-radius--m;
   }
 }
 

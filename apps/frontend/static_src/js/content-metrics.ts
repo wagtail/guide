@@ -7,22 +7,21 @@
  * @param {string} innerHTML HTML of the main content, from `ExtractedContent`.
  * @returns {number}
  */
-export const countInternalLinks = (innerHTML) => {
+export const countInternalLinks = (innerHTML: string) => {
   const page = new URL(window.location.href);
   const container = document.createElement('div');
   container.innerHTML = innerHTML;
 
   // In-page anchors and links to the current page aren't "internal links".
-  return Array.from(container.querySelectorAll('a[href]')).reduce(
-    (targets, link) => {
-      const target = new URL(link.href);
-      if (target.origin === page.origin && target.pathname !== page.pathname) {
-        targets.add(target.pathname);
-      }
-      return targets;
-    },
-    new Set(),
-  ).size;
+  return Array.from(
+    container.querySelectorAll<HTMLAnchorElement>('a[href]'),
+  ).reduce((targets, link) => {
+    const target = new URL(link.href);
+    if (target.origin === page.origin && target.pathname !== page.pathname) {
+      targets.add(target.pathname);
+    }
+    return targets;
+  }, new Set<string>()).size;
 };
 
 /**
@@ -35,7 +34,8 @@ export const countInternalLinks = (innerHTML) => {
  * @param {number | undefined} size
  * @returns {number}
  */
-const reportedBytes = (size) => (Number.isFinite(size) && size > 0 ? size : 0);
+const reportedBytes = (size?: number) =>
+  size !== undefined && Number.isFinite(size) && size > 0 ? size : 0;
 
 /**
  * Sum the transfer size of every resource the browser loaded for this page,
@@ -54,7 +54,14 @@ const reportedBytes = (size) => (Number.isFinite(size) && size > 0 ? size : 0);
  * @param {PerformanceNavigationTiming | undefined} navigation Timing entry for the document.
  * @returns {number} Total bytes transferred.
  */
-export const sumPageWeight = (entries, navigation) => {
+type TimingSizes = Partial<
+  Pick<PerformanceResourceTiming, 'transferSize' | 'encodedBodySize'>
+>;
+
+export const sumPageWeight = (
+  entries: TimingSizes[],
+  navigation?: TimingSizes,
+) => {
   const resources = entries.reduce(
     (total, entry) =>
       total +
@@ -75,8 +82,10 @@ export const sumPageWeight = (entries, navigation) => {
  */
 export const getPageWeight = () =>
   sumPageWeight(
-    performance.getEntriesByType('resource'),
-    performance.getEntriesByType('navigation')[0],
+    performance.getEntriesByType('resource') as PerformanceResourceTiming[],
+    performance.getEntriesByType('navigation')[0] as
+      | PerformanceNavigationTiming
+      | undefined,
   );
 
 /**
@@ -85,7 +94,7 @@ export const getPageWeight = () =>
  * @param {number} bytes
  * @returns {string}
  */
-export const formatPageWeight = (bytes) => {
+export const formatPageWeight = (bytes: number) => {
   if (!bytes) {
     return 'Unknown';
   }
@@ -132,7 +141,7 @@ const emissionSegments = [
  * @param {number} bytes Page weight, in bytes.
  * @returns {number}
  */
-export const estimatePageEmissions = (bytes) =>
+export const estimatePageEmissions = (bytes: number) =>
   emissionSegments.reduce(
     (total, { operational, embodied }) =>
       total + (bytes / 1e9) * (operational * CARBON_INTENSITY + embodied),
@@ -145,7 +154,7 @@ export const estimatePageEmissions = (bytes) =>
  * @param {number} bytes Page weight, in bytes.
  * @returns {string}
  */
-export const formatPageEmissions = (bytes) =>
+export const formatPageEmissions = (bytes: number) =>
   `${estimatePageEmissions(bytes).toFixed(2)} (${formatPageWeight(
     bytes,
   ).replace(' ', '')})`;
@@ -154,6 +163,18 @@ export const formatPageEmissions = (bytes) =>
  * Register the content metrics with the Wagtail userbar. The userbar
  * loads before our main script and defines `window.wagtail.userbar`.
  */
+export interface ContentMetric {
+  id: string;
+  getLabel: () => string;
+  compute: (data: { innerHTML: string }) => string;
+}
+
+declare global {
+  interface Window {
+    wagtail?: { userbar?: { registerMetric(metric: ContentMetric): void } };
+  }
+}
+
 export const initContentMetrics = () => {
   const userbar = window.wagtail?.userbar;
   if (!userbar) return;

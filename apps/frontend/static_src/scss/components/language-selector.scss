@@ -1,38 +1,53 @@
+@use '../mixins';
+@use '../variables';
+
 .language-selector {
   &__toggle {
-    @include fs(xxs);
-    min-height: $tap-target-size;
+    @include mixins.fs(xxs);
+    min-height: variables.$tap-target-size;
     display: inline-flex;
     align-items: center;
     font-weight: 500;
     padding: 10px;
-    background-color: light-dark($color--white, $color--black);
-    border: 1px solid rgba($color--grey, 0.4);
-    border-radius: $border-radius--m;
-    color: light-dark($color--off-black, $color--light-grey);
+    background-color: light-dark(
+      variables.$color--white,
+      variables.$color--black
+    );
+    border: 1px solid rgba(variables.$color--grey, 0.4);
+    border-radius: variables.$border-radius--m;
+    color: light-dark(
+      variables.$color--off-black,
+      variables.$color--light-grey
+    );
     cursor: pointer;
-    transition: color $transition;
+    transition: color variables.$transition;
 
-    @include media-query(large) {
-      @include fs(xs);
+    @include mixins.media-query(large) {
+      @include mixins.fs(xs);
       font-weight: 700;
     }
 
     &:hover,
     &:focus {
-      color: light-dark($color--active, $color--light-teal);
-      border-color: light-dark($color--active, $color--light-teal);
+      color: light-dark(variables.$color--active, variables.$color--light-teal);
+      border-color: light-dark(
+        variables.$color--active,
+        variables.$color--light-teal
+      );
     }
   }
 
   &__dropdown-item {
-    @include fs(xxs);
+    @include mixins.fs(xxs);
     max-inline-size: 200px;
 
     &:hover,
     &:focus {
-      color: light-dark($color--black, $color--light-teal);
-      background-color: light-dark($color--light-grey, $color--grey);
+      color: light-dark(variables.$color--black, variables.$color--light-teal);
+      background-color: light-dark(
+        variables.$color--light-grey,
+        variables.$color--grey
+      );
     }
   }
 }

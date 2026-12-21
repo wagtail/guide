@@ -1,4 +1,4 @@
-/* global gettext */
+import type { Feedback, FeedbackResponse } from '../api-types';
 import { getCsrfToken } from '../csrf-token';
 
 export const handleFeedback = () => {
@@ -7,14 +7,14 @@ export const handleFeedback = () => {
   );
 
   tooltipTriggers.forEach((trigger) => {
-    const tooltip = document.getElementById(
-      trigger.getAttribute('popovertarget'),
-    );
+    const targetId = trigger.getAttribute('popovertarget');
+    const tooltip = targetId && document.getElementById(targetId);
+    if (!tooltip) return;
 
     let triggerHovered = false;
     let tooltipHovered = false;
     let triggerFocused = false;
-    let hideTimeout;
+    let hideTimeout: number | undefined;
     const tooltipOffset =
       parseFloat(window.getComputedStyle(tooltip).marginTop) || 0;
 
@@ -91,11 +91,16 @@ export const handleFeedback = () => {
     '[data-additional-feedback-container]',
   );
   const submitButton = document.querySelector('[data-submit-button]');
-  const feedbackText = document.querySelector('[data-feedback-text]');
+  const feedbackText = document.querySelector<HTMLTextAreaElement>(
+    '[data-feedback-text]',
+  );
 
-  let feedbackPk = null;
+  if (!feedbackContainer || !additionalFeedbackContainer || !feedbackText)
+    return;
 
-  const postFeedback = async (feedback) => {
+  let feedbackPk: number | null = null;
+
+  const postFeedback = async (feedback: Feedback) => {
     try {
       const res = await fetch(window.location.pathname, {
         method: 'POST',
@@ -103,11 +108,11 @@ export const handleFeedback = () => {
           feedback,
         }),
         headers: {
-          'X-CSRFToken': getCsrfToken(),
+          'X-CSRFToken': String(getCsrfToken()),
           'Content-type': 'application/json; charset=UTF-8',
         },
       });
-      const data = await res.json();
+      const data: FeedbackResponse = await res.json();
       feedbackContainer.innerHTML = `<span dir="auto">${gettext(
         'Thanks for your feedback!',
       )}</span>`;
@@ -118,7 +123,7 @@ export const handleFeedback = () => {
     }
   };
 
-  const updateFeedback = async (pk) => {
+  const updateFeedback = async (pk: number | null) => {
     try {
       await fetch(window.location.pathname, {
         method: 'POST',
@@ -127,7 +132,7 @@ export const handleFeedback = () => {
           feedback_text: feedbackText.value,
         }),
         headers: {
-          'X-CSRFToken': getCsrfToken(),
+          'X-CSRFToken': String(getCsrfToken()),
           'Content-type': 'application/json; charset=UTF-8',
         },
       });

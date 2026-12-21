@@ -19,7 +19,7 @@ describe('initSectionLink', () => {
       '#subsection',
     ]);
     expect(links[0].textContent).toBe('¶');
-    expect(links[0].parentElement.id).toBe('title');
+    expect(links[0].parentElement?.id).toBe('title');
   });
 
   it('skips headings without an id', () => {

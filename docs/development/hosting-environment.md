@@ -158,9 +158,11 @@ Not used for sessions or jobs — no Celery or worker process.
 | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | CDN    | Cloudflare in front of the site.                                                                                                                                                                                                                           |
 | Purge  | `wagtail.contrib.frontend_cache` (`CloudflareBackend`) on publish; enabled by `FRONTEND_CACHE_CLOUDFLARE_BEARER_TOKEN` or `..._TOKEN`.                                                                                                                     |
-| Worker | [`cloudflare/caching-worker.js`](../../cloudflare/caching-worker.js): skips private-cookie requests (`csrftoken`, `sessionid`), strips marketing params, caches a fixed set of status codes. A "Cache Everything" page rule would break the cookie bypass. |
+| Worker | [`cloudflare/caching-worker.ts`](../../cloudflare/caching-worker.ts): skips private-cookie requests (`csrftoken`, `sessionid`), strips marketing params, caches a fixed set of status codes. A "Cache Everything" page rule would break the cookie bypass. |
 | Media  | `guide-media.wagtail.org`, not purged by Wagtail.                                                                                                                                                                                                          |
 | WAF    | Set up in Cloudflare, sysadmin-managed.                                                                                                                                                                                                                    |
+
+Run `pnpm run build:worker` and use `cloudflare/dist/caching-worker.js` when updating the worker in the Cloudflare dashboard.
 
 ## Email
 

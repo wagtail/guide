@@ -40,7 +40,7 @@ The plain site is served by the proxy (`proxy.py`), with no changes to the guide
 
 ## Running the evals
 
-Requires Node 26 (see `.nvmrc`), `uv`, and a local Claude Code login or `ANTHROPIC_API_KEY`. With a Claude subscription login, runs count towards your plan's usage limits instead of being billed per token. The costs promptfoo reports are what the same tokens would cost through the API.
+Requires Node 26 (see `.node-version`), pnpm, `uv`, and a local Claude Code login or `ANTHROPIC_API_KEY`. With a Claude subscription login, runs count towards your plan's usage limits instead of being billed per token. The costs promptfoo reports are what the same tokens would cost through the API.
 
 ```sh
 just eval-agents-init                 # promptfoo + Claude Agent SDK, once

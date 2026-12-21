@@ -1,5 +1,5 @@
 # Task runner: https://github.com/casey/just
-# Requires: `uv`, `npm`, and `just`.
+# Requires: `uv`, `pnpm`, and `just`.
 
 # Load environment variables from a `.env` file, if present.
 set dotenv-load
@@ -23,7 +23,7 @@ test-backend:
 
 # Run the frontend tests with Vitest.
 test-frontend:
-    npm test
+    pnpm test
 
 # Run the backend tests with coverage.
 test-coverage:
@@ -32,26 +32,26 @@ test-coverage:
 
 # Install Playwright browsers (Chromium, Firefox, Edge).
 e2e-install:
-    npm run e2e:install
+    pnpm run e2e:install
 
 # Run end-to-end tests with Playwright. Builds frontend assets first.
 e2e:
-    npm run build
-    npm run e2e
+    pnpm run build
+    pnpm run e2e
 
 # Run end-to-end tests interactively with the Playwright UI.
 e2e-ui:
-    npm run build
-    npm run e2e:ui
+    pnpm run build
+    pnpm run e2e:ui
 
 # Open the last Playwright HTML report.
 e2e-report:
-    npm run e2e:report
+    pnpm run e2e:report
 
 # Regenerate the axe-core baseline of known accessibility violations.
 a11y-baseline:
-    npm run build
-    npm run e2e:a11y:update
+    pnpm run build
+    pnpm run e2e:a11y:update
 
 # Format the backend code with Ruff.
 format-backend:
@@ -60,7 +60,7 @@ format-backend:
 
 # Format the frontend code with Oxfmt.
 format-frontend:
-    npm run format
+    pnpm run format
 
 # Run all formatters.
 format: format-backend format-frontend
@@ -72,15 +72,19 @@ lint-backend:
 
 # Lint the frontend code with Oxlint, Oxfmt, and Stylelint.
 lint-frontend:
-    npm run lint
+    pnpm run lint
+
+# Type-check the frontend, tests and Cloudflare worker.
+typecheck:
+    pnpm run typecheck
 
 # Run all linters.
 lint: lint-backend lint-frontend
 
 # Install frontend dependencies and build the static files.
 frontend:
-    npm ci
-    npm run build
+    pnpm install --frozen-lockfile
+    pnpm run build
 
 # Install backend dependencies and initialise the database.
 backend:
@@ -99,7 +103,7 @@ translations: makemessages compilemessages
 # Generate translation strings.
 makemessages:
     cd apps && uv run python ../manage.py makemessages --all --no-location
-    cd apps && uv run python ../manage.py makemessages --all --no-location -e ".js" -d djangojs --ignore=frontend/static/*
+    cd apps && uv run python ../manage.py makemessages --all --no-location -e ".ts" -d djangojs --ignore=frontend/static/*
 
 # Compile translation strings.
 compilemessages:
@@ -115,25 +119,21 @@ eval-glossary *LANGS="ar":
 
 # Run the Promptfoo translation eval across all candidate models (Scaleway).
 eval-promptfoo *ARGS:
-    npx --yes promptfoo@latest eval -c content/evals/translations/translations.yaml "$@"
+    pnpm dlx --allow-build=esbuild promptfoo@latest eval -c content/evals/translations/translations.yaml "$@"
 
 # Browse Promptfoo translation eval results.
 eval-promptfoo-view:
-    npx --yes promptfoo@latest view --yes
+    pnpm dlx --allow-build=esbuild promptfoo@latest view --yes
 
 # Where the agent readiness eval keeps its empty working directory and proxy log:
 # outside the repository, so that no arm can read the guide's content copy.
 eval_agents_cache := env("XDG_CACHE_HOME", env("HOME") / ".cache") / "guide-agent-eval"
 
-# Install the agent readiness eval tooling, without saving it to package.json.
-# promptfoo only resolves the Claude Agent SDK and Codex SDK from the project's
-# node_modules, and a later `npm ci` prunes them.
+# Install Promptfoo and the agent SDKs together so it can resolve the providers.
 eval-agents-init:
-    npm install --no-save promptfoo@0.124.1 @anthropic-ai/claude-agent-sdk@0.3.325 @openai/codex-sdk@0.169.0
-    # OpenCode, for `just eval-agents-opencode`: in the eval cache, as it's a CLI.
-    npm install --prefix "{{ eval_agents_cache }}/opencode" --no-save opencode-ai@1.19.5
-    # npm doesn't run install scripts by default: this one links OpenCode's binary.
-    cd "{{ eval_agents_cache }}/opencode/node_modules/opencode-ai" && node postinstall.mjs
+    mkdir -p "{{ eval_agents_cache }}/promptfoo" "{{ eval_agents_cache }}/opencode"
+    pnpm --dir "{{ eval_agents_cache }}/promptfoo" add --ignore-workspace --save-exact --allow-build=esbuild promptfoo@0.128.0 @anthropic-ai/claude-agent-sdk@0.3.353 @openai/codex-sdk@0.179.0
+    pnpm --dir "{{ eval_agents_cache }}/opencode" add --ignore-workspace --save-exact --allow-build=opencode-ai opencode-ai@1.19.6
 
 # Run the proxy that logs agents' guide requests, forwarding them to the local
 # development server (`local`) or to the live site (`prod`). Port 8899 serves
@@ -152,7 +152,7 @@ eval-agents-check:
 
 # Run the agent readiness eval on a Claude model (like `just eval-agents claude-haiku-5-5 --repeat 3`).
 eval-agents model="claude-sonnet-5-5" *ARGS: eval-agents-check
-    @test -d node_modules/@anthropic-ai/claude-agent-sdk || { echo 'Claude Agent SDK not found - run `just eval-agents-init`'; exit 1; }
+    @test -d "{{ eval_agents_cache }}/promptfoo"/node_modules/@anthropic-ai/claude-agent-sdk || { echo 'Claude Agent SDK not found - run `just eval-agents-init`'; exit 1; }
     @curl -s -o /dev/null http://127.0.0.1:8899 || { echo 'Proxy not running - start `just eval-agents-proxy` in another terminal'; exit 1; }
     mkdir -p "{{ eval_agents_cache }}/empty"
     # The CA bundle curl uses in the web+curl arm: system certificates and the proxy's.
@@ -164,7 +164,7 @@ eval-agents model="claude-sonnet-5-5" *ARGS: eval-agents-check
     EVAL_AGENTS_MODEL="{{ model }}" \
     EVAL_AGENTS_FIXTURES="{{ eval_agents_cache }}" \
     PROMPTFOO_PYTHON="$PWD/.venv/bin/python" \
-    npx promptfoo eval -c content/evals/agent-readiness/agent-readiness.yaml --no-cache "$@"
+    "{{ eval_agents_cache }}/promptfoo/node_modules/.bin/promptfoo" eval -c content/evals/agent-readiness/agent-readiness.yaml --no-cache "$@"
 
 # Run the agent readiness eval on OpenCode, with a model in OpenCode's
 # `provider/model` format (like `just eval-agents-opencode openai/gpt-5.4-mini`).
@@ -182,14 +182,14 @@ eval-agents-opencode model *ARGS: eval-agents-check
     EVAL_AGENTS_FIXTURES="{{ eval_agents_cache }}" \
     EVAL_AGENTS_OPENCODE="{{ eval_agents_cache }}/opencode/node_modules/.bin/opencode" \
     PROMPTFOO_PYTHON="$PWD/.venv/bin/python" \
-    npx promptfoo eval -c content/evals/agent-readiness/agent-readiness-opencode.yaml --no-cache "$@"
+    "{{ eval_agents_cache }}/promptfoo/node_modules/.bin/promptfoo" eval -c content/evals/agent-readiness/agent-readiness-opencode.yaml --no-cache "$@"
 
 # Take a snapshot of agents answering with the live guide: Claude Code, Codex and
 # OpenCode with their native tools, every case five times. Needs a Claude Code
 # login, and OPENAI_API_KEY, TENSORX_API_KEY, TENSORX_BASE_URL and EXA_API_KEY.
 # Pass promptfoo arguments, like `--filter-providers '^codex/'`.
 eval-agents-snapshot *ARGS: eval-agents-check
-    @test -d node_modules/@openai/codex-sdk || { echo 'Codex SDK not found - run `just eval-agents-init`'; exit 1; }
+    @test -d "{{ eval_agents_cache }}/promptfoo"/node_modules/@openai/codex-sdk || { echo 'Codex SDK not found - run `just eval-agents-init`'; exit 1; }
     @test -x "{{ eval_agents_cache }}/opencode/node_modules/.bin/opencode" || { echo 'OpenCode not found - run `just eval-agents-init`'; exit 1; }
     @for key in OPENAI_API_KEY TENSORX_API_KEY TENSORX_BASE_URL EXA_API_KEY; do \
         printenv "$key" > /dev/null || { echo "$key is not set"; exit 1; }; \
@@ -198,11 +198,11 @@ eval-agents-snapshot *ARGS: eval-agents-check
     EVAL_AGENTS_FIXTURES="{{ eval_agents_cache }}" \
     EVAL_AGENTS_OPENCODE="{{ eval_agents_cache }}/opencode/node_modules/.bin/opencode" \
     PROMPTFOO_PYTHON="$PWD/.venv/bin/python" \
-    npx promptfoo eval -c content/evals/agent-readiness/agent-readiness-snapshot.yaml --no-cache --repeat 5 "$@"
+    "{{ eval_agents_cache }}/promptfoo/node_modules/.bin/promptfoo" eval -c content/evals/agent-readiness/agent-readiness-snapshot.yaml --no-cache --repeat 5 "$@"
 
 # Browse agent readiness eval results.
 eval-agents-view:
-    npx promptfoo view --yes
+    "{{ eval_agents_cache }}/promptfoo/node_modules/.bin/promptfoo" view --yes
 
 # Run the cross-harness benchmark in isolated Harbor containers.
 eval-agents-harbor *ARGS:

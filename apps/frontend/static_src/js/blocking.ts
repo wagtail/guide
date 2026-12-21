@@ -8,11 +8,11 @@
  * Mode will be set to be one of "light" or "dark", by default the resolved
  * theme mode will be flipped (e.g. light to dark).
  *
- * @param {Event} event - is for usage with event listeners, and indicates the user has manually clicked a button
- * @param {object?} options - additional options param when called explicitly
- * @param {boolean?} options.isInitial - if true the current value will be resolved & set NOT toggled
+ * @param event - is for usage with event listeners, and indicates the user has manually clicked a button
+ * @param options - additional options param when called explicitly
+ * @param options.isInitial - if true the current value will be resolved & set NOT toggled
  */
-function updateThemeMode(event, { isInitial = false } = {}) {
+function updateThemeMode(event: Event | null, { isInitial = false } = {}) {
   const DARK = 'dark';
   const LIGHT = 'light';
   const STORAGE_KEY = 'wagtail-theme';
@@ -52,7 +52,7 @@ function updateThemeMode(event, { isInitial = false } = {}) {
   document.body.classList.toggle('theme-dark', applyMode === DARK);
   document
     .querySelector('[name="color-scheme"]')
-    .setAttribute('content', applyMode);
+    ?.setAttribute('content', applyMode);
 
   // only store value if already stored OR was triggered by an actual click
   if (savedThemeMode || event) {

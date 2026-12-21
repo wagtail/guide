@@ -28,7 +28,7 @@ See [Hosting environment](hosting-environment.md) for a diagram of the productio
 | `cloudflare`        | A Cloudflare Worker script for edge caching.                                                                     |
 | `docs`, `.agents`   | Contributor documentation, and skills for AI coding agents.                                                      |
 
-Each app keeps its tests in a `tests` folder. JavaScript tests sit next to the code they cover. End-to-end tests are in `tests/e2e`, configured in `playwright.config.js`.
+Each app keeps its tests in a `tests` folder. TypeScript tests sit next to the code they cover. End-to-end tests are in `tests/e2e`, configured in `playwright.config.ts`.
 
 ## Content model
 
@@ -104,7 +104,7 @@ Both record searches as query hits, which the CMS uses for promoted search resul
 - Templates are in `apps/core/templates`, with one file per component in `components`. `base.html` is the layout for every page.
 - The Markdown and `llms.txt` templates are Jinja2 templates, in `apps/llms_txt/jinja2`. `apps/guide/jinja2.py` turns off HTML escaping for them.
 - Styles are written in Sass, with one file per component in `apps/frontend/static_src/scss/components`. The copy and language dropdowns use native popovers with CSS anchor positioning, and search uses a native modal dialog.
-- Scripts are plain JavaScript modules. `blocking.js` sets the light or dark theme before the page renders. `main.js` loads everything else.
+- Scripts are strict TypeScript modules. `blocking.ts` sets the light or dark theme before the page renders. `main.ts` loads everything else. Django still resolves the compiled assets as `blocking.js` and `main.js` in the manifest.
 - Vite+ (`vp`) builds, lints, formats and tests the front end, configured in `vite.config.ts`. The build writes a manifest that templates read with the `{% manifest %}` tag, so file names can include a hash.
 - The site sets a Content Security Policy. Inline scripts need the `csp_nonce` from the template context.
 

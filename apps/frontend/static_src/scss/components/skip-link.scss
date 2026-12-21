@@ -1,3 +1,6 @@
+@use '../mixins';
+@use '../variables';
+
 .skip-link {
   position: absolute;
   z-index: 4;
@@ -5,14 +8,17 @@
   inset-inline-start: 0;
 
   &__link {
-    @include fs(xxs);
+    @include mixins.fs(xxs);
     display: block;
     position: absolute;
     top: -200px;
     inset-inline-start: 0;
-    color: light-dark($color--black, $color--white);
-    background-color: light-dark($color--white, $color--black);
-    padding: ($gutter * 0.5) $gutter;
+    color: light-dark(variables.$color--black, variables.$color--white);
+    background-color: light-dark(
+      variables.$color--white,
+      variables.$color--black
+    );
+    padding: (variables.$gutter * 0.5) variables.$gutter;
     white-space: nowrap;
 
     &:focus {

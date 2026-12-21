@@ -9,11 +9,13 @@ import {
 import { handleFeedback } from '.';
 
 describe('feedback popovers', () => {
-  let fetchMock;
+  const fetchMock = vi.fn(async (_url: string, _options: { body: string }) => ({
+    json: async () => ({ pk: 7 }),
+  }));
 
   beforeEach(() => {
-    vi.stubGlobal('gettext', (text) => text);
-    fetchMock = vi.fn(async () => ({ json: async () => ({ pk: 7 }) }));
+    vi.stubGlobal('gettext', (text: string) => text);
+    fetchMock.mockClear();
     vi.stubGlobal('fetch', fetchMock);
 
     document.body.innerHTML = `
@@ -32,7 +34,7 @@ describe('feedback popovers', () => {
       </div>
     `;
 
-    for (const popover of document.querySelectorAll('[popover]')) {
+    for (const popover of document.querySelectorAll<HTMLElement>('[popover]')) {
       popover.showPopover = vi.fn();
       popover.hidePopover = vi.fn();
     }
@@ -50,8 +52,8 @@ describe('feedback popovers', () => {
     'shows and hides the %s popover on hover',
     (feedback) => {
       vi.useFakeTimers();
-      const trigger = document.querySelector(`[data-${feedback}-button]`);
-      const popover = document.getElementById(`feedback-${feedback}-tooltip`);
+      const trigger = document.querySelector(`[data-${feedback}-button]`)!;
+      const popover = document.getElementById(`feedback-${feedback}-tooltip`)!;
 
       trigger.dispatchEvent(new Event('mouseenter'));
       expect(popover.showPopover).toHaveBeenCalledOnce();
@@ -63,8 +65,8 @@ describe('feedback popovers', () => {
 
   it('shows the popover on focus and hides it on blur', () => {
     vi.useFakeTimers();
-    const trigger = document.querySelector('[data-happy-button]');
-    const popover = document.getElementById('feedback-happy-tooltip');
+    const trigger = document.querySelector('[data-happy-button]')!;
+    const popover = document.getElementById('feedback-happy-tooltip')!;
 
     trigger.dispatchEvent(new Event('focus'));
     expect(popover.showPopover).toHaveBeenCalledOnce();
@@ -75,8 +77,8 @@ describe('feedback popovers', () => {
 
   it('allows the pointer to travel between the trigger and popover', () => {
     vi.useFakeTimers();
-    const trigger = document.querySelector('[data-happy-button]');
-    const popover = document.getElementById('feedback-happy-tooltip');
+    const trigger = document.querySelector('[data-happy-button]')!;
+    const popover = document.getElementById('feedback-happy-tooltip')!;
 
     trigger.dispatchEvent(new Event('mouseenter'));
     trigger.dispatchEvent(new Event('mouseleave'));
@@ -92,8 +94,8 @@ describe('feedback popovers', () => {
 
   it('stays open when the pointer leaves a focused trigger', () => {
     vi.useFakeTimers();
-    const trigger = document.querySelector('[data-happy-button]');
-    const popover = document.getElementById('feedback-happy-tooltip');
+    const trigger = document.querySelector('[data-happy-button]')!;
+    const popover = document.getElementById('feedback-happy-tooltip')!;
 
     trigger.dispatchEvent(new Event('focus'));
     trigger.dispatchEvent(new Event('mouseenter'));
@@ -108,8 +110,8 @@ describe('feedback popovers', () => {
 
   it('stays open when a hovered trigger loses focus', () => {
     vi.useFakeTimers();
-    const trigger = document.querySelector('[data-happy-button]');
-    const popover = document.getElementById('feedback-happy-tooltip');
+    const trigger = document.querySelector('[data-happy-button]')!;
+    const popover = document.getElementById('feedback-happy-tooltip')!;
 
     trigger.dispatchEvent(new Event('mouseenter'));
     trigger.dispatchEvent(new Event('focus'));
@@ -123,7 +125,7 @@ describe('feedback popovers', () => {
   });
 
   it('retains feedback and comment submission', async () => {
-    document.querySelector('[data-happy-button]').click();
+    document.querySelector<HTMLButtonElement>('[data-happy-button]')!.click();
 
     await vi.waitFor(() => {
       expect(document.querySelector('[data-happy-button]')).toBeNull();
@@ -132,12 +134,15 @@ describe('feedback popovers', () => {
       feedback: 'happy',
     });
     expect(
-      document.querySelector('[data-feedback-container]').textContent,
+      document.querySelector('[data-feedback-container]')?.textContent,
     ).toBe('Thanks for your feedback!');
     expect(document.getElementById('feedback-happy-tooltip')).toBeNull();
 
-    document.querySelector('[data-feedback-text]').value = 'Add an example';
-    const submit = document.querySelector('[data-submit-button]');
+    document.querySelector<HTMLTextAreaElement>('[data-feedback-text]')!.value =
+      'Add an example';
+    const submit = document.querySelector<HTMLButtonElement>(
+      '[data-submit-button]',
+    )!;
     submit.click();
 
     await vi.waitFor(() => {

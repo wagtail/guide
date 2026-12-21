@@ -1,12 +1,15 @@
+@use '../mixins';
+@use '../variables';
+
 .page-tools {
   position: relative;
   z-index: 4;
   display: none;
   justify-content: flex-end;
-  margin-bottom: ($gutter * 2);
+  margin-bottom: (variables.$gutter * 2);
 
-  @include media-query(large) {
+  @include mixins.media-query(large) {
     display: flex;
-    margin-bottom: ($gutter * 5);
+    margin-bottom: (variables.$gutter * 5);
   }
 }

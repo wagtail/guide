@@ -3,20 +3,40 @@ class CopyButton {
     return '[data-copy-widget]';
   }
 
-  constructor(node) {
-    this.node = node;
+  private markdownURL: string;
+  private markdownPath: string;
+  private copyPage: HTMLButtonElement;
+  private copyLink: HTMLButtonElement;
+  private copyPrompt: HTMLButtonElement;
 
-    this.markdownURL = document.head.querySelector(
+  constructor(private node: HTMLElement) {
+    const markdownURL = document.head.querySelector<HTMLLinkElement>(
       '[rel="alternate"][type="text/markdown;charset=utf-8"]',
-    ).href;
+    )?.href;
 
-    this.markdownPath = this.node.querySelector(
+    const markdownPath = node.querySelector<HTMLAnchorElement>(
       '[rel="alternate"][type="text/markdown;charset=utf-8"]',
-    ).href;
+    )?.href;
 
-    this.copyPage = this.node.querySelector('[data-copy-page]');
-    this.copyLink = this.node.querySelector('[data-copy-link]');
-    this.copyPrompt = this.node.querySelector('[data-copy-prompt]');
+    const copyPage = node.querySelector<HTMLButtonElement>('[data-copy-page]');
+    const copyLink = node.querySelector<HTMLButtonElement>('[data-copy-link]');
+    const copyPrompt =
+      node.querySelector<HTMLButtonElement>('[data-copy-prompt]');
+    if (
+      !markdownURL ||
+      !markdownPath ||
+      !copyPage ||
+      !copyLink ||
+      !copyPrompt
+    ) {
+      throw new Error('Missing copy widget markup');
+    }
+
+    this.markdownURL = markdownURL;
+    this.markdownPath = markdownPath;
+    this.copyPage = copyPage;
+    this.copyLink = copyLink;
+    this.copyPrompt = copyPrompt;
 
     this.handleCopyPage = this.handleCopyPage.bind(this);
     this.handleCopyLink = this.handleCopyLink.bind(this);
@@ -51,7 +71,9 @@ class CopyButton {
 
   async handleCopyPrompt() {
     try {
-      const response = await fetch(this.copyPrompt.dataset.copyPrompt);
+      const { copyPrompt } = this.copyPrompt.dataset;
+      if (!copyPrompt) throw new Error('Missing copy prompt URL');
+      const response = await fetch(copyPrompt);
       if (!response.ok) throw new Error('Failed to fetch markdown');
       const text = await response.text();
 
@@ -62,10 +84,10 @@ class CopyButton {
     }
   }
 
-  showFeedback(btn) {
+  showFeedback(btn: HTMLButtonElement) {
     const btnText = btn.textContent;
 
-    btn.textContent = this.node.dataset.successText;
+    btn.textContent = this.node.dataset.successText ?? '';
 
     setTimeout(() => {
       btn.textContent = btnText;

@@ -6,20 +6,29 @@ import {
   it,
   vi,
 } from 'vite-plus/test';
-import { initWebMcp } from '.';
+import { initWebMcp, type WebMcpTool } from '.';
 
-const registeredTools = new Map();
+const registeredTools: WebMcpTool[] = [];
+
+function getTool<Name extends WebMcpTool['name']>(name: Name) {
+  const tool = registeredTools.find(
+    (entry): entry is Extract<WebMcpTool, { name: Name }> =>
+      entry.name === name,
+  );
+  if (!tool) throw new Error(`Tool not registered: ${name}`);
+  return tool;
+}
 
 const createModelContext = () => ({
-  registerTool: vi.fn(async (tool) => {
-    registeredTools.set(tool.name, tool);
+  registerTool: vi.fn(async (tool: WebMcpTool) => {
+    registeredTools.push(tool);
   }),
 });
 
 const csrfToken = 'test-csrf-token';
 
 beforeEach(() => {
-  registeredTools.clear();
+  registeredTools.length = 0;
   document.body.innerHTML = `<input type="hidden" name="csrfmiddlewaretoken" value="${csrfToken}">`;
   window.languageCode = '';
 });
@@ -37,7 +46,7 @@ describe('initWebMcp', () => {
     const debug = vi.spyOn(console, 'debug').mockImplementation(() => {});
     await initWebMcp();
     expect(debug).toHaveBeenCalledOnce();
-    expect(Object.keys(registeredTools)).toHaveLength(0);
+    expect(registeredTools).toHaveLength(0);
   });
 
   it('registers both tools with name, schema, execute and signal', async () => {
@@ -48,8 +57,8 @@ describe('initWebMcp', () => {
 
     expect(modelContext.registerTool).toHaveBeenCalledTimes(4);
 
-    const search = registeredTools.get('search_docs');
-    const feedback = registeredTools.get('submit_page_feedback');
+    const search = getTool('search_docs');
+    const feedback = getTool('submit_page_feedback');
 
     for (const tool of [search, feedback]) {
       expect(tool).toEqual(
@@ -97,12 +106,12 @@ describe('initWebMcp', () => {
       'search_docs',
       'fetch_page_markdown',
       'fetch_llms_index',
-    ]) {
-      expect(registeredTools.get(name).annotations).toEqual({
+    ] as const) {
+      expect(getTool(name).annotations).toEqual({
         readOnlyHint: true,
       });
     }
-    expect(registeredTools.get('submit_page_feedback').annotations).toEqual({
+    expect(getTool('submit_page_feedback').annotations).toEqual({
       readOnlyHint: false,
       consequentialHint: false,
     });
@@ -114,8 +123,8 @@ describe('initWebMcp', () => {
 
     document.dispatchEvent(new Event('pagehide'));
 
-    const search = registeredTools.get('search_docs');
-    const feedback = registeredTools.get('submit_page_feedback');
+    const search = getTool('search_docs');
+    const feedback = getTool('submit_page_feedback');
     expect(search.signal.aborted).toBe(true);
     expect(feedback.signal.aborted).toBe(true);
   });
@@ -133,7 +142,7 @@ describe('initWebMcp', () => {
     document.modelContext = createModelContext();
 
     await initWebMcp();
-    const search = registeredTools.get('search_docs');
+    const search = getTool('search_docs');
 
     const returned = await search.execute({ query: 'streamfield' });
 
@@ -150,7 +159,7 @@ describe('initWebMcp', () => {
     document.modelContext = createModelContext();
 
     await initWebMcp();
-    const search = registeredTools.get('search_docs');
+    const search = getTool('search_docs');
 
     expect(await search.execute({ query: 'x', limit: 2 })).toHaveLength(2);
 
@@ -166,7 +175,7 @@ describe('initWebMcp', () => {
     document.modelContext = createModelContext();
 
     await initWebMcp();
-    const feedback = registeredTools.get('submit_page_feedback');
+    const feedback = getTool('submit_page_feedback');
 
     const result = await feedback.execute({ feedback: 'happy' });
 
@@ -188,7 +197,7 @@ describe('initWebMcp', () => {
     document.modelContext = createModelContext();
 
     await initWebMcp();
-    const feedback = registeredTools.get('submit_page_feedback');
+    const feedback = getTool('submit_page_feedback');
 
     await feedback.execute({ feedback: 'unhappy', comment: 'Confusing part' });
 
@@ -211,7 +220,7 @@ describe('initWebMcp', () => {
     document.modelContext = createModelContext();
 
     await initWebMcp();
-    const feedback = registeredTools.get('submit_page_feedback');
+    const feedback = getTool('submit_page_feedback');
 
     expect(await feedback.execute({ feedback: 'happy' })).toContain(
       'Feedback submission failed',
@@ -226,7 +235,7 @@ describe('initWebMcp', () => {
     document.modelContext = createModelContext();
 
     await initWebMcp();
-    const markdown = registeredTools.get('fetch_page_markdown');
+    const markdown = getTool('fetch_page_markdown');
 
     expect(await markdown.execute({})).toBe(
       'This page has no Markdown version.',
@@ -248,7 +257,7 @@ describe('initWebMcp', () => {
     document.modelContext = createModelContext();
 
     await initWebMcp();
-    const markdown = registeredTools.get('fetch_page_markdown');
+    const markdown = getTool('fetch_page_markdown');
 
     expect(await markdown.execute({})).toEqual({
       url: markdownUrl,
@@ -272,7 +281,7 @@ describe('initWebMcp', () => {
     document.modelContext = createModelContext();
 
     await initWebMcp();
-    const markdown = registeredTools.get('fetch_page_markdown');
+    const markdown = getTool('fetch_page_markdown');
 
     expect(await markdown.execute({})).toEqual({
       url: markdownUrl,
@@ -293,7 +302,7 @@ describe('initWebMcp', () => {
     document.modelContext = createModelContext();
 
     await initWebMcp();
-    const markdown = registeredTools.get('fetch_page_markdown');
+    const markdown = getTool('fetch_page_markdown');
 
     expect(await markdown.execute({})).toBe(
       'Markdown fetch failed: network down',
@@ -309,7 +318,7 @@ describe('initWebMcp', () => {
     document.modelContext = createModelContext();
 
     await initWebMcp();
-    const llms = registeredTools.get('fetch_llms_index');
+    const llms = getTool('fetch_llms_index');
 
     expect(await llms.execute({})).toEqual({
       url: 'http://localhost:3000/llms.txt',
@@ -326,7 +335,7 @@ describe('initWebMcp', () => {
     document.modelContext = createModelContext();
 
     await initWebMcp();
-    const llms = registeredTools.get('fetch_llms_index');
+    const llms = getTool('fetch_llms_index');
 
     expect(await llms.execute({})).toBe('llms.txt fetch failed: network down');
   });

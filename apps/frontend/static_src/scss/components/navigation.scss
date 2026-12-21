@@ -1,10 +1,13 @@
+@use '../mixins';
+@use '../variables';
+
 .navigation {
   list-style: none;
   padding: 2px 0 2px 2px; // to prevent outline being cropped off
   margin: 0;
 
   .navigation {
-    padding-inline-start: ($gutter * 0.75); // small visual nesting of the page hierarchy
+    padding-inline-start: (variables.$gutter * 0.75); // small visual nesting of the page hierarchy
   }
 
   &__item {
@@ -12,32 +15,41 @@
   }
 
   &__link {
-    @include fs(xxs);
+    @include mixins.fs(xxs);
     display: flex;
     align-items: center;
     padding: 5px 10px;
     border-radius: 0.375rem;
     text-decoration: none;
-    color: light-dark($color--off-black, $color--light-grey);
+    color: light-dark(
+      variables.$color--off-black,
+      variables.$color--light-grey
+    );
     transition:
-      color $transition,
-      background-color $transition;
+      color variables.$transition,
+      background-color variables.$transition;
 
     &:hover,
     &:focus {
-      background-color: light-dark($color--white, $color--black);
+      background-color: light-dark(
+        variables.$color--white,
+        variables.$color--black
+      );
     }
 
     &--heading {
-      @include fs(xs);
+      @include mixins.fs(xs);
       font-weight: 700;
     }
 
     &.active {
       // Apply the active foreground and background together on page load.
       transition: none;
-      background-color: light-dark($color--active, $color--light-teal);
-      color: light-dark($color--white, $color--black);
+      background-color: light-dark(
+        variables.$color--active,
+        variables.$color--light-teal
+      );
+      color: light-dark(variables.$color--white, variables.$color--black);
     }
   }
 }

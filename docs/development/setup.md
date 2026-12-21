@@ -12,6 +12,8 @@ We assume basic knowledge of Node, Vite, Python, Django and Wagtail.
 - [just](https://github.com/casey/just)
 - Node (see `.node-version`). We recommend [fnm](https://github.com/Schniz/fnm) to switch to the right version.
 
+- [pnpm](https://pnpm.io/installation) (the version is pinned in `package.json`).
+
 ## Set up the project
 
 ```sh
@@ -36,7 +38,7 @@ just run
 
 The site is at [http://127.0.0.1:8000](http://127.0.0.1:8000), and the CMS at [http://127.0.0.1:8000/admin](http://127.0.0.1:8000/admin).
 
-To rebuild the static files as you change them, run `npm start` in another terminal.
+To rebuild the static files as you change them, run `pnpm start` in another terminal.
 
 `uv` manages the project’s virtual environment, so there’s no need to activate it. To run a command in the environment, prefix it with `uv run`, for example `uv run python manage.py shell`.
 
@@ -91,7 +93,7 @@ uv run wt api_tokens create --user=<username> --name=<token name>
 
 2. Build and start the development container with `docker compose up --remove-orphans`. This starts the server in the foreground. To run it in the background, add `-d`.
 3. In another terminal, open a shell in the container with `docker compose exec web bash`.
-4. From that shell, run `just backend` to set up the database, and `just frontend` to build the static files. The container bundles Python and Node, so every other `just` recipe works as it does on the host.
+4. From that shell, run `just backend` to set up the database, and `just frontend` to build the static files. The container bundles Python, Node and pnpm, so every other `just` recipe works as it does on the host.
 5. Open the site at `http://localhost:8000`.
 6. To stop the container, run `docker compose down`.
 
