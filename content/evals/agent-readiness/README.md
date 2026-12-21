@@ -18,7 +18,7 @@ Each arm is a variant of the same experiment: the same questions, the same model
 | `web+mcp`   | Same tools, plus the guide's MCP server                                      | Whether agents prefer MCP when they have it, and do better      |
 | `web+curl`  | Same tools, plus `curl` through Claude Code's Bash tool                      | Whether agents read raw HTML, and the links in its `<head>`     |
 
-The plain site is served by the proxy (`proxy.py`), with no changes to the guide. It returns 404 for llms.txt, llms-full.txt, Markdown pages, everything under `/.well-known/` (agent skills, AI catalog, API catalog), `openapi.json` and the MCP server. It ignores requests for Markdown, so pages come back as HTML. From pages, it removes JSON-LD, Markdown and catalog links, and the script bundle that registers WebMCP tools. From robots.txt, it removes the Content Signals.
+The plain site is served by the proxy (`proxy.py`), with no changes to the guide. It returns 404 for llms.txt, Markdown pages, everything under `/.well-known/` (agent skills, AI catalog, API catalog), `openapi.json` and the MCP server. It ignores requests for Markdown, so pages come back as HTML. From pages, it removes JSON-LD, Markdown and catalog links, and the script bundle that registers WebMCP tools. From robots.txt, it removes the Content Signals.
 
 ## Cases
 

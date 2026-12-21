@@ -27,7 +27,7 @@ LOG_PATH = os.environ["EVAL_PROXY_LOG"]
 
 # Agent readiness files and endpoints, missing from the plain site.
 PLAIN_BLOCKED_PATHS = re.compile(
-    r"^/(llms\.txt|llms-full\.txt|\.well-known/.*|openapi\.json|mcp"
+    r"^/(llms\.txt|\.well-known/.*|openapi\.json|mcp"
     r"|api/v3-preview/openapi\.json|.*/markdown/?)$"
 )
 # Markup for agents in pages: links to the files above, Markdown alternates,

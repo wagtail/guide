@@ -99,9 +99,6 @@ msgstr ""
 msgid "View llms.txt"
 msgstr ""
 
-msgid "View llms-full.txt"
-msgstr ""
-
 msgid "Copy prompt"
 msgstr ""
 

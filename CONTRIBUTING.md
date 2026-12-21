@@ -49,7 +49,7 @@ Try the change on its review app, or locally for pull requests from forks, and r
 - New behavior is covered by tests.
 - It works with a keyboard, in both themes, and in right-to-left languages.
 - New interface text is translatable, and model changes come with migrations that are safe on production data.
-- Changes to the header, language selector or `llms.txt` files have a [cache invalidation](docs/development/architecture.md#caching) signal.
+- Changes to the header, language selector or the `llms.txt` index have a [cache invalidation](docs/development/architecture.md#caching) signal.
 - The documentation is up to date.
 
 Merging to `main` deploys to production, so check the change on [guide.wagtail.org](https://guide.wagtail.org/) afterwards. See [Hosting environment](docs/development/hosting-environment.md#deployment) for deployments and rollbacks.

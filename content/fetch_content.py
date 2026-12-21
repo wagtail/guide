@@ -130,8 +130,6 @@ def main() -> int:
             content = client.get(url).raise_for_status().text
             if path.endswith("/markdown"):
                 content = clean_page_markdown(content)
-            elif path == "/llms-full.txt":
-                content = content.rstrip("\n") + "\n"
             target.write_text(content, encoding="utf-8")
             tokens = len(encoding.encode(content))
             rel_path = target.relative_to(OUTPUT_DIR)

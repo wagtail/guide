@@ -10,7 +10,7 @@ Last updated: 2026-12-11, token counts (gpt-oss-120b):
 
 | File                                                                                                                  | Tokens |
 | --------------------------------------------------------------------------------------------------------------------- | -----: |
-| [llms.txt](en/llms.txt)                                                                                               |   3425 |
+| [llms.txt](en/llms.txt)                                                                                               |   3368 |
 | [markdown.md](en/markdown.md)                                                                                         |    342 |
 | [getting-started.md](en/getting-started.md)                                                                           |     70 |
 | [getting-started/overview.md](en/getting-started/overview.md)                                                         |    557 |
@@ -47,7 +47,7 @@ Last updated: 2026-12-11, token counts (gpt-oss-120b):
 | [releases/new-in-wagtail-8-1.md](en/releases/new-in-wagtail-8-1.md)                                                   |   1678 |
 | [releases/new-in-wagtail-8-0.md](en/releases/new-in-wagtail-8-0.md)                                                   |   1085 |
 | [releases/new-in-wagtail-7-4.md](en/releases/new-in-wagtail-7-4.md)                                                   |   1327 |
-| [releases/new-in-wagtail-7-3.md](en/releases/new-in-wagtail-7-3.md)                                                   |   1106 |
+| [releases/new-in-wagtail-7-3.md](en/releases/new-in-wagtail-7-3.md)                                                   |   1079 |
 | [releases/new-in-wagtail-7-2.md](en/releases/new-in-wagtail-7-2.md)                                                   |    809 |
 | [releases/new-in-wagtail-7-1.md](en/releases/new-in-wagtail-7-1.md)                                                   |   1227 |
 | [releases/new-in-wagtail-7-0.md](en/releases/new-in-wagtail-7-0.md)                                                   |    586 |
@@ -61,13 +61,12 @@ Last updated: 2026-12-11, token counts (gpt-oss-120b):
 | [releases/new-in-wagtail-5-0.md](en/releases/new-in-wagtail-5-0.md)                                                   |    497 |
 | [releases/new-in-wagtail-4-2.md](en/releases/new-in-wagtail-4-2.md)                                                   |    921 |
 | [releases/new-in-wagtail-4-1.md](en/releases/new-in-wagtail-4-1.md)                                                   |   1937 |
-| [about.md](en/about.md)                                                                                               |    517 |
+| [about.md](en/about.md)                                                                                               |    490 |
 | [about/privacy-policy.md](en/about/privacy-policy.md)                                                                 |    609 |
-| [about/documentation-formats.md](en/about/documentation-formats.md)                                                   |    967 |
+| [about/documentation-formats.md](en/about/documentation-formats.md)                                                   |    907 |
 | [about/digital-emissions.md](en/about/digital-emissions.md)                                                           |    624 |
-| [llms-full.txt](en/llms-full.txt)                                                                                     |  46488 |
-| [.well-known/agent-skills/wagtail-guide-support/SKILL.md](en/.well-known/agent-skills/wagtail-guide-support/SKILL.md) |    325 |
-| [.well-known/agent-skills/index.json](en/.well-known/agent-skills/index.json)                                         |    179 |
+| [.well-known/agent-skills/wagtail-guide-support/SKILL.md](en/.well-known/agent-skills/wagtail-guide-support/SKILL.md) |    316 |
+| [.well-known/agent-skills/index.json](en/.well-known/agent-skills/index.json)                                         |    177 |
 
 <!-- TOKEN_COUNTS_END -->
 

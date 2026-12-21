@@ -22,6 +22,5 @@ class TestCopyButton(TestCase):
                 [
                     "View page Markdown",
                     "View llms.txt",
-                    "View llms-full.txt",
                 ],
             )

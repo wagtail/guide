@@ -138,7 +138,6 @@ curl -s http://localhost:8000/en/how-to/markdown/
 curl -s -D - -o /dev/null -H 'Accept: */*' http://localhost:8000/en/how-to/
 # Index and full copy of the content.
 curl -s http://localhost:8000/llms.txt
-curl -s http://localhost:8000/llms-full.txt
 # Discovery files.
 curl -s http://localhost:8000/.well-known/api-catalog
 curl -s http://localhost:8000/.well-known/agent-skills/index.json
