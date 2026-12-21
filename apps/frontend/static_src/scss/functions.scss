@@ -1,5 +1,5 @@
 @use 'sass:math';
-@use 'variables';
+@use 'variables' as *;
 
 // Strip the unit from the given value and return the value
 @function strip-unit($value) {
@@ -7,6 +7,6 @@
 }
 
 // Return an em unit based on the pixel value and context
-@function rem($px, $context: variables.$base-font-size) {
+@function rem($px, $context: $base-font-size) {
   @return #{strip-unit(math.div($px, strip-unit($context)))}rem;
 }

@@ -1,5 +1,5 @@
-@use '../mixins';
-@use '../variables';
+@use '../mixins' as *;
+@use '../variables' as *;
 
 .link-block {
   $root: &;
@@ -10,29 +10,29 @@
   &__container {
     display: flex;
     align-items: center;
-    margin-inline-end: (variables.$gutter * 2);
+    margin-inline-end: ($gutter * 2);
   }
 
   &__icon {
     width: 50px;
-    margin-inline-end: (variables.$gutter * 0.5);
+    margin-inline-end: ($gutter * 0.5);
   }
 
   &__heading {
-    font-size: variables.$base-font-size;
+    font-size: $base-font-size;
     font-weight: 700;
     line-height: 1.2;
     margin-bottom: 5px;
   }
 
   &__description {
-    @include mixins.fs(xxs);
+    @include fs(xxs);
     line-height: 1.2;
   }
 
   &:hover,
   &:focus {
     cursor: pointer;
-    color: variables.$color--secondary;
+    color: $color--secondary;
   }
 }

@@ -1,9 +1,9 @@
-@use '../variables';
+@use '../variables' as *;
 
 html {
-  font-family: variables.$font-family-base;
-  font-size: calc((variables.$base-font-size / 16px) * 100%);
-  line-height: variables.$base-line-height;
+  font-family: $font-family-base;
+  font-size: calc(($base-font-size / 16px) * 100%);
+  line-height: $base-line-height;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color-scheme: normal;
@@ -25,11 +25,8 @@ html {
 }
 
 body {
-  background-color: light-dark(
-    variables.$color--page-bg,
-    variables.$color--off-black
-  );
-  color: light-dark(variables.$color--off-black, variables.$color--light-grey);
+  background-color: light-dark($color--page-bg, $color--off-black);
+  color: light-dark($color--off-black, $color--light-grey);
 
   &.no-scroll {
     overflow: hidden;
@@ -37,12 +34,12 @@ body {
 }
 
 a {
-  color: light-dark(variables.$color--primary, variables.$color--light-teal);
-  transition: color variables.$transition;
+  color: light-dark($color--primary, $color--light-teal);
+  transition: color $transition;
 
   &:hover,
   &:focus {
-    color: light-dark(variables.$color--black, variables.$color--white);
+    color: light-dark($color--black, $color--white);
   }
 }
 

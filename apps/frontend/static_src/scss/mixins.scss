@@ -1,12 +1,12 @@
 @use 'sass:list';
 @use 'sass:map';
 @use 'functions';
-@use 'variables';
+@use 'variables' as *;
 
 // Media queries
 @mixin media-query($queries...) {
   @each $query in $queries {
-    @each $breakpoint in variables.$breakpoints {
+    @each $breakpoint in $breakpoints {
       $name: list.nth($breakpoint, 1);
       $declaration: list.nth($breakpoint, 2);
 
@@ -23,17 +23,17 @@
 @mixin grid-layout() {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  padding: 0 variables.$gutter;
-  max-width: variables.$site-width;
+  padding: 0 $gutter;
+  max-width: $site-width;
   margin: 0 auto;
 
   @include media-query(medium) {
-    padding: 0 (variables.$gutter * 3);
+    padding: 0 ($gutter * 3);
   }
 
   @include media-query(large) {
     grid-template-columns: repeat(10, 1fr);
-    padding: 0 (variables.$gutter * 5);
+    padding: 0 ($gutter * 5);
     margin: 0 auto;
   }
 }
@@ -69,9 +69,9 @@
     Font sizes
 */
 @mixin fs($keyword) {
-  $small-size: map.get(variables.$small-font-sizes, $keyword);
-  $medium-size: map.get(variables.$medium-font-sizes, $keyword);
-  $large-size: map.get(variables.$large-font-sizes, $keyword);
+  $small-size: map.get($small-font-sizes, $keyword);
+  $medium-size: map.get($medium-font-sizes, $keyword);
+  $large-size: map.get($large-font-sizes, $keyword);
 
   @if not $small-size or not $medium-size or not $large-size {
     @warn 'Font size ‘#{$keyword}’ does not exist';

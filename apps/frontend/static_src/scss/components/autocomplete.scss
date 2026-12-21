@@ -1,29 +1,28 @@
-@use '../mixins';
-@use '../variables';
+@use '../mixins' as *;
+@use '../variables' as *;
 
 .autocomplete {
   $root: &;
-  $row-spacing: (variables.$gutter * 2);
-  $meta-color: light-dark(variables.$color--grey, variables.$color--light-teal);
+  $row-spacing: ($gutter * 2);
+  $meta-color: light-dark($color--grey, $color--light-teal);
 
   &__count {
-    @include mixins.fs(s);
-    top: variables.$gutter;
+    @include fs(s);
+    top: $gutter;
     text-align: end;
     color: $meta-color;
     font-weight: 500;
     padding: 0 $row-spacing;
-    margin-bottom: variables.$gutter;
+    margin-bottom: $gutter;
   }
 
   &__row {
     display: block;
-    padding: variables.$gutter $row-spacing;
-    border-top: 1px solid
-      light-dark(variables.$color--light-grey, variables.$color--grey);
+    padding: $gutter $row-spacing;
+    border-top: 1px solid light-dark($color--light-grey, $color--grey);
     text-decoration: none;
     transition:
-      background-color variables.$transition,
+      background-color $transition,
       opacity 0.25s ease-out,
       transform 0.25s ease-out;
     opacity: 0;
@@ -36,45 +35,36 @@
 
     &:hover,
     &:focus {
-      background-color: light-dark(
-        variables.$color--light-grey,
-        variables.$color--grey
-      );
+      background-color: light-dark($color--light-grey, $color--grey);
 
       #{$root}__heading {
-        color: light-dark(
-          variables.$color--primary,
-          variables.$color--light-teal
-        );
+        color: light-dark($color--primary, $color--light-teal);
         text-decoration: underline;
       }
     }
 
     &:last-child {
-      margin-bottom: variables.$gutter;
+      margin-bottom: $gutter;
     }
   }
 
   &__heading {
-    @include mixins.fs(s);
+    @include fs(s);
     font-weight: 700;
     margin-bottom: 5px;
-    color: light-dark(
-      variables.$color--off-black,
-      variables.$color--light-grey
-    );
-    transition: color variables.$transition;
+    color: light-dark($color--off-black, $color--light-grey);
+    transition: color $transition;
   }
 
   &__meta {
-    @include mixins.fs(xxs);
+    @include fs(xxs);
     // stylelint-disable-next-line property-disallowed-list
     text-transform: uppercase;
     color: $meta-color;
   }
 
   &__description {
-    @include mixins.fs(xs);
+    @include fs(xs);
     color: $meta-color;
     margin-bottom: 0;
   }

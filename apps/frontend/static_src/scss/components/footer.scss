@@ -1,56 +1,56 @@
-@use '../mixins';
-@use '../variables';
+@use '../mixins' as *;
+@use '../variables' as *;
 
 .footer {
-  background-color: light-dark(variables.$color--blue, variables.$color--black);
+  background-color: light-dark($color--blue, $color--black);
   // For High-contrast mode users
-  border-top: 1px solid variables.$color--blue;
-  padding: (variables.$gutter * 2) 0 (variables.$gutter * 3);
-  color: variables.$color--white;
+  border-top: 1px solid $color--blue;
+  padding: ($gutter * 2) 0 ($gutter * 3);
+  color: $color--white;
 
   &__container {
-    @include mixins.grid-layout();
+    @include grid-layout();
   }
 
   &__link-blocks {
     display: grid;
-    margin-bottom: (variables.$gutter * 2);
+    margin-bottom: ($gutter * 2);
 
-    @include mixins.media-query(small) {
+    @include media-query(small) {
       grid-column: 1 / span 2;
       padding: 1px 1px 30px 1px;
     }
 
-    @include mixins.media-query(medium) {
+    @include media-query(medium) {
       grid-template-columns: 1fr 1fr;
       grid-column: 1 / span 2;
     }
 
-    @include mixins.media-query(large) {
+    @include media-query(large) {
       grid-column: 1 / span 9;
       grid-template-columns: 1fr 1fr 1fr;
     }
   }
 
   &__legal {
-    @include mixins.fs(xxs);
+    @include fs(xxs);
     grid-column: 1 / span 4;
 
     a {
-      color: variables.$color--light-teal;
-      transition: color variables.$transition;
+      color: $color--light-teal;
+      transition: color $transition;
 
       &:hover,
       &:focus {
         text-decoration: underline;
-        color: variables.$color--white;
+        color: $color--white;
       }
     }
   }
 }
 
 .link-block {
-  @include mixins.media-query(small) {
+  @include media-query(small) {
     padding: 10px;
   }
 }

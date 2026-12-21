@@ -1,31 +1,28 @@
-@use '../mixins';
-@use '../variables';
+@use '../mixins' as *;
+@use '../variables' as *;
 
 .theme-toggle {
   $root: &;
-  margin-inline-end: variables.$gutter;
+  margin-inline-end: $gutter;
   display: flex;
   align-items: center;
 
-  @include mixins.media-query(large) {
-    margin-inline-end: (variables.$gutter * 1.5);
+  @include media-query(large) {
+    margin-inline-end: ($gutter * 1.5);
   }
 
   &__label {
-    @include mixins.fs(xxs);
-    color: light-dark(
-      variables.$color--off-black,
-      variables.$color--light-grey
-    );
+    @include fs(xxs);
+    color: light-dark($color--off-black, $color--light-grey);
   }
 
   &__button {
     width: 48px;
-    height: variables.$tap-target-size;
+    height: $tap-target-size;
     padding: 0;
     border: 0;
     outline: none;
-    margin: 0 (variables.$gutter * 0.5);
+    margin: 0 ($gutter * 0.5);
     display: inline-flex;
     align-items: center;
     cursor: pointer;
@@ -34,15 +31,12 @@
 
   &__track {
     width: 48px;
-    height: variables.$tap-target-size;
+    height: $tap-target-size;
     display: block;
     overflow: hidden;
     position: relative;
     clip-path: inset(8px 0 round 14px);
-    background: light-dark(
-      variables.$color--grey,
-      variables.$color--light-grey
-    );
+    background: light-dark($color--grey, $color--light-grey);
 
     &::before {
       top: 12px;
@@ -53,11 +47,8 @@
       display: block;
       position: absolute;
       border-radius: 12px;
-      background-color: light-dark(
-        variables.$color--light-grey,
-        variables.$color--black
-      );
-      transition: inset-inline-start variables.$transition;
+      background-color: light-dark($color--light-grey, $color--black);
+      transition: inset-inline-start $transition;
     }
 
     &::after {
@@ -69,10 +60,7 @@
       display: block;
       position: absolute;
       border-radius: 0.5px;
-      background: light-dark(
-        variables.$color--off-black,
-        variables.$color--light-grey
-      );
+      background: light-dark($color--off-black, $color--light-grey);
     }
   }
 

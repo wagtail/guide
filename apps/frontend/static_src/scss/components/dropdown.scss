@@ -1,8 +1,8 @@
-@use '../mixins';
-@use '../variables';
+@use '../mixins' as *;
+@use '../variables' as *;
 
 .dropdown-toggle {
-  @include mixins.fs(xs);
+  @include fs(xs);
   font-weight: 700;
 
   white-space: nowrap;
@@ -12,10 +12,7 @@
     margin-inline-start: 0.255em;
     border: 0.3em solid transparent;
     border-block-end: 0;
-    border-block-start-color: light-dark(
-      variables.$color--primary,
-      variables.$color--light-teal
-    );
+    border-block-start-color: light-dark($color--primary, $color--light-teal);
   }
 
   &:empty::after {
@@ -45,14 +42,11 @@
   padding: 0.5rem 0;
   list-style: none;
   text-align: start;
-  border: 1px solid rgba(variables.$color--off-black, 0.15);
-  border-radius: variables.$border-radius--m;
-  box-shadow: 0 0.5rem 1rem rgba(variables.$color--black, 0.15);
-  background-color: light-dark(
-    variables.$color--white,
-    variables.$color--black
-  );
-  color: light-dark(variables.$color--off-black, variables.$color--light-grey);
+  border: 1px solid rgba($color--off-black, 0.15);
+  border-radius: $border-radius--m;
+  box-shadow: 0 0.5rem 1rem rgba($color--black, 0.15);
+  background-color: light-dark($color--white, $color--black);
+  color: light-dark($color--off-black, $color--light-grey);
 
   &--end {
     position-area: block-end span-inline-start;
@@ -70,7 +64,7 @@
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  min-height: variables.$tap-target-size;
+  min-height: $tap-target-size;
   width: 100%;
   padding: 0.25rem 1rem;
   border: 0;
@@ -81,6 +75,6 @@
   overflow-wrap: anywhere;
 
   &:focus-visible {
-    outline-offset: -(variables.$focus-outline-width);
+    outline-offset: -$focus-outline-width;
   }
 }

@@ -1,5 +1,5 @@
-@use '../mixins';
-@use '../variables';
+@use '../mixins' as *;
+@use '../variables' as *;
 
 // Reset margins
 h1,
@@ -15,23 +15,23 @@ h6 {
   font-weight: 700;
 
   &--one {
-    @include mixins.fs(xxxl);
+    @include fs(xxxl);
     line-height: 1.1;
-    margin-bottom: (variables.$gutter * 2);
+    margin-bottom: ($gutter * 2);
 
     &::after {
       display: block;
       content: '';
       width: 70px;
       height: 1px;
-      margin-top: (variables.$gutter * 2);
+      margin-top: ($gutter * 2);
       background-color: currentColor;
     }
   }
 
   &--display {
-    @include mixins.fs(xxxxl);
+    @include fs(xxxxl);
     line-height: 1.1;
-    margin-bottom: (variables.$gutter * 2);
+    margin-bottom: ($gutter * 2);
   }
 }

@@ -59,6 +59,8 @@ Defined in `ruff.toml`, `vite.config.ts` (Oxlint and Oxfmt), `stylelint.config.m
 - **SCSS/CSS**: `stylelint` with `@wagtail/stylelint-config-wagtail` (strict color values)
 - **Tests**: Python modules named `test_*.py`, classes named `Test*`, methods named `test_*`. TypeScript tests use Vitest (`vp test`), in `*.test.ts` files next to the code
 
+Keep migrations focused. Preserve existing call sites and formatting where possible, and avoid mechanical edits that the migration does not require.
+
 ## Commit & pull request guidelines
 
 - Be concise and to the point. Explain rationales that aren’t obvious.

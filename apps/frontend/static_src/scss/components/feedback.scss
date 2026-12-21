@@ -1,25 +1,25 @@
-@use '../mixins';
-@use '../variables';
+@use '../mixins' as *;
+@use '../variables' as *;
 
 .feedback {
-  margin-bottom: (variables.$gutter * 3);
+  margin-bottom: ($gutter * 3);
 
   &__container {
     text-align: center;
-    margin-bottom: variables.$gutter;
+    margin-bottom: $gutter;
   }
 
   &__heading {
-    @include mixins.fs(s);
+    @include fs(s);
     font-weight: 500;
-    margin-bottom: (variables.$gutter * 0.5);
+    margin-bottom: ($gutter * 0.5);
   }
 
   &__options {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: (variables.$gutter * 2);
+    margin-bottom: ($gutter * 2);
   }
 
   &__button {
@@ -30,9 +30,9 @@
     justify-content: center;
     background-color: transparent;
     padding: 0;
-    margin: 0 (variables.$gutter * 0.25);
-    height: variables.$tap-target-size;
-    width: variables.$tap-target-size;
+    margin: 0 ($gutter * 0.25);
+    height: $tap-target-size;
+    width: $tap-target-size;
   }
 
   &__tooltip {
@@ -40,13 +40,13 @@
     inset: auto;
     width: max-content;
     max-width: 200px;
-    margin: (variables.$gutter * 0.25) 0 0;
-    padding: (variables.$gutter * 0.2) (variables.$gutter * 0.4);
+    margin: ($gutter * 0.25) 0 0;
+    padding: ($gutter * 0.2) ($gutter * 0.4);
     transform: translateX(-50%);
     border: 0;
-    border-radius: variables.$border-radius--m;
-    background-color: variables.$color--black;
-    color: variables.$color--light-grey;
+    border-radius: $border-radius--m;
+    background-color: $color--black;
+    color: $color--light-grey;
     text-align: center;
     overflow-wrap: break-word;
     overflow: visible;
@@ -57,17 +57,17 @@
       bottom: 100%;
       inset-inline-start: calc(50% - 6px);
       border: 6px solid transparent;
-      border-bottom-color: variables.$color--black;
+      border-bottom-color: $color--black;
     }
 
     &[data-placement='top'] {
-      margin: 0 0 (variables.$gutter * 0.25);
+      margin: 0 0 ($gutter * 0.25);
       transform: translate(-50%, -100%);
 
       &::before {
         top: 100%;
         bottom: auto;
-        border-top-color: variables.$color--black;
+        border-top-color: $color--black;
         border-bottom-color: transparent;
       }
     }
@@ -76,7 +76,7 @@
   &__form {
     visibility: hidden;
     opacity: 0;
-    transition: opacity variables.$transition;
+    transition: opacity $transition;
 
     &.active {
       visibility: visible;
@@ -91,30 +91,30 @@
   }
 
   &__form-heading {
-    margin-bottom: variables.$gutter;
+    margin-bottom: $gutter;
     text-align: center;
   }
 
   &__form-textarea {
     width: 100%;
-    border-radius: variables.$border-radius--m;
-    border: 1px solid variables.$color--off-black;
-    margin-bottom: (variables.$gutter * 0.5);
+    border-radius: $border-radius--m;
+    border: 1px solid $color--off-black;
+    margin-bottom: ($gutter * 0.5);
   }
 
   &__form-button {
-    background-color: variables.$color--primary;
-    color: variables.$color--white;
-    border-radius: variables.$border-radius--m;
-    padding: (variables.$gutter * 0.5) variables.$gutter;
+    background-color: $color--primary;
+    color: $color--white;
+    border-radius: $border-radius--m;
+    padding: ($gutter * 0.5) $gutter;
     font-weight: 700;
     cursor: pointer;
-    border: 1px solid variables.$color--off-black;
-    transition: background-color variables.$transition;
+    border: 1px solid $color--off-black;
+    transition: background-color $transition;
 
     &:hover,
     &:focus {
-      background-color: variables.$color--off-black;
+      background-color: $color--off-black;
     }
   }
 }
