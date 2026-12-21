@@ -1,24 +1,24 @@
 import { expect, test } from '@playwright/test';
 
-const newTabLinks = [
-  'View page Markdown (opens in new tab)',
-  'View llms.txt (opens in new tab)',
-  'View llms-full.txt (opens in new tab)',
+const copyMenuLinks = [
+  'View page Markdown',
+  'View llms.txt',
+  'View llms-full.txt',
 ];
 
-const expectNewTabLinks = async (widget) => {
+const expectSameTabLinks = async (widget) => {
   await widget.getByRole('button', { name: 'Toggle options' }).click();
 
   await Promise.all(
-    newTabLinks.map(async (name) => {
+    copyMenuLinks.map(async (name) => {
       const link = widget.getByRole('link', { name, exact: true });
       await expect(link).toBeVisible();
-      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).not.toHaveAttribute('target', /.*/);
     }),
   );
 };
 
-test('copy menu links announce new tabs in desktop and mobile widgets', async ({
+test('copy menu links use the current tab in desktop and mobile widgets', async ({
   page,
 }) => {
   // Anonymous fixtures have no userbar, which main.js expects to register metrics.
@@ -27,11 +27,13 @@ test('copy menu links announce new tabs in desktop and mobile widgets', async ({
   });
   await page.goto('/en/');
 
-  await expectNewTabLinks(page.locator('.page-tools [data-copy-widget]'));
+  await expectSameTabLinks(page.locator('.page-tools [data-copy-widget]'));
 
   await page.setViewportSize({ width: 393, height: 851 });
   await page.getByRole('button', { name: 'Mobile menu toggle' }).click();
-  await expectNewTabLinks(
-    page.locator('.primary-nav__tools [data-copy-widget]'),
-  );
+  const mobileWidget = page.locator('.primary-nav__tools [data-copy-widget]');
+  await expectSameTabLinks(mobileWidget);
+
+  await mobileWidget.getByRole('link', { name: 'View page Markdown' }).click();
+  await expect(page).toHaveURL('/en/markdown/');
 });
