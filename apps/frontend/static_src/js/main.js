@@ -9,6 +9,7 @@ import { initWebMcp } from './webmcp';
 import { initContentMetrics } from './content-metrics';
 import MobileMenu from './mobile-menu';
 import CopyButton from './copy-button';
+import { initDropdowns } from './dropdown';
 
 initSectionLink();
 initActiveNavItem();
@@ -18,6 +19,9 @@ initContentMetrics();
 
 const searchInput = document.querySelector('[data-search-input]');
 const searchModal = document.getElementById('search-modal');
+const searchToggle = document.querySelector('[data-search-icon-button]');
+const searchContainer = searchInput.closest('.search__container');
+let searchRequest;
 const resultsDiv = document.querySelector('[data-results]');
 const resultsCountContainer = document.querySelector(
   '[data-results-count-container]',
@@ -74,8 +78,10 @@ const injectResultsInHTML = (results) => {
   });
 };
 
-const onSearchInputChange = async (event) => {
-  const query = event.target.value.trim();
+const updateSearch = debounce(async () => {
+  if (!searchModal.open) return;
+
+  const query = searchInput.value.trim();
 
   if (!query) {
     removeExistingChildren(resultsDiv);
@@ -83,7 +89,9 @@ const onSearchInputChange = async (event) => {
     return;
   }
 
-  document.querySelector('.search__container').classList.add('is-loading');
+  searchRequest = new AbortController();
+  const { signal } = searchRequest;
+  searchContainer.classList.add('is-loading');
 
   const minDelay = new Promise((resolve) => {
     setTimeout(resolve, 200);
@@ -96,29 +104,55 @@ const onSearchInputChange = async (event) => {
       }/search_json/?${new URLSearchParams({
         query,
       }).toString()}`,
+      { signal },
     );
     const data = await res.json();
-    injectResultsInHTML(data);
+    if (!signal.aborted && searchModal.open) injectResultsInHTML(data);
   } catch (err) {
+    if (signal.aborted) return;
     console.log(err);
     window.alert(`Error: ${err}`);
   } finally {
-    await minDelay; // wait for 300ms to pass if fetch was faster
-    document.querySelector('.search__container').classList.remove('is-loading');
+    await minDelay;
+    if (!signal.aborted) searchContainer.classList.remove('is-loading');
   }
-};
-const onSearchInputKeyUp = debounce(onSearchInputChange, 150);
+}, 150);
 
-searchInput.addEventListener('keyup', (event) => {
-  if (event.key === 'Tab') return;
-  onSearchInputKeyUp(event);
+searchInput.addEventListener('input', () => {
+  searchRequest?.abort();
+  searchContainer.classList.remove('is-loading');
+  updateSearch();
 });
 
-searchModal.addEventListener('shown.bs.modal', () => {
-  searchInput.focus();
+searchToggle.addEventListener('click', () => {
+  // Keep the invoker as the dialog's focus return target on pointer activation.
+  searchToggle.focus();
+  searchModal.showModal();
 });
 
-searchModal.addEventListener('hidden.bs.modal', () => {
+// Safari versions without closedby need a backdrop click handler.
+if (!('closedBy' in searchModal)) {
+  const isBackdrop = ({ target, clientX, clientY }) => {
+    if (target !== searchModal) return false;
+    const { left, right, top, bottom } = searchModal.getBoundingClientRect();
+    return (
+      clientX < left || clientX > right || clientY < top || clientY > bottom
+    );
+  };
+
+  let pressedBackdrop = false;
+  searchModal.addEventListener('pointerdown', (event) => {
+    pressedBackdrop = isBackdrop(event);
+  });
+  searchModal.addEventListener('click', (event) => {
+    if (pressedBackdrop && isBackdrop(event)) searchModal.close();
+    pressedBackdrop = false;
+  });
+}
+
+searchModal.addEventListener('close', () => {
+  searchRequest?.abort();
+  searchContainer.classList.remove('is-loading');
   searchInput.value = '';
   removeExistingChildren(resultsDiv);
   removeExistingChildren(resultsCountContainer);
@@ -134,4 +168,5 @@ document.addEventListener('DOMContentLoaded', () => {
   document.documentElement.classList.remove('no-js');
   initComponent(MobileMenu);
   initComponent(CopyButton);
+  initDropdowns();
 });

@@ -155,12 +155,15 @@ export const formatPageEmissions = (bytes) =>
  * loads before our main script and defines `window.wagtail.userbar`.
  */
 export const initContentMetrics = () => {
-  window.wagtail.userbar.registerMetric({
+  const userbar = window.wagtail?.userbar;
+  if (!userbar) return;
+
+  userbar.registerMetric({
     id: 'internal-links',
     getLabel: () => 'Internal links',
     compute: (data) => countInternalLinks(data.innerHTML).toString(),
   });
-  window.wagtail.userbar.registerMetric({
+  userbar.registerMetric({
     id: 'page-weight',
     getLabel: () => 'gCO2e / pageview',
     compute: () => formatPageEmissions(getPageWeight()),

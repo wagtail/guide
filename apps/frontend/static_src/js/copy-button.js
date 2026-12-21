@@ -1,5 +1,3 @@
-import { Dropdown } from 'bootstrap';
-
 class CopyButton {
   static selector() {
     return '[data-copy-widget]';
@@ -8,11 +6,11 @@ class CopyButton {
   constructor(node) {
     this.node = node;
 
-    this.dropdown = new Dropdown(
-      this.node.querySelector('[data-bs-toggle="dropdown"]'),
-    );
+    this.markdownURL = document.head.querySelector(
+      '[rel="alternate"][type="text/markdown;charset=utf-8"]',
+    ).href;
 
-    this.markdownURL = document.querySelector(
+    this.markdownPath = this.node.querySelector(
       '[rel="alternate"][type="text/markdown;charset=utf-8"]',
     ).href;
 
@@ -31,7 +29,7 @@ class CopyButton {
 
   async handleCopyPage() {
     try {
-      const response = await fetch(this.markdownURL);
+      const response = await fetch(this.markdownPath);
       if (!response.ok) throw new Error('Failed to fetch markdown');
       const text = await response.text();
 

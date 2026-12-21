@@ -1,0 +1,77 @@
+.dropdown-toggle {
+  @include fs(xs);
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  &::after {
+    content: '';
+    margin-inline-start: 0.255em;
+    border: 0.3em solid transparent;
+    border-block-end: 0;
+    border-block-start-color: light-dark($color--primary, $color--light-teal);
+  }
+
+  &:empty::after {
+    margin-inline-start: 0;
+  }
+}
+
+.dropdown-menu {
+  position: fixed;
+  position-anchor: auto;
+  inset: auto;
+  position-area: block-end span-inline-end;
+  justify-self: start;
+  position-try-fallbacks:
+    flip-block,
+    flip-inline,
+    flip-block flip-inline,
+    --dropdown-centered;
+  margin: 0;
+  margin-block-start: 0.125rem;
+  box-sizing: border-box;
+  inline-size: max-content;
+  min-inline-size: min(10rem, calc(100vw - 1rem));
+  max-inline-size: calc(100vw - 1rem);
+  max-block-size: min(50dvh, 100%);
+  overflow: auto;
+  padding: 0.5rem 0;
+  list-style: none;
+  text-align: start;
+  border: 1px solid rgba($color--off-black, 0.15);
+  border-radius: $border-radius--m;
+  box-shadow: 0 0.5rem 1rem rgba($color--black, 0.15);
+  background-color: light-dark($color--white, $color--black);
+  color: light-dark($color--off-black, $color--light-grey);
+
+  &--end {
+    position-area: block-end span-inline-start;
+    justify-self: end;
+    padding-block: 0.25rem;
+  }
+}
+
+@position-try --dropdown-centered {
+  position-area: block-end span-all;
+  justify-self: center;
+}
+
+.dropdown-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: $tap-target-size;
+  width: 100%;
+  padding: 0.25rem 1rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:focus-visible {
+    outline-offset: -$focus-outline-width;
+  }
+}

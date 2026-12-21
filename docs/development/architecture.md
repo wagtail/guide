@@ -65,15 +65,15 @@ CMS customizations are in `apps/core/wagtail_hooks.py`: the dashboard panel and 
 
 Changes to pages have to reach each of these caches:
 
-| Cache              | What is cached                                                          | How it’s invalidated                                                       |
-| ------------------ | ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Template fragments | The header, per language. The language selector, per language and page. | Signal handlers in `apps/core/signals.py`.                                 |
-| `llms.txt` views   | The rendered `llms.txt` and `llms-full.txt`.                            | Signal handlers in `apps/llms_txt/signals.py`.                             |
-| Cloudflare         | Responses at the edge, in front of the site.                            | Wagtail’s front-end cache module purges a page’s URLs when it’s published. |
+| Cache              | What is cached                                                                    | How it’s invalidated                                                       |
+| ------------------ | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Template fragments | The navigation links, per language. The language selector, per language and page. | Signal handlers in `apps/core/signals.py`.                                 |
+| `llms.txt` views   | The rendered `llms.txt` and `llms-full.txt`.                                      | Signal handlers in `apps/llms_txt/signals.py`.                             |
+| Cloudflare         | Responses at the edge, in front of the site.                                      | Wagtail’s front-end cache module purges a page’s URLs when it’s published. |
 
 HTML pages aren’t cached at the edge for now. See [#519](https://github.com/wagtail/guide/issues/519) and [#498](https://github.com/wagtail/guide/issues/498) for the decisions in progress.
 
-Read the docstring of `apps/core/signals.py` before changing what the header or language selector display: anything they show has to be covered by a signal.
+Read the docstring of `apps/core/signals.py` before changing what the cached navigation links or language selector display: anything they show has to be covered by a signal.
 
 Template fragments and `llms.txt` output are stored in Django’s cache: Redis in production, and otherwise a database table, which `just backend` creates.
 
@@ -103,7 +103,7 @@ Both record searches as query hits, which the CMS uses for promoted search resul
 
 - Templates are in `apps/core/templates`, with one file per component in `components`. `base.html` is the layout for every page.
 - The Markdown and `llms.txt` templates are Jinja2 templates, in `apps/llms_txt/jinja2`. `apps/guide/jinja2.py` turns off HTML escaping for them.
-- Styles are SCSS, built on Bootstrap 5, with one file per component in `apps/frontend/static_src/scss/components`.
+- Styles are written in Sass, with one file per component in `apps/frontend/static_src/scss/components`. The copy and language dropdowns use native popovers with CSS anchor positioning, and search uses a native modal dialog.
 - Scripts are plain JavaScript modules. `blocking.js` sets the light or dark theme before the page renders. `main.js` loads everything else.
 - Vite+ (`vp`) builds, lints, formats and tests the front end, configured in `vite.config.ts`. The build writes a manifest that templates read with the `{% manifest %}` tag, so file names can include a hash.
 - The site sets a Content Security Policy. Inline scripts need the `csp_nonce` from the template context.
