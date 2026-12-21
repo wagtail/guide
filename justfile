@@ -74,7 +74,7 @@ lint-backend:
 lint-frontend:
     pnpm run lint
 
-# Type-check the frontend, tests and Cloudflare worker.
+# Type-check the frontend and tests.
 typecheck:
     pnpm run typecheck
 

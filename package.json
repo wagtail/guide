@@ -18,12 +18,10 @@
     "e2e:report": "playwright show-report",
     "e2e:install": "playwright install --with-deps chromium firefox msedge",
     "e2e:a11y:update": "A11Y_UPDATE_BASELINE=1 playwright test --workers=1",
-    "typecheck": "tsc --noEmit && tsc -p cloudflare --noEmit",
-    "build:worker": "tsc -p cloudflare --outDir cloudflare/dist"
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@cloudflare/workers-types": "^5.20261217.1",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@wagtail/stylelint-config-wagtail": "^2.0.1",

@@ -1,6 +1,6 @@
 @use 'sass:list';
 @use 'sass:map';
-@use 'functions';
+@use 'functions' as *;
 @use 'variables' as *;
 
 // Media queries
@@ -51,7 +51,7 @@
       $rem: list.append($rem, $value);
     } @else {
       $px: list.append($px, $value);
-      $rem: list.append($rem, functions.rem(functions.strip-unit($value)));
+      $rem: list.append($rem, rem(strip-unit($value)));
     }
   }
   #{$property}: $px;
