@@ -31,7 +31,7 @@ Add or update tests with every change in behavior.
 
 ## End-to-end and accessibility tests
 
-End-to-end tests run the site with Playwright in Chromium, Firefox and Edge, on the sample content from `just buildfixtures`. They’re in `tests/e2e`.
+End-to-end tests run the site with Playwright in Chromium and Firefox, on the sample content from `just buildfixtures`. They’re in `tests/e2e`.
 
 - Install the browsers once with `just e2e-install`.
 - Stop any development server on port 8000 before running `just e2e`: the tests start their own, with the `apps.guide.settings.e2e` settings and a separate database.
@@ -39,7 +39,7 @@ End-to-end tests run the site with Playwright in Chromium, Firefox and Edge, on 
 
 The run includes axe-core accessibility scans of key pages, in desktop and mobile viewports, and in left-to-right and right-to-left languages. They fail on new violations, and skip known ones recorded in `tests/e2e/axe-baseline.json`. After fixing or accepting violations, regenerate the baseline with `just a11y-baseline` and commit the change. The scans check the site’s templates rather than editors’ content, and are no substitute for manual testing.
 
-CI runs the end-to-end tests too, and keeps the Playwright report as an artifact of the run.
+CI cancels superseded runs when a pull request is updated. It runs the end-to-end tests with headless Chromium and Firefox using two workers, and keeps the Playwright report as an artifact of the run.
 
 ## Manual QA
 

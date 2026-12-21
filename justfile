@@ -30,7 +30,7 @@ test-coverage:
     DJANGO_SETTINGS_MODULE=apps.guide.settings.test uv run coverage run manage.py test
     uv run coverage report
 
-# Install Playwright browsers (Chromium, Firefox, Edge).
+# Install Playwright browsers (Chromium and Firefox).
 e2e-install:
     pnpm run e2e:install
 
