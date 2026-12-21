@@ -99,7 +99,7 @@ export default defineConfig({
       suspicious: 'error',
       perf: 'error',
     },
-    ignorePatterns: ['apps/frontend/static/**', 'cloudflare/dist/**'],
+    ignorePatterns: ['apps/frontend/static/**', 'cloudflare/**'],
   },
   fmt: {
     printWidth: 80,
@@ -109,7 +109,6 @@ export default defineConfig({
     ignorePatterns: [
       'apps/frontend/static/**',
       '**/vendor/**',
-      'cloudflare/dist/**',
       'pnpm-lock.yaml',
       '*.html',
     ],

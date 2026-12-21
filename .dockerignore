@@ -15,7 +15,6 @@ __pycache__
 /Vagrantfile.local
 node_modules/
 /.context/
-/cloudflare/dist/
 /.idea/
 .vscode
 coverage

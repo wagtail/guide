@@ -4,15 +4,15 @@ How to run the automated checks, and how to test changes manually.
 
 ## Automated checks
 
-| Command              | Purpose                                                         |
-| -------------------- | --------------------------------------------------------------- |
-| `just test`          | Run the backend and frontend tests.                             |
-| `just test-backend`  | Run the Django tests, with the test settings.                   |
-| `just test-frontend` | Run the TypeScript tests, with Vitest.                          |
-| `just typecheck`     | Check TypeScript for the frontend, tests and Cloudflare worker. |
-| `just test-coverage` | Run the Django tests and report on coverage.                    |
-| `just lint`          | Check code style and formatting, including Markdown.            |
-| `just e2e`           | Run the end-to-end and accessibility tests, with Playwright.    |
+| Command              | Purpose                                                      |
+| -------------------- | ------------------------------------------------------------ |
+| `just test`          | Run the backend and frontend tests.                          |
+| `just test-backend`  | Run the Django tests, with the test settings.                |
+| `just test-frontend` | Run the TypeScript tests, with Vitest.                       |
+| `just typecheck`     | Check TypeScript for the frontend and tests.                 |
+| `just test-coverage` | Run the Django tests and report on coverage.                 |
+| `just lint`          | Check code style and formatting, including Markdown.         |
+| `just e2e`           | Run the end-to-end and accessibility tests, with Playwright. |
 
 To run a subset of the tests:
 

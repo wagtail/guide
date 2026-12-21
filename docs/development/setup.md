@@ -11,7 +11,6 @@ We assume basic knowledge of Node, Vite, Python, Django and Wagtail.
 - [uv](https://docs.astral.sh/uv/)
 - [just](https://github.com/casey/just)
 - Node (see `.node-version`). We recommend [fnm](https://github.com/Schniz/fnm) to switch to the right version.
-
 - [pnpm](https://pnpm.io/installation) (the version is pinned in `package.json`).
 
 ## Set up the project
