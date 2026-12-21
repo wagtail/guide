@@ -33,10 +33,10 @@ class TestHeadLinks(TestCase):
         self.assertEqual(response.status_code, HTTPStatus.OK)
         self.assertEqual(response["Content-Type"], "application/json")
 
-    def test_ai_catalog_lists_llms_txt_files(self):
+    def test_ai_catalog_lists_llms_txt(self):
         urls = {entry["url"] for entry in self.get_ai_catalog_entries()}
         self.assertIn("https://guide.wagtail.org/llms.txt", urls)
-        self.assertIn("https://guide.wagtail.org/llms-full.txt", urls)
+        self.assertNotIn("https://guide.wagtail.org/llms-full.txt", urls)
 
     def test_ai_catalog_lists_the_openapi_description(self):
         openapi = [

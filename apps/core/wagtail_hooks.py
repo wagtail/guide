@@ -79,16 +79,6 @@ def register_contributing_help_menu_item():
 
 
 @hooks.register("register_help_menu_item")
-def register_llms_full_txt_help_menu_item():
-    return MenuItem(
-        "llms-full.txt",
-        reverse("llms_full_txt"),
-        icon_name="doc-full",
-        order=203,
-    )
-
-
-@hooks.register("register_help_menu_item")
 def register_agent_skills_help_menu_item():
     return MenuItem(
         "Agent skills",

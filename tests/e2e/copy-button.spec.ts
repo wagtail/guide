@@ -1,10 +1,6 @@
 import { expect, test, type Locator } from '@playwright/test';
 
-const copyMenuLinks = [
-  'View page Markdown',
-  'View llms.txt',
-  'View llms-full.txt',
-];
+const copyMenuLinks = ['View page Markdown', 'View llms.txt'];
 
 const expectSameTabLinks = async (widget: Locator) => {
   await widget.getByRole('button', { name: 'Toggle options' }).click();

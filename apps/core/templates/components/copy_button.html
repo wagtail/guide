@@ -9,7 +9,6 @@
         <li><button class="dropdown-item" type="button" data-copy-link>{% trans "Copy Markdown link" %}</button></li>
         <li><a class="dropdown-item" rel="alternate" type="text/markdown;charset=utf-8" href="{% routablepageurl page 'markdown' %}">{% trans "View page Markdown" %}</a></li>
         <li><a class="dropdown-item" type="text/markdown;charset=utf-8" href="{% url 'llms_txt' %}">{% trans "View llms.txt" %}</a></li>
-        <li><a class="dropdown-item" type="text/markdown;charset=utf-8" href="{% url 'llms_full_txt' %}">{% trans "View llms-full.txt" %}</a></li>
         <li><button class="dropdown-item" type="button" data-copy-prompt="{% url 'agent_skill' %}">{% trans "Copy prompt" %}</button></li>
     </ul>
 </div>

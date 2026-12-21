@@ -29,8 +29,6 @@ Every page of the guide has a Markdown version. Use it when you want the page’
 
 Our [llms.txt](https://guide.wagtail.org/llms.txt) follows the [llms.txt specification](https://llmstxt.org/), a predictable way to give AI tools an overview of a website. It’s the best place for an agent to start when it doesn’t know what the guide contains.
 
-For agents that need the whole guide at once, [llms-full.txt](https://guide.wagtail.org/llms-full.txt) contains every page in a single file. It’s much larger, so it’s better suited to broad questions that span many topics than to a single task.
-
 ### Agent skills
 
 An agent skill is a small set of instructions that tells an AI tool how to help with a specific task, in the [Agent Skills](https://agentskills.io/) format. Our [Wagtail guide support skill](https://guide.wagtail.org/.well-known/agent-skills/wagtail-guide-support/SKILL.md) tells an agent to use the guide as its authoritative documentation for questions about using the Wagtail admin interface, and to refer developer questions to the [developer documentation](https://docs.wagtail.org/).

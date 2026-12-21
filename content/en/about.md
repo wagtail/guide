@@ -16,7 +16,6 @@ For users of Large Language Models (LLMs) and agents, the user guide contents ar
 
 - Markdown content negotiation for all pages.
 - [llms.txt](https://guide.wagtail.org/llms.txt), an LLM-focused index of all site contents.
-- [llms-full.txt](https://guide.wagtail.org/llms-full.txt), a full copy of the documentation
 - [Wagtail guide support skill](https://guide.wagtail.org/.well-known/agent-skills/wagtail-guide-support/SKILL.md), an opinionated agent skill you can copy-paste into your preferred AI tool so it answers questions based on the site’s contents.
 - [WebMCP](https://developer.chrome.com/docs/ai/webmcp), so you can navigate the docs with your agent.
 - [OpenAPI API](https://guide.wagtail.org/api/v3-preview/docs/), to retrieve the website’s contents programmatically.

@@ -16,7 +16,7 @@ See [Hosting environment](hosting-environment.md) for a diagram of the productio
 | `apps/core`         | Page models, StreamField blocks, templates, navigation, cache invalidation, structured data, CMS customizations. |
 | `apps/frontend`     | Styles, scripts and images in `static_src`, built into `static`.                                                 |
 | `apps/search`       | Search results page and JSON endpoint.                                                                           |
-| `apps/llms_txt`     | `llms.txt` files, Markdown versions of pages, and the agent skill.                                               |
+| `apps/llms_txt`     | The `llms.txt` index, Markdown versions of pages, and the agent skill.                                           |
 | `apps/mcp_server`   | The [MCP server](mcp.md).                                                                                        |
 | `apps/richtext`     | Adds `id` attributes to rich text headings, for in-page links.                                                   |
 | `apps/custom_user`  | Custom user model.                                                                                               |
@@ -68,7 +68,7 @@ Changes to pages have to reach each of these caches:
 | Cache              | What is cached                                                                    | How it’s invalidated                                                       |
 | ------------------ | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | Template fragments | The navigation links, per language. The language selector, per language and page. | Signal handlers in `apps/core/signals.py`.                                 |
-| `llms.txt` views   | The rendered `llms.txt` and `llms-full.txt`.                                      | Signal handlers in `apps/llms_txt/signals.py`.                             |
+| `llms.txt`         | The rendered documentation index.                                                 | Signal handlers in `apps/llms_txt/signals.py`.                             |
 | Cloudflare         | Responses at the edge, in front of the site.                                      | Wagtail’s front-end cache module purges a page’s URLs when it’s published. |
 
 HTML pages aren’t cached at the edge for now. See [#519](https://github.com/wagtail/guide/issues/519) and [#498](https://github.com/wagtail/guide/issues/498) for the decisions in progress.
@@ -81,7 +81,7 @@ Template fragments and `llms.txt` output are stored in Django’s cache: Redis i
 
 The site serves its content to AI agents in several ways:
 
-- `/llms.txt` and `/llms-full.txt`: an index and a full copy of the content (`apps/llms_txt/views.py`).
+- `/llms.txt`: an index of the guide’s pages (`apps/llms_txt/views.py`).
 - Markdown for every page, converted from the page’s HTML (`MarkdownRouteMixin` in `apps/llms_txt/mixins.py`). Add `/markdown/` to a page’s URL, or request the page with an `Accept: text/markdown` header. Elements with a `data-markdown-ignore` attribute are left out.
 - An agent skill, under `/.well-known/agent-skills/`.
 - The [MCP server](mcp.md) at `/mcp`, and [WebMCP](https://webmachinelearning.github.io/webmcp/) tools registered in the browser (`apps/frontend/static_src/js/webmcp`).

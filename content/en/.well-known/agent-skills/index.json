@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "A professional support helper for Wagtail CMS users. Use when answering questions about using the Wagtail CMS admin interface as an editor, moderator, or administrator, with the Wagtail Guide as authoritative documentation. Not for Wagtail developer questions.",
       "url": "/.well-known/agent-skills/wagtail-guide-support/SKILL.md",
-      "digest": "sha256:14d70cc20a2eebfbdeb350ca63fb758a8bdb1108aa3e49a463540f3216f66c0a"
+      "digest": "sha256:246699ef299428c691cfa7d78fc30547f7f9cf9f2fa8a3694ae339c3742af858"
     }
   ]
 }

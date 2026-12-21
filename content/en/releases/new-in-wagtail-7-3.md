@@ -35,7 +35,6 @@ Developers can now group and reorder fields within content blocks, including pla
 For users of Large Language Models (LLMs), the user guide contents are available in LLM-friendly formats:
 
 - [llms.txt](https://guide.wagtail.org/llms.txt), an LLM-focused index of all site contents.
-- [llms-full.txt](https://guide.wagtail.org/llms-full.txt), a full copy of the documentation
 - [Wagtail guide support](https://guide.wagtail.org/.well-known/agent-skills/wagtail-guide-support/SKILL.md), an opinionated agent skill you can copy-paste into your preferred AI tool so it answers questions based on the site’s contents.
 
 View our [About page](https://guide.wagtail.org/en/about/) for more information.
