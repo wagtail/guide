@@ -11,3 +11,7 @@ overrides:
 # Sass resolves the watcher's prebuilt binaries on supported platforms.
 allowBuilds:
   '@parcel/watcher': false
+
+# Remove after 2026-12-22 18:35 UTC, when this release clears pnpm's 24-hour window.
+minimumReleaseAgeExclude:
+  - '@wagtail/stylelint-config-wagtail@3.0.0'
