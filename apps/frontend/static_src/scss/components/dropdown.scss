@@ -31,26 +31,26 @@
     flip-block flip-inline,
     --dropdown-centered;
   margin: 0;
-  margin-block-start: 0.140625rem;
+  margin-block-start: 0.125rem;
   box-sizing: border-box;
   inline-size: max-content;
-  min-inline-size: min(11.25rem, calc(100vw - 1.125rem));
-  max-inline-size: calc(100vw - 1.125rem);
+  min-inline-size: min(10rem, calc(100vw - 1rem));
+  max-inline-size: calc(100vw - 1rem);
   max-block-size: min(50dvh, 100%);
   overflow: auto;
-  padding: 0.5625rem 0;
+  padding: 0.5rem 0;
   list-style: none;
   text-align: start;
   border: 1px solid rgba($color--off-black, 0.15);
   border-radius: $border-radius--m;
-  box-shadow: 0 0.5625rem 1.125rem rgba($color--black, 0.15);
+  box-shadow: 0 0.5rem 1rem rgba($color--black, 0.15);
   background-color: light-dark($color--white, $color--black);
   color: light-dark($color--off-black, $color--light-grey);
 
   &--end {
     position-area: block-end span-inline-start;
     justify-self: end;
-    padding-block: 0.28125rem;
+    padding-block: 0.25rem;
   }
 }
 
@@ -65,7 +65,7 @@
   align-items: center;
   min-height: $tap-target-size;
   width: 100%;
-  padding: 0.28125rem 1.125rem;
+  padding: 0.25rem 1rem;
   border: 0;
   background: transparent;
   color: inherit;

@@ -4,7 +4,7 @@
   $search-medium-breakpoint: 576px;
   $search-wide-breakpoint: 992px;
 
-  --search-margin: 0.5625rem;
+  --search-margin: 0.5rem;
   position: fixed;
   inset-block: 0 auto;
   inset-inline: 0;
@@ -21,7 +21,7 @@
   border: 1px solid light-dark($color--light-grey, $color--grey);
 
   @media (min-width: $search-medium-breakpoint) {
-    --search-margin: 1.96875rem;
+    --search-margin: 1.75rem;
     width: 500px;
   }
 
@@ -42,7 +42,7 @@
   &__container {
     display: flex;
     flex-direction: row;
-    padding: 1.125rem;
+    padding: 1rem;
     position: relative;
   }
 

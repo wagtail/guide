@@ -64,3 +64,44 @@ $tap-target-size: 44px;
 
 // Line height
 $base-line-height: 1.6;
+
+/* Preserve the gap between 598px and 599px at fractional viewport widths. */
+@custom-media --small only screen and (width <= 598px);
+@custom-media --medium only screen and (width >= 599px);
+@custom-media --large only screen and (width >= 1023px);
+
+:root {
+  --font-size-xxs: 1rem;
+  --font-size-xs: 1.125rem;
+  --font-size-s: 1.25rem;
+  --font-size-m: 1.375rem;
+  --font-size-l: 1.5rem;
+  --font-size-xl: 1.625rem;
+  --font-size-xxl: 1.875rem;
+  --font-size-xxxl: 2.1875rem;
+  --font-size-xxxxl: 2.5rem;
+}
+
+@media (--medium) {
+  :root {
+    --font-size-l: 1.5625rem;
+    --font-size-xl: 1.75rem;
+    --font-size-xxl: 2.1875rem;
+    --font-size-xxxl: 3.4375rem;
+    --font-size-xxxxl: 4.375rem;
+  }
+}
+
+@media (--large) {
+  :root {
+    --font-size-xl: 1.875rem;
+    --font-size-xxl: 2.5rem;
+    --font-size-xxxl: 4.0625rem;
+    --font-size-xxxxl: 5.625rem;
+  }
+}
+
+.header__strapline {
+  --font-size-strapline: 1.8125rem;
+  --font-size-strapline-compact: 1.3125rem;
+}

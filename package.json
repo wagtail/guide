@@ -8,7 +8,7 @@
     "build": "vp build",
     "format": "vp fmt",
     "fix": "vp check --fix",
-    "lint:css": "stylelint \"**/*.scss\" \"apps/frontend/static_src/css/**/*.css\"",
+    "lint:css": "stylelint \"**/*.scss\"",
     "lint:js": "vp lint --report-unused-disable-directives",
     "lint:format": "vp fmt --check",
     "lint": "pnpm run lint:js && pnpm run lint:css && pnpm run lint:format",
