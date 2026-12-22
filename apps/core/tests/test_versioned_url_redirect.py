@@ -2,7 +2,7 @@ from http import HTTPStatus
 
 from django.test import TestCase
 
-from apps.core.factories import HomePageFactory
+from apps.core.factories import ContentPageFactory, HomePageFactory
 
 # path -> expected redirect target.
 REDIRECTS = {
@@ -42,16 +42,26 @@ class TestVersionedUrlRedirectMiddleware(TestCase):
         response = self.client.get("/en/")
         self.assertEqual(response.status_code, HTTPStatus.OK)
 
+    def test_unprefixed_latest_url_keeps_its_redirect_chain(self):
+        ContentPageFactory(parent=self.home, slug="how-to")
+        response = self.client.get("/latest/how-to/?q=1", follow=True)
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        self.assertEqual(
+            response.redirect_chain,
+            [
+                ("/en/latest/how-to/?q=1", HTTPStatus.FOUND),
+                ("/en/how-to/?q=1", HTTPStatus.FOUND),
+            ],
+        )
+
     def test_bogus_version_shape_passes_through(self):
         response = self.client.get("/en-99/x/")
         self.assertEqual(response.status_code, HTTPStatus.NOT_FOUND)
 
-    def test_no_slash_homepage_for_unsupported_language_passes_through(self):
-        self.assertRedirects(
-            self.client.get("/zh-hans-latest"),
-            "/en/zh-hans-latest/",
-            fetch_redirect_response=False,
-        )
+    def test_no_slash_homepage_for_unsupported_language_returns_404(self):
+        response = self.client.get("/zh-hans-latest")
+        self.assertEqual(response.status_code, HTTPStatus.NOT_FOUND)
+        self.assertNotIn("Location", response)
 
     def test_latest_longer_path_segment_passes_through(self):
         response = self.client.get("/en/latesting/")

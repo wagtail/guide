@@ -58,7 +58,7 @@ INSTALLED_APPS = [
     "wagtail.users",
     "wagtail.snippets",
     "wagtail.documents",
-    "wagtail.images",
+    "apps.guide.apps.GuideImagesAppConfig",
     "wagtail.search",
     "wagtail.admin",
     "wagtail",
@@ -88,7 +88,7 @@ MIDDLEWARE = [
     # http://whitenoise.evans.io/en/stable/#quickstart-for-django-apps
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "apps.core.middleware.VersionedUrlRedirectMiddleware",
-    "django.middleware.locale.LocaleMiddleware",
+    "apps.core.middleware.GuideLocaleMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",

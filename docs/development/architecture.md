@@ -53,6 +53,7 @@ CMS customizations are in `apps/core/wagtail_hooks.py`: the dashboard panel and 
 ## Languages and translations
 
 - Page URLs start with a language code, like `/en/` or `/pt-br/` (`i18n_patterns` in `apps/guide/urls.py`).
+- For unprefixed URLs, `GuideLocaleMiddleware` checks that the language-prefixed Wagtail URL can route to a page or redirect before sending visitors there.
 - The base template sets `<html lang>` from the Wagtail page’s locale or, for views such as search and 404s, the active request language.
 - `WAGTAIL_GUIDE_LANGUAGES` in `apps/guide/settings/base.py` lists the languages the site serves. To enable a language, publish its content, uncomment it, and deploy.
 - Content is translated with [Wagtail Localize](https://wagtail-localize.org/): each language has its own page tree, synced from the English pages.
@@ -62,6 +63,7 @@ CMS customizations are in `apps/core/wagtail_hooks.py`: the dashboard panel and 
 - Interface strings are in `locale` (`django.po`). The search dialog and feedback form provide translated messages for JavaScript in their templates. Update the catalogs with `just translations`. `yesglot.toml` configures their machine translation with Yesglot.
 - Right-to-left languages get `dir="rtl"` on the page. Styles use logical properties like `margin-inline`, so most layouts mirror without separate rules.
 - The guide used to have one copy of its content per Wagtail version, with URLs like `/en-6.0.x/`. `VersionedUrlRedirectMiddleware` redirects those to the current URLs.
+- HTML pages requested with `target_version=latest` still link to the clean canonical URL and omit hreflang links in the HTML head.
 
 ## Redirects in code
 
@@ -126,6 +128,7 @@ Both record searches as query hits, which the CMS uses for promoted search resul
 ## Front end
 
 - Templates are in `apps/core/templates`, with one file per component in `components`. `base.html` is the layout for every page.
+- Wagtail's image app config defaults renditions to native lazy loading, including images in rich text.
 - The Markdown and `llms.txt` templates are Jinja2 templates, in `apps/llms_txt/jinja2`. `apps/guide/jinja2.py` turns off HTML escaping for them.
 - Styles are written in Sass, with one file per component in `apps/frontend/static_src/scss/components`. The copy and language dropdowns use native popovers with CSS anchor positioning, and search uses a native modal dialog.
 - Shared viewport queries and responsive font sizes live in `apps/frontend/static_src/scss/variables.scss`. Vite runs Lightning CSS after Sass to expand the named media queries in development and builds. The root follows the browser’s default font size, and the `rem` type scale gives body text an 18px size at the usual 16px browser default.
