@@ -27,6 +27,7 @@ describe('feedback popovers', () => {
           <button data-feedback-tooltip-target popovertarget="feedback-unhappy-tooltip" popovertargetaction="show" aria-describedby="feedback-unhappy-tooltip" data-unhappy-button aria-label="Unhappy"></button>
           <div id="feedback-unhappy-tooltip" popover="auto" role="tooltip">This page could be improved</div>
         </div>
+        <div role="status" tabindex="-1" data-feedback-status></div>
         <div data-additional-feedback-container>
           <textarea data-feedback-text></textarea>
           <button data-submit-button>Submit</button>
@@ -133,9 +134,9 @@ describe('feedback popovers', () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
       feedback: 'happy',
     });
-    expect(
-      document.querySelector('[data-feedback-container]')?.textContent,
-    ).toBe('Thanks for your feedback!');
+    expect(document.querySelector('[data-feedback-status]')?.textContent).toBe(
+      'Thanks for your feedback!',
+    );
     expect(document.getElementById('feedback-happy-tooltip')).toBeNull();
 
     document.querySelector<HTMLTextAreaElement>('[data-feedback-text]')!.value =

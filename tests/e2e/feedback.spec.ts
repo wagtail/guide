@@ -173,6 +173,80 @@ test('feedback popover is centered below its trigger on an RTL page', async ({
   expect(tooltipBox.y).toBeGreaterThanOrEqual(buttonBox.y + buttonBox.height);
 });
 
+for (const action of ['vote', 'comment'] as const) {
+  for (const moveFocus of [true, false]) {
+    const outcome = moveFocus
+      ? 'keeps focus on the next link'
+      : 'focuses the status';
+
+    test(`delayed ${action} success ${outcome}`, async ({ page }) => {
+      const { promise: responseGate, resolve: releaseResponse } =
+        Promise.withResolvers<void>();
+
+      await page.route(`**${contentPage}`, async (route) => {
+        const request = route.request();
+        if (request.method() === 'POST') {
+          const body = request.postDataJSON();
+          if (action === 'vote' || 'feedback_text' in body) {
+            await responseGate;
+          }
+        }
+        await route.continue();
+      });
+      await page.goto(contentPage);
+
+      // The sample content has no footer links. Give Tab a destination after
+      // the feedback controls, as it has on pages with a populated footer.
+      await page.locator('.feedback').evaluate((feedback) => {
+        const link = document.createElement('a');
+        link.href = '/en/';
+        link.textContent = 'Guide home';
+        feedback.after(link);
+      });
+      const nextLink = page.getByRole('link', { name: 'Guide home' });
+      const status = page.getByRole('status');
+      const vote = page.getByRole('button', { name: 'Unhappy', exact: true });
+      const comment = page.getByRole('textbox', { name: 'Your feedback' });
+      const submit = page.getByRole('button', { name: 'Submit', exact: true });
+      await expect(status).toBeEmpty();
+      await status.evaluate((element) => {
+        element.setAttribute('data-original-status', '');
+      });
+
+      await vote.focus();
+      if (action === 'comment') {
+        await page.keyboard.press('Enter');
+        await expect(status).toBeFocused();
+        await page.keyboard.press('Tab');
+        await expect(comment).toBeFocused();
+        await page.keyboard.type('Add an example');
+        await page.keyboard.press('Tab');
+        await expect(submit).toBeFocused();
+      }
+
+      const control = action === 'vote' ? vote : submit;
+      const requestStarted = page.waitForRequest(
+        (request) =>
+          request.method() === 'POST' &&
+          new URL(request.url()).pathname === contentPage,
+      );
+      await page.keyboard.press('Enter');
+      await requestStarted;
+      await expect(control).toBeFocused();
+      if (moveFocus) {
+        await page.keyboard.press('Tab');
+        await expect(nextLink).toBeFocused();
+      }
+
+      releaseResponse();
+      await expect(control).toHaveCount(0);
+      await expect(status).toHaveText('Thanks for your feedback!');
+      await expect(status).toHaveAttribute('data-original-status', '');
+      await expect(moveFocus ? nextLink : status).toBeFocused();
+    });
+  }
+}
+
 test.describe('touch', () => {
   test.use({ hasTouch: true, viewport: { width: 393, height: 851 } });
 

@@ -72,6 +72,14 @@
     }
   }
 
+  &__status {
+    text-align: center;
+
+    &:not(:empty) {
+      margin-bottom: $gutter;
+    }
+  }
+
   &__form {
     visibility: hidden;
     opacity: 0;

@@ -87,6 +87,9 @@ export const handleFeedback = () => {
   const happyButton = document.querySelector('[data-happy-button]');
   const unhappyButton = document.querySelector('[data-unhappy-button]');
   const feedbackContainer = document.querySelector('[data-feedback-container]');
+  const feedbackStatus = document.querySelector<HTMLElement>(
+    '[data-feedback-status]',
+  );
   const additionalFeedbackContainer = document.querySelector(
     '[data-additional-feedback-container]',
   );
@@ -95,7 +98,12 @@ export const handleFeedback = () => {
     '[data-feedback-text]',
   );
 
-  if (!feedbackContainer || !additionalFeedbackContainer || !feedbackText)
+  if (
+    !feedbackContainer ||
+    !feedbackStatus ||
+    !additionalFeedbackContainer ||
+    !feedbackText
+  )
     return;
 
   let feedbackPk: number | null = null;
@@ -113,9 +121,12 @@ export const handleFeedback = () => {
         },
       });
       const data: FeedbackResponse = await res.json();
-      feedbackContainer.innerHTML = `<span dir="auto">${gettext(
-        'Thanks for your feedback!',
-      )}</span>`;
+      // Update the existing live region before removing the feedback controls.
+      feedbackStatus.textContent = gettext('Thanks for your feedback!');
+      if (feedbackContainer.contains(document.activeElement)) {
+        feedbackStatus.focus();
+      }
+      feedbackContainer.remove();
       feedbackPk = data.pk;
       additionalFeedbackContainer.classList.add('active');
     } catch (err) {
@@ -136,6 +147,9 @@ export const handleFeedback = () => {
           'Content-type': 'application/json; charset=UTF-8',
         },
       });
+      if (additionalFeedbackContainer.contains(document.activeElement)) {
+        feedbackStatus.focus();
+      }
       additionalFeedbackContainer.innerHTML = '';
     } catch (err) {
       console.log(err);
