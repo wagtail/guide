@@ -273,6 +273,8 @@ swo logs get -s wagtail-guide-production -f
 | Notable loggers | `django.security` INFO; `mcp` WARNING (avoids per-request session noise). |
 | Heroku router   | Filter on `router` for router lines, `status=5` for 5xx responses.        |
 
+For historical exports and traffic analysis, see [Analytics](../analytics.md).
+
 ### Alerts
 
 | Alert                                                               | Routed to             |

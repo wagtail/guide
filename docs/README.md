@@ -22,6 +22,7 @@ The guide’s pages are written and translated in the site’s CMS, not in this 
 | [Architecture](development/architecture.md)               | Find your way around the code and understand how the parts fit. |
 | [Testing and QA](development/testing.md)                  | Run the automated checks, and test changes manually.            |
 | [Hosting environment](development/hosting-environment.md) | Understand deployment, retrieve production data and logs.       |
+| [Analytics](analytics.md)                                 | Investigate traffic, broken links, and server issues.           |
 | [MCP server](development/mcp.md)                          | Connect to, develop, or operate the `/mcp` endpoint.            |
 
 AI coding agents also get [AGENTS.md](../AGENTS.md) and the skills in [`.agents/skills`](../.agents/skills).
