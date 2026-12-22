@@ -8,7 +8,7 @@ How to run the automated checks, and how to test changes manually.
 | -------------------- | ------------------------------------------------------------ |
 | `just test`          | Run the backend and frontend tests.                          |
 | `just test-backend`  | Run the Django tests, with the test settings.                |
-| `just test-frontend` | Run the TypeScript tests, with Vitest.                       |
+| `just test-frontend` | Run the TypeScript and Cloudflare Worker tests.              |
 | `just typecheck`     | Check TypeScript for the frontend and tests.                 |
 | `just test-coverage` | Run the Django tests and report on coverage.                 |
 | `just lint`          | Check code style and formatting, including Markdown.         |
@@ -21,9 +21,11 @@ To run a subset of the tests:
 DJANGO_SETTINGS_MODULE=apps.guide.settings.test uv run python manage.py test apps.core.tests.test_header
 # TypeScript tests matching a name.
 pnpm test debounce
+# Cloudflare Worker tests only.
+node --test cloudflare/caching-worker.test.js
 ```
 
-Django tests are in each app’s `tests` folder, in modules named `test_*.py`. They create their data with the factories in `apps/core/factories.py` and `apps/custom_media/factories.py`. TypeScript tests are `*.test.ts` files next to the code they cover.
+Django tests are in each app’s `tests` folder, in modules named `test_*.py`. They create their data with the factories in `apps/core/factories.py` and `apps/custom_media/factories.py`. TypeScript tests are `*.test.ts` files next to the code they cover. The Cloudflare Worker tests use Node’s test runner with a mocked Cache API.
 
 CI runs on every pull request, and on `main`. It checks the Dockerfiles, builds and lints the front end, then runs both test suites, Django’s system checks, and a check for missing migrations, with PostgreSQL as the database. See `.github/workflows/ci.yml`.
 

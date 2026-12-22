@@ -85,12 +85,14 @@ function responseIsCachable(response) {
   const cacheControl = response.headers.get('Cache-Control');
   if (
     cacheControl &&
-    cacheControl.split(',').some((directive) => {
-      // Directives may be qualified with quoted or unquoted arguments,
-      // e.g. private="X-User". Only compare the name before '='.
-      const directiveName = directive.split('=')[0].trim().toLowerCase();
-      return directiveName === 'private' || directiveName === 'no-store';
-    })
+    cacheControl
+      // Quoted arguments may contain commas and escaped quotes.
+      .replace(/"(?:[^"\\]|\\.)*"/g, '""')
+      .split(',')
+      .some((directive) => {
+        const directiveName = directive.split('=', 1)[0].trim().toLowerCase();
+        return directiveName === 'private' || directiveName === 'no-store';
+      })
   ) {
     return false;
   }

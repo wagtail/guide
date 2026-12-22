@@ -162,6 +162,8 @@ Not used for sessions or jobs — no Celery or worker process.
 | Media  | `guide-media.wagtail.org`, not purged by Wagtail.                                                                                                                                                                                                          |
 | WAF    | Set up in Cloudflare, sysadmin-managed.                                                                                                                                                                                                                    |
 
+The worker skips cache writes when the origin sends `Cache-Control: private` or `no-store`. It checks these directives after fetching from the origin, so existing cache entries still expire or require purging as usual.
+
 ## Email
 
 Mailgun SMTP over TLS. Admin notifications and password resets only. No inbound handling.

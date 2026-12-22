@@ -2,11 +2,9 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { fileURLToPath } from 'node:url';
-import { join } from 'node:path';
 
 const workerSource = readFileSync(
-  join(fileURLToPath(new URL('.', import.meta.url)), 'caching-worker.js'),
+  new URL('caching-worker.js', import.meta.url),
   'utf8',
 );
 
@@ -15,12 +13,12 @@ const workerSource = readFileSync(
  * The Cache API methods record their calls so tests can assert what was stored.
  */
 function makeEnvironment({ originResponse } = {}) {
-  const stored = [];
+  const stored = new Map();
   const fetchCalls = [];
   const cache = {
-    match: async () => undefined,
+    match: async (request) => stored.get(request.url)?.clone(),
     put: async (request, response) => {
-      stored.push({ url: request.url, status: response.status });
+      stored.set(request.url, response);
     },
   };
   const eventListeners = { fetch: [] };
@@ -49,15 +47,17 @@ function makeEnvironment({ originResponse } = {}) {
     fetchCalls,
     async run({ url, headers = {} } = {}) {
       const waitUntilPromises = [];
-      const respondWithPromises = [];
-      const response = await handler({
+      let responsePromise;
+      handler({
         request: new Request(url, { headers }),
         waitUntil: (promise) => waitUntilPromises.push(promise),
-        respondWith: (promiseOrResponse) =>
-          respondWithPromises.push(Promise.resolve(promiseOrResponse)),
+        respondWith: (value) => {
+          responsePromise = value;
+        },
       });
-      await Promise.all([...waitUntilPromises, ...respondWithPromises]);
-      return response ?? respondWithPromises[0];
+      const response = await responsePromise;
+      await Promise.all(waitUntilPromises);
+      return response;
     },
     stored,
   };
@@ -72,11 +72,12 @@ describe('caching worker', () => {
     const env = makeEnvironment({ originResponse: publicResponse() });
 
     const response = await env.run({ url: 'https://example.com/' });
+    const cached = await env.run({ url: 'https://example.com/' });
 
     assert.strictEqual(response.status, 200);
-    assert.deepStrictEqual(env.stored, [
-      { url: 'https://example.com/', status: 200 },
-    ]);
+    assert.strictEqual(await cached.text(), await response.text());
+    assert.strictEqual(env.stored.size, 1);
+    assert.deepStrictEqual(env.fetchCalls, ['https://example.com/']);
   });
 
   it('never stores private responses and refetches from the origin', async () => {
@@ -89,7 +90,7 @@ describe('caching worker', () => {
 
     assert.strictEqual(first.status, 200);
     assert.strictEqual(second.status, 200);
-    assert.deepStrictEqual(env.stored, []);
+    assert.strictEqual(env.stored.size, 0);
     assert.deepStrictEqual(env.fetchCalls, [
       'https://example.com/private/',
       'https://example.com/private/',
@@ -99,32 +100,44 @@ describe('caching worker', () => {
   it('never stores no-store responses and refetches from the origin', async () => {
     const env = makeEnvironment({
       originResponse: publicResponse({
-        'Cache-Control': 'max-age=3600, no-store',
+        'Cache-Control': 'max-age=3600, No-Store',
       }),
     });
 
     await env.run({ url: 'https://example.com/no-store/' });
     await env.run({ url: 'https://example.com/no-store/' });
 
-    assert.deepStrictEqual(env.stored, []);
+    assert.strictEqual(env.stored.size, 0);
     assert.strictEqual(env.fetchCalls.length, 2);
   });
 
   it('never stores responses with a qualified private directive and refetches', async () => {
     const env = makeEnvironment({
       originResponse: publicResponse({
-        'Cache-Control': ' max-age=3600 ,  Private="X-User" , No-Store',
+        'Cache-Control': ' max-age=3600 ,  Private="X-User,X-Role" ',
       }),
     });
 
     await env.run({ url: 'https://example.com/qualified-private/' });
     await env.run({ url: 'https://example.com/qualified-private/' });
 
-    assert.deepStrictEqual(env.stored, []);
+    assert.strictEqual(env.stored.size, 0);
     assert.deepStrictEqual(env.fetchCalls, [
       'https://example.com/qualified-private/',
       'https://example.com/qualified-private/',
     ]);
+  });
+
+  it('ignores directive-like text inside quoted arguments', async () => {
+    const env = makeEnvironment({
+      originResponse: publicResponse({
+        'Cache-Control': String.raw`public, extension="escaped\", private, no-store, text"`,
+      }),
+    });
+
+    await env.run({ url: 'https://example.com/' });
+
+    assert.strictEqual(env.stored.size, 1);
   });
 
   it('does not store responses with non-cachable status codes', async () => {
@@ -135,12 +148,12 @@ describe('caching worker', () => {
     const response = await env.run({ url: 'https://example.com/missing/' });
 
     assert.strictEqual(response.status, 404);
-    assert.deepStrictEqual(env.stored, []);
+    assert.strictEqual(env.stored.size, 0);
   });
 
   it('returns responses directly from the origin when a private cookie is set', async () => {
     const env = makeEnvironment({
-      originResponse: publicResponse({ 'Cache-Control': 'private' }),
+      originResponse: publicResponse(),
     });
 
     await env.run({
@@ -149,6 +162,6 @@ describe('caching worker', () => {
     });
 
     assert.deepStrictEqual(env.fetchCalls, ['https://example.com/']);
-    assert.deepStrictEqual(env.stored, []);
+    assert.strictEqual(env.stored.size, 0);
   });
 });
