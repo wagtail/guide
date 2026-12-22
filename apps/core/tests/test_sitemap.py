@@ -18,8 +18,8 @@ class TestSitemap(TestCase):
         self.fr_page.save_revision().publish()
 
         ar_locale = LocaleFactory(language_code="ar")
-        ar_home = self.home.copy_for_translation(ar_locale)
-        ar_home.save_revision().publish()
+        self.ar_home = self.home.copy_for_translation(ar_locale)
+        self.ar_home.save_revision().publish()
         self.ar_page = self.en_page.copy_for_translation(ar_locale)
         self.ar_page.slug = "al-bidaya"
         self.ar_page.save()
@@ -34,12 +34,21 @@ class TestSitemap(TestCase):
     def test_translation_without_url_is_omitted(self):
         response = self.client.get("/sitemap.xml")
 
-        self.assertEqual(response.status_code, 200)
-        self.assertNotIn('href="None"', response.content.decode())
+        self.assertNotContains(response, 'href="None"')
+        self.assertContains(
+            response,
+            f'rel="alternate" hreflang="ar" href="{self.ar_home.full_url}"',
+        )
 
     def test_valid_translation_uses_absolute_url(self):
         response = self.client.get("/sitemap.xml")
 
-        self.assertEqual(response.status_code, 200)
-        self.assertTrue(self.fr_page.full_url.startswith("http"))
-        self.assertContains(response, f'href="{self.fr_page.full_url}"')
+        for page in (self.en_page, self.fr_page):
+            full_url = page.full_url
+            self.assertTrue(full_url.startswith(("http://", "https://")))
+            self.assertContains(response, f"<loc>{full_url}</loc>", count=1)
+            self.assertContains(
+                response,
+                f'rel="alternate" hreflang="{page.locale.language_code}" href="{full_url}"',
+                count=2,
+            )
