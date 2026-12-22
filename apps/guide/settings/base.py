@@ -96,6 +96,8 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "wagtail.contrib.redirects.middleware.RedirectMiddleware",
+    # Code redirects get the first chance to handle a 404 as the response unwinds.
+    "apps.core.middleware.CodeRedirectMiddleware",
 ]
 
 ROOT_URLCONF = "apps.guide.urls"

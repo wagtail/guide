@@ -63,6 +63,22 @@ CMS customizations are in `apps/core/wagtail_hooks.py`: the dashboard panel and 
 - Right-to-left languages get `dir="rtl"` on the page. Styles use logical properties like `margin-inline`, so most layouts mirror without separate rules.
 - The guide used to have one copy of its content per Wagtail version, with URLs like `/en-6.0.x/`. `VersionedUrlRedirectMiddleware` redirects those to the current URLs.
 
+## Redirects in code
+
+Add exact redirects to `PERMANENT_REDIRECTS` or `TEMPORARY_REDIRECTS` in [`apps/core/redirects.py`](../../apps/core/redirects.py). Add a Python comment above a rule when it helps explain the move.
+
+```python
+PERMANENT_REDIRECTS = [
+    # Merged into the main snippets guide.
+    "/en/how-to-guides/{snippets → manage-snippets}/",
+    "/en/old-guide/ → /en/reference/new-guide/",
+]
+```
+
+An inline diff replaces one part of the path. Leave either side of `→` empty inside the braces to insert or remove text. A single site-relative source matches with or without a trailing slash. Destinations can be site-relative paths or absolute HTTP(S) URLs, and are used with the trailing slash and fragment as written. Incoming query strings carry over to site-relative destinations that have no query string of their own.
+
+For `GET` and `HEAD`, an exact code rule takes precedence over the versioned URL patterns and handles a 404 before Wagtail checks its database redirects. Live pages continue to serve normally. Duplicate sources, chains and loops within the code registry raise an error at startup.
+
 ## Caching
 
 Changes to pages have to reach each of these caches:
