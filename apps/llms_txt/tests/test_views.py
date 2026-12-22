@@ -1,21 +1,15 @@
 import importlib.util
-import json
 import unittest
 
 from django.core.cache import cache
 from django.db import connection
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from wagtail.models import Site
 
 from apps.core.factories import ContentPageFactory, HomePageFactory
-from apps.llms_txt.views import (
-    LLMS_FULL_TXT_TEMPLATE,
-    LLMS_TXT_TEMPLATE,
-    SKILL_DESCRIPTION,
-    get_cache_key,
-)
+from apps.llms_txt.views import SKILL_DESCRIPTION, get_cache_key
 
 
 class TestLLMsTxtViews(TestCase):
@@ -24,8 +18,9 @@ class TestLLMsTxtViews(TestCase):
         self.content_page = ContentPageFactory(parent=self.home_page)
         self.site = Site.objects.get(is_default_site=True)
 
-    def cache_key(self, template_name):
-        return get_cache_key(self.site.pk, template_name)
+    @property
+    def cache_key(self):
+        return get_cache_key(self.site.pk)
 
     def test_llms_txt_renders_pages(self):
         response = self.client.get("/llms.txt")
@@ -39,11 +34,12 @@ class TestLLMsTxtViews(TestCase):
         self.assertContains(response, "**When not to use this guide:**")
         self.assertContains(response, "**How to use this guide:**")
         self.assertContains(response, "https://docs.wagtail.org/")
+        self.assertNotContains(response, "llms-full.txt")
 
     def test_llms_txt_links_to_optional_resources(self):
         response = self.client.get(reverse("llms_txt"))
         root_url = self.site.root_url
-        for name in ("llms_full_txt", "agent_skill", "agent_skills_index", "mcp"):
+        for name in ("agent_skill", "agent_skills_index", "mcp"):
             with self.subTest(name=name):
                 self.assertContains(response, f"]({root_url}{reverse(name)})")
 
@@ -115,77 +111,72 @@ class TestLLMsTxtViews(TestCase):
         response = self.client.get(reverse("agent_skill"))
         self.assertContains(response, f"MCP server at {self.site.root_url}/mcp")
 
-    def test_llms_full_txt_renders_pages(self):
+    def test_removed_full_document_returns_404(self):
         response = self.client.get("/llms-full.txt")
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response["Content-Type"], "text/markdown;charset=utf-8")
-        self.assertIn(self.content_page.title.encode(), response.content)
+        self.assertEqual(response.status_code, 404)
 
-    def test_llms_full_txt_does_not_fetch_body_per_page(self):
-        names = ("Second", "Third", "Fourth")
-        for name in names:
-            ContentPageFactory(
-                parent=self.home_page,
-                title=f"{name} page",
-                body=json.dumps(
-                    [{"type": "text", "value": f"<p>{name} page body content.</p>"}]
-                ),
-            )
+    @override_settings(
+        CACHES={
+            "default": {
+                "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+                "LOCATION": "database_cache",
+            }
+        }
+    )
+    def test_url_generation_reuses_site_root_paths(self):
+        for name in ("Second", "Third", "Fourth"):
+            ContentPageFactory(parent=self.home_page, title=f"{name} page")
+
         cache.clear()
-
         with CaptureQueriesContext(connection) as ctx:
-            response = self.client.get("/llms-full.txt")
+            response = self.client.get("/llms.txt")
 
         self.assertEqual(response.status_code, 200)
-        body_queries = [
+        # One read for the rendered response and one for site root paths.
+        # Request-less URL generation repeats the latter for every page.
+        cache_read_queries = [
             query
             for query in ctx.captured_queries
-            if 'FROM "core_contentpage"' in query["sql"] and '"body"' in query["sql"]
+            if query["sql"].startswith("SELECT")
+            and 'FROM "database_cache"' in query["sql"]
+            and 'WHERE "cache_key" IN' in query["sql"]
         ]
-        self.assertEqual(len(body_queries), 1)
-        for name in names:
-            self.assertIn(f"{name} page body content.".encode(), response.content)
+        self.assertLessEqual(len(cache_read_queries), 2, cache_read_queries)
 
-    def test_responses_are_cached(self):
-        for path, template_name in (
-            ("/llms.txt", LLMS_TXT_TEMPLATE),
-            ("/llms-full.txt", LLMS_FULL_TXT_TEMPLATE),
-        ):
-            with self.subTest(path=path):
-                response = self.client.get(path)
-                self.assertEqual(response.status_code, 200)
-                self.assertIsNotNone(cache.get(self.cache_key(template_name)))
+    def test_response_is_cached(self):
+        response = self.client.get("/llms.txt")
+        self.assertEqual(response.status_code, 200)
+        self.assertIsNotNone(cache.get(self.cache_key))
 
     def test_cached_response_is_reused(self):
-        self.client.get("/llms-full.txt")
-        cache.set(self.cache_key(LLMS_FULL_TXT_TEMPLATE), "cached content", 60)
+        self.client.get("/llms.txt")
+        cache.set(self.cache_key, "cached content", 60)
 
-        response = self.client.get("/llms-full.txt")
+        response = self.client.get("/llms.txt")
 
         self.assertIn(b"cached content", response.content)
 
     def test_publish_invalidates_cache(self):
-        self.client.get("/llms-full.txt")
+        self.client.get("/llms.txt")
         self.content_page.save_revision().publish()
 
-        self.assertIsNone(cache.get(self.cache_key(LLMS_FULL_TXT_TEMPLATE)))
-        self.assertIsNone(cache.get(self.cache_key(LLMS_TXT_TEMPLATE)))
+        self.assertIsNone(cache.get(self.cache_key))
 
     def test_unpublish_invalidates_cache(self):
         self.client.get("/llms.txt")
         self.content_page.unpublish()
 
-        self.assertIsNone(cache.get(self.cache_key(LLMS_TXT_TEMPLATE)))
+        self.assertIsNone(cache.get(self.cache_key))
 
     def test_delete_invalidates_cache(self):
         self.client.get("/llms.txt")
         self.content_page.delete()
 
-        self.assertIsNone(cache.get(self.cache_key(LLMS_TXT_TEMPLATE)))
+        self.assertIsNone(cache.get(self.cache_key))
 
     def test_move_invalidates_cache(self):
         second_page = ContentPageFactory(parent=self.home_page, title="Second page")
         self.client.get("/llms.txt")
         self.content_page.move(second_page, pos="right")
 
-        self.assertIsNone(cache.get(self.cache_key(LLMS_TXT_TEMPLATE)))
+        self.assertIsNone(cache.get(self.cache_key))

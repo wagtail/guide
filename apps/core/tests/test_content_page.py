@@ -147,6 +147,58 @@ class TestContentPage(TestCase):
             '<ul><li><a href="#section&quot; onclick=&quot;alert(1)">Title</a></li></ul>',
         )
 
+    def test_create_table_of_contents_annotated_text(self):
+        self.content_page.body = json.dumps(
+            [
+                {"type": "text", "value": "<h2>One</h2>"},
+                {
+                    "type": "text_annotated",
+                    "value": {
+                        "content": '<h3 id="new">New</h3><h4>Details</h4>',
+                        "version": "7.4",
+                        "change_type": "added",
+                    },
+                },
+            ]
+        )
+
+        self.assertEqual(
+            self.content_page.table_of_contents,
+            '<ul><li><a href="#one">One</a>'
+            '<ul><li><a href="#new">New</a>'
+            '<ul><li><a href="#details">Details</a></li></ul></li></ul></li></ul>',
+        )
+
+    def test_create_table_of_contents_makes_no_queries(self):
+        self.content_page.body = json.dumps(
+            [
+                {
+                    "type": "text",
+                    "value": '<h2 id="links">Links</h2>',
+                },
+                {
+                    "type": "text_annotated",
+                    "value": {
+                        "content": (
+                            f'<h4><a linktype="page" id="{self.content_page.pk}">'
+                            "A page</a></h4>"
+                        ),
+                        "version": "7.4",
+                        "change_type": "added",
+                    },
+                },
+            ]
+        )
+
+        with self.assertNumQueries(0):
+            table_of_contents = self.content_page.table_of_contents
+
+        self.assertEqual(
+            table_of_contents,
+            '<ul><li><a href="#links">Links</a>'
+            '<ul><li><a href="#a-page">A page</a></li></ul></li></ul>',
+        )
+
     def test_table_of_contents_is_cached_on_page_instance(self):
         with patch(
             "apps.core.models.content.create_table_of_contents",

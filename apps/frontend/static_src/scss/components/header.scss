@@ -1,8 +1,10 @@
+@use '../variables' as *;
+
 .header {
   margin-top: $gutter;
   width: calc(100% + 16px); // burger align with right edge of lang
 
-  @include media-query(large) {
+  @media (--large) {
     position: sticky;
     width: auto;
     top: ($gutter * 2.5);
@@ -14,7 +16,7 @@
     z-index: 6; // sit above primary nav overlay
     display: flex;
 
-    @include media-query(large) {
+    @media (--large) {
       flex-direction: column;
       margin-bottom: ($gutter * 2);
     }
@@ -36,7 +38,7 @@
         height: 160px;
 
         // stylelint-disable-next-line max-nesting-depth
-        @include media-query(large) {
+        @media (--large) {
           content: none;
         }
       }
@@ -62,7 +64,7 @@
     overflow: hidden;
     direction: ltr;
 
-    @include media-query(large) {
+    @media (--large) {
       width: auto;
       inset-inline-start: -48px;
       margin-inline-end: 0;
@@ -80,16 +82,16 @@
   }
 
   &__strapline {
-    @include rem-font-size(29px); // one off font size
+    font-size: var(--font-size-strapline);
     font-weight: 300;
     letter-spacing: -0.5px;
 
-    @include media-query(large) {
-      @include rem-font-size(21px); // prevent wrapping
+    @media (--large) {
+      font-size: var(--font-size-strapline-compact); // prevent wrapping
     }
 
     @media only screen and (min-width: $header-large-width) {
-      @include rem-font-size(29px); // one off font size
+      font-size: var(--font-size-strapline);
     }
   }
 
@@ -98,7 +100,7 @@
     align-items: center;
     inset-inline-start: 48px;
 
-    @include media-query(large) {
+    @media (--large) {
       position: relative;
       top: -$gutter;
       inset-inline-start: 0;
@@ -114,7 +116,7 @@
     position: absolute;
     inset-block-start: 15px;
     inset-inline-end: 12px;
-    @include media-query(large) {
+    @media (--large) {
       display: none;
     }
   }
@@ -135,7 +137,7 @@
     margin-inline-start: 20px;
     transition: opacity $transition;
 
-    @include media-query(large) {
+    @media (--large) {
       position: relative;
       inset: auto;
 

@@ -21,12 +21,6 @@ class TestMarkdownIsNotHtmlEscaped(TestCase):
             parent=self.home_page, title=TITLE, search_description=DESCRIPTION
         )
 
-    def assertNotEscaped(self, content):
-        self.assertIn(TITLE, content)
-        self.assertIn(DESCRIPTION, content)
-        for entity in ("&amp;", "&lt;", "&#39;", "&#34;", "&quot;"):
-            self.assertNotIn(entity, content)
-
     def test_page_markdown(self):
         response = self.client.get(
             self.content_page.url, headers={"accept": "text/markdown"}
@@ -48,10 +42,6 @@ class TestMarkdownIsNotHtmlEscaped(TestCase):
     def test_llms_txt(self):
         response = self.client.get("/llms.txt")
         self.assertIn(f"[{TITLE}]", response.content.decode())
-
-    def test_llms_full_txt(self):
-        response = self.client.get("/llms-full.txt")
-        self.assertNotEscaped(response.content.decode())
 
     def test_frontmatter_is_still_valid_json(self):
         content = self.content_page.to_markdown(frontmatter=True)

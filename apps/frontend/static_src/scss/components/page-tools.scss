@@ -1,3 +1,5 @@
+@use '../variables' as *;
+
 .page-tools {
   position: relative;
   z-index: 4;
@@ -5,7 +7,7 @@
   justify-content: flex-end;
   margin-bottom: ($gutter * 2);
 
-  @include media-query(large) {
+  @media (--large) {
     display: flex;
     margin-bottom: ($gutter * 5);
   }

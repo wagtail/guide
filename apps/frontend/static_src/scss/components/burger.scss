@@ -1,3 +1,5 @@
+@use '../variables' as *;
+
 /* stylelint-disable no-descending-specificity */
 .burger {
   $root: &;

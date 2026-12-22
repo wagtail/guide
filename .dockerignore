@@ -14,7 +14,7 @@ __pycache__
 /.vagrant/
 /Vagrantfile.local
 node_modules/
-/npm-debug.log
+/.context/
 /.idea/
 .vscode
 coverage

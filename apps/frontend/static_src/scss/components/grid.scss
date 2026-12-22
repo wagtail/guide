@@ -1,3 +1,19 @@
-.grid {
-  @include grid-layout();
+@use '../variables' as *;
+
+.grid,
+.footer__container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0 $gutter;
+  max-width: $site-width;
+  margin: 0 auto;
+
+  @media (--medium) {
+    padding: 0 ($gutter * 3);
+  }
+
+  @media (--large) {
+    grid-template-columns: repeat(10, 1fr);
+    padding: 0 ($gutter * 5);
+  }
 }

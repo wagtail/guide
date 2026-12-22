@@ -4,11 +4,9 @@ description: "With Wagtail 4.0 and 4.1, we\u0027ve added many substantial update
 last_modified: '2023-02-03'
 ---
 
-# New in Wagtail 4.1
-
 Page URL: https://guide.wagtail.org/en/releases/new-in-wagtail-4-1/
 
-> With Wagtail 4.0 and 4.1, we&#39;ve added many substantial updates to the Wagtail page editor as well as some other tools that support every member of a content team.
+# New in Wagtail 4.1
 
 Wagtail is a lot like a local library — it's packed with amazing resources and nearly everyone will find something they love inside it. Developers love how extendable the code is, content creators enjoy the writer-focused interface, and administrators appreciate the reports and logging tools that help them keep track of their users and all of the content they create.
 

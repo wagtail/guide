@@ -1,5 +1,5 @@
 {
-  "comment": "Pre-existing axe-core violations. Only new ones fail CI. Regenerate with `npm run e2e:a11y:update` after intentional fixes.",
+  "comment": "Pre-existing axe-core violations. Only new ones fail CI. Regenerate with `pnpm run e2e:a11y:update` after intentional fixes.",
   "pages": {
     "/fr/": [],
     "/en/search/?q=page": [
