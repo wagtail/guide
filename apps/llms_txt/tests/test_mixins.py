@@ -139,6 +139,25 @@ class TestMarkdownNegotiation(TestCase):
         response = self.get("text/markdown")
         self.assertGreater(int(response["x-markdown-tokens"]), 0)
 
+    def test_both_markdown_routes_link_to_the_html_canonical(self):
+        home = self.content_page.get_parent().specific
+        translation = home.copy_for_translation(LocaleFactory(language_code="fr"))
+        translation.save_revision().publish()
+        page = self.content_page.copy_for_translation(translation.locale)
+        page.slug = "guide-traduit"
+        page.save_revision().publish()
+        page.refresh_from_db()
+
+        html = self.get("text/html", path=page.url)
+        self.assertContains(html, f'<link rel="canonical" href="{page.full_url}">')
+        for path in (page.url, f"{page.url}markdown/"):
+            with self.subTest(path=path):
+                response = self.get("text/markdown", path=f"{path}?source=test")
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(
+                    response["Link"], f'<{page.full_url}>; rel="canonical"'
+                )
+
     def test_negotiated_markdown_is_not_shared_cacheable(self):
         response = self.get("text/markdown")
         self.assertIn("private", response["Cache-Control"])

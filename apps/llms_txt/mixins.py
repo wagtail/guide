@@ -110,6 +110,9 @@ class MarkdownRouteMixin(RoutablePageMixin):
         content = self.to_markdown_from_html(request)
         response = HttpResponse(content, content_type=MARKDOWN_CONTENT_TYPE)
         response["x-markdown-tokens"] = estimate_tokens(content)
+        canonical_url = self.full_url
+        if canonical_url:
+            response["Link"] = f'<{canonical_url}>; rel="canonical"'
         return response
 
     @route(r"^markdown/$", name="markdown")
