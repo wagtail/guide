@@ -36,6 +36,87 @@ class TestContentPage(TestCase):
             '<ul><li><a href="#something">ekkie</a></li></ul>',
         )
 
+    def test_create_table_of_contents_nests_h3_and_h4(self):
+        self.content_page.body = json.dumps(
+            [
+                {
+                    "type": "text",
+                    "value": (
+                        "<h2>One</h2><h3>One one</h3><h4>One one one</h4>"
+                        "<h3>One two</h3><h2>Two</h2>"
+                    ),
+                }
+            ]
+        )
+
+        self.assertEqual(
+            self.content_page.table_of_contents,
+            '<ul><li><a href="#one">One</a>'
+            '<ul><li><a href="#one-one">One one</a>'
+            '<ul><li><a href="#one-one-one">One one one</a></li></ul></li>'
+            '<li><a href="#one-two">One two</a></li></ul></li>'
+            '<li><a href="#two">Two</a></li></ul>',
+        )
+
+    def test_create_table_of_contents_skipped_heading_level(self):
+        # A heading can only nest one level deeper than the previous one, so
+        # content skipping levels (h2 to h4) still gets a well-formed list.
+        self.content_page.body = json.dumps(
+            [{"type": "text", "value": "<h2>One</h2><h4>Deep</h4><h2>Two</h2>"}]
+        )
+
+        self.assertEqual(
+            self.content_page.table_of_contents,
+            '<ul><li><a href="#one">One</a>'
+            '<ul><li><a href="#deep">Deep</a></li></ul></li>'
+            '<li><a href="#two">Two</a></li></ul>',
+        )
+
+    def test_create_table_of_contents_without_h2(self):
+        # The first heading is the top level, whatever it is.
+        self.content_page.body = json.dumps(
+            [{"type": "text", "value": "<h3>One</h3><h3>Two</h3>"}]
+        )
+
+        self.assertEqual(
+            self.content_page.table_of_contents,
+            '<ul><li><a href="#one">One</a></li><li><a href="#two">Two</a></li></ul>',
+        )
+
+    def test_create_table_of_contents_heading_back_to_skipped_level(self):
+        # h2 → h4 → h3: the h3 is a sibling of the h4 (both children of the
+        # h2), and a following h4 nests under the h3.
+        self.content_page.body = json.dumps(
+            [
+                {
+                    "type": "text",
+                    "value": "<h2>One</h2><h4>Two</h4><h3>Three</h3><h4>Four</h4>",
+                }
+            ]
+        )
+
+        self.assertEqual(
+            self.content_page.table_of_contents,
+            '<ul><li><a href="#one">One</a>'
+            '<ul><li><a href="#two">Two</a></li>'
+            '<li><a href="#three">Three</a>'
+            '<ul><li><a href="#four">Four</a></li></ul></li></ul></li></ul>',
+        )
+
+    def test_create_table_of_contents_shallower_heading_mid_page(self):
+        # h3 → h2 → h3: the h2 becomes a top-level item, and the following
+        # h3 nests under it rather than staying flat.
+        self.content_page.body = json.dumps(
+            [{"type": "text", "value": "<h3>One</h3><h2>Two</h2><h3>Three</h3>"}]
+        )
+
+        self.assertEqual(
+            self.content_page.table_of_contents,
+            '<ul><li><a href="#one">One</a></li>'
+            '<li><a href="#two">Two</a>'
+            '<ul><li><a href="#three">Three</a></li></ul></li></ul>',
+        )
+
     def test_escapes_heading_text(self):
         self.content_page.body = json.dumps(
             [
@@ -69,20 +150,23 @@ class TestContentPage(TestCase):
     def test_create_table_of_contents_annotated_text(self):
         self.content_page.body = json.dumps(
             [
+                {"type": "text", "value": "<h2>One</h2>"},
                 {
                     "type": "text_annotated",
                     "value": {
-                        "content": '<h2 id="new">New</h2><h3>Details</h3>',
+                        "content": '<h3 id="new">New</h3><h4>Details</h4>',
                         "version": "7.4",
                         "change_type": "added",
                     },
-                }
+                },
             ]
         )
 
         self.assertEqual(
             self.content_page.table_of_contents,
-            '<ul><li><a href="#new">New</a></li><li><a href="#details">Details</a></li></ul>',
+            '<ul><li><a href="#one">One</a>'
+            '<ul><li><a href="#new">New</a>'
+            '<ul><li><a href="#details">Details</a></li></ul></li></ul></li></ul>',
         )
 
     def test_create_table_of_contents_makes_no_queries(self):
@@ -90,11 +174,19 @@ class TestContentPage(TestCase):
             [
                 {
                     "type": "text",
-                    "value": (
-                        f'<h2 id="links">Links</h2><p><a linktype="page" '
-                        f'id="{self.content_page.pk}">A page</a></p>'
-                    ),
-                }
+                    "value": '<h2 id="links">Links</h2>',
+                },
+                {
+                    "type": "text_annotated",
+                    "value": {
+                        "content": (
+                            f'<h4><a linktype="page" id="{self.content_page.pk}">'
+                            "A page</a></h4>"
+                        ),
+                        "version": "7.4",
+                        "change_type": "added",
+                    },
+                },
             ]
         )
 
@@ -102,7 +194,9 @@ class TestContentPage(TestCase):
             table_of_contents = self.content_page.table_of_contents
 
         self.assertEqual(
-            table_of_contents, '<ul><li><a href="#links">Links</a></li></ul>'
+            table_of_contents,
+            '<ul><li><a href="#links">Links</a>'
+            '<ul><li><a href="#a-page">A page</a></li></ul></li></ul>',
         )
 
     def test_table_of_contents_is_cached_on_page_instance(self):

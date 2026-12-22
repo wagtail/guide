@@ -1,10 +1,12 @@
+@use '../variables' as *;
+
 .navigation {
   list-style: none;
   padding: 2px 0 2px 2px; // to prevent outline being cropped off
   margin: 0;
 
   .navigation {
-    margin-bottom: $gutter; // keep this as small as possible to prevent scroll in left col
+    padding-inline-start: ($gutter * 0.75); // small visual nesting of the page hierarchy
   }
 
   &__item {
@@ -12,10 +14,11 @@
   }
 
   &__link {
-    @include fs(xxs);
-    display: block;
+    font-size: var(--font-size-xxs);
+    display: flex;
+    align-items: center;
     padding: 5px 10px;
-    border-radius: $border-radius;
+    border-radius: 0.375rem;
     text-decoration: none;
     color: light-dark($color--off-black, $color--light-grey);
     transition:
@@ -28,11 +31,13 @@
     }
 
     &--heading {
-      @include fs(xs);
+      font-size: var(--font-size-xs);
       font-weight: 700;
     }
 
     &.active {
+      // Apply the active foreground and background together on page load.
+      transition: none;
       background-color: light-dark($color--active, $color--light-teal);
       color: light-dark($color--white, $color--black);
     }

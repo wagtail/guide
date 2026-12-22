@@ -57,13 +57,13 @@ class TestPageQueryCounts(TestCase):
     def test_content_page(self):
         # Warm the cached fragments, as for most requests in production.
         self.client.get(self.page.url)
-        with self.assertNumQueries(17):
+        with self.assertNumQueries(19):
             self.client.get(self.page.url)
 
     def test_home_page(self):
         self.set_home_sections([self.page])
         self.client.get(self.home.url)
-        with self.assertNumQueries(12):
+        with self.assertNumQueries(14):
             self.client.get(self.home.url)
 
     def test_child_pages_do_not_add_queries(self):

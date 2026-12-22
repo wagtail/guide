@@ -1,0 +1,11 @@
+{#- A page converted from its rendered HTML: see MarkdownRouteMixin.to_markdown_from_html. -#}
+{% include "llms_txt/frontmatter.md.jinja" %}Page URL: {{ fullpageurl(page) }}
+
+{{ body }}
+{%- if sitemap_pages %}
+
+## Site Map
+
+Here is a list of every page of this guide:
+
+{%- set pages = sitemap_pages %}{% include "llms_txt/table_of_contents.md.jinja" %}{% endif %}{{ "\n" }}

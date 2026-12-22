@@ -1,3 +1,5 @@
+@use '../variables' as *;
+
 // Reset margins
 h1,
 h2,
@@ -12,7 +14,7 @@ h6 {
   font-weight: 700;
 
   &--one {
-    @include fs(xxxl);
+    font-size: var(--font-size-xxxl);
     line-height: 1.1;
     margin-bottom: ($gutter * 2);
 
@@ -27,7 +29,7 @@ h6 {
   }
 
   &--display {
-    @include fs(xxxxl);
+    font-size: var(--font-size-xxxxl);
     line-height: 1.1;
     margin-bottom: ($gutter * 2);
   }
