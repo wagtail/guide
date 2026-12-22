@@ -70,6 +70,7 @@
         <meta property="og:url" content="{{ page.full_url }}" />
         <meta property="og:title" content="{{ page.title }}" />
         <meta property="og:image" content="{{ current_site.root_url }}{% manifest 'images/social-image.png' %}">
+        <meta property="og:image:alt" content="{% trans 'Wagtail bird logo on a teal background' %}" />
         <meta property="og:description" content="{% if page.search_description %}{{ page.search_description }}{% endif %}" />
         <meta property="og:site_name" content="{{ current_site.site_name }}" />
 
@@ -93,10 +94,7 @@
 
         <div class="grid">
             <div class="app__header">
-                {# The header only varies by language - the active menu item is highlighted client-side. #}
-                {% wagtailcache 86400 header LANGUAGE_CODE %}
-                    {% header %}
-                {% endwagtailcache %}
+                {% header %}
             </div>
 
             <div class="app__content">
@@ -106,7 +104,7 @@
                         {% include "components/copy_button.html" %}
                     {% endif %}
                     {# The selector only changes when the page's translations do. #}
-                    {% wagtailcache 86400 language_selector LANGUAGE_CODE page.id %}
+                    {% wagtailcache 86400 page_language_selector_v2 LANGUAGE_CODE page.id %}
                         {% language_selector %}
                     {% endwagtailcache %}
                 </div>

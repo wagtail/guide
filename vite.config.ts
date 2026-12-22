@@ -75,12 +75,11 @@ export default defineConfig({
   publicDir: false,
   plugins: [djangoManifest()],
   css: {
-    preprocessorOptions: {
-      scss: {
-        // Bootstrap 5 and our own stylesheets still use `@import`.
-        quietDeps: true,
-        silenceDeprecations: ['import'],
-      },
+    transformer: 'lightningcss',
+    lightningcss: {
+      drafts: { customMedia: true },
+      // Expand aliases without Vite's default CSS down-leveling in this pass.
+      targets: {},
     },
   },
   build: {
@@ -91,8 +90,8 @@ export default defineConfig({
     modulePreload: false,
     rolldownOptions: {
       input: {
-        blocking: join(source, 'js', 'blocking.js'),
-        main: join(source, 'js', 'main.js'),
+        blocking: join(source, 'js', 'blocking.ts'),
+        main: join(source, 'js', 'main.ts'),
       },
       output: {
         entryFileNames: '[name]-[hash].js',
@@ -115,10 +114,15 @@ export default defineConfig({
     singleQuote: true,
     trailingComma: 'all',
     quoteProps: 'consistent',
-    ignorePatterns: ['apps/frontend/static/**', '**/vendor/**', '*.html'],
+    ignorePatterns: [
+      'apps/frontend/static/**',
+      '**/vendor/**',
+      'pnpm-lock.yaml',
+      '*.html',
+    ],
   },
   test: {
     environment: 'happy-dom',
-    include: ['apps/frontend/static_src/**/*.test.js'],
+    include: ['apps/frontend/static_src/**/*.test.ts'],
   },
 });

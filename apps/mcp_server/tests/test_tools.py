@@ -43,6 +43,25 @@ class TestSearchDocs(MCPTestMixin, TestCase):
         result = self.search(query="streamfield")
         self.assertEqual(len(result["structuredContent"]["result"]), 5)
 
+    def test_returns_parent_section_for_nested_page(self):
+        section = ContentPageFactory(parent=self.home_en, title="How-to")
+        page = ContentPageFactory(parent=section, title="Permissions")
+
+        result = self.search(query="permissions")
+
+        self.assertFalse(result["isError"])
+        self.assertEqual(
+            result["structuredContent"]["result"],
+            [
+                {
+                    "title": "Permissions",
+                    "search_description": "",
+                    "full_url": page.full_url,
+                    "parent_section": "How-to",
+                }
+            ],
+        )
+
     def test_limit(self):
         for number in range(3):
             ContentPageFactory(parent=self.home_en, title=f"Streamfield {number}")

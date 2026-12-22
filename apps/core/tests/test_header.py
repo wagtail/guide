@@ -81,7 +81,7 @@ class TestHeaderCache(TestCase):
 
     @property
     def cache_key(self):
-        return make_template_fragment_key("header", ["en"])
+        return make_template_fragment_key("navigation", ["en"])
 
     def test_header_populates_cache(self):
         self.assertIsNone(cache.get(self.cache_key))

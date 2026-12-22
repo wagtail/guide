@@ -1,3 +1,5 @@
+@use '../variables' as *;
+
 .copy-button {
   display: inline-flex;
   margin-inline-end: ($gutter * 0.5);
@@ -26,7 +28,7 @@
 
   &__btn,
   &__toggle {
-    @include fs(xxs);
+    font-size: var(--font-size-xxs);
     display: flex;
     align-items: center;
     min-height: $tap-target-size;
@@ -39,8 +41,8 @@
     transition: color $transition;
     position: relative;
 
-    @include media-query(large) {
-      @include fs(xs);
+    @media (--large) {
+      font-size: var(--font-size-xs);
       font-weight: 700;
     }
 
@@ -53,24 +55,9 @@
     }
   }
 
-  .dropdown-menu {
-    --bs-dropdown-padding-y: 0.25rem;
-    --bs-dropdown-bg: light-dark(#{$color--white}, #{$color--black});
-    --bs-dropdown-border-radius: #{$border-radius--m};
-    border: 1px solid rgba($color--off-black, 0.15);
-    box-shadow: 0 0.5rem 1rem rgba($color--black, 0.15);
-    background-color: light-dark($color--white, $color--black);
-    color: light-dark(currentcolor, $color--white);
-  }
-
   .dropdown-item {
-    --bs-dropdown-item-padding-y: 0.35rem;
-
-    @include fs(xs);
-    display: flex;
-    align-items: center;
-    min-height: $tap-target-size;
-    box-sizing: border-box;
+    font-size: var(--font-size-xs);
+    padding-block: 0.35rem;
     cursor: pointer;
 
     &:hover,
@@ -78,7 +65,5 @@
       color: light-dark($color--active, $color--light-teal);
       background-color: light-dark(transparent, rgba($color--white, 0.1));
     }
-
-    color: light-dark(currentcolor, $color--light-grey);
   }
 }
