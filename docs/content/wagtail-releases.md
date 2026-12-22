@@ -28,7 +28,7 @@ Use the “Text (annotated)” block for anything version-specific: paragraphs, 
 
 Images aren’t versioned: there’s a single set, and pages use the current one. When the CMS interface changes, replace images in place rather than adding copies.
 
-1. Take new screenshots of the CMS with the “docs-screenshot” suite of [wagtail-tooling](https://github.com/thibaudcolas/wagtail-tooling), with the [bakerydemo](https://github.com/wagtail/bakerydemo) project as the target. Screenshots all use standardized sizes, and a uniform style for highlights on the screen.
+1. Use the [Guide screenshot suite](../../screenshots/README.md) with a local copy of [Bakerydemo](https://github.com/wagtail/bakerydemo). Check `just screenshots-list` for coverage. Run `just screenshots` to capture the current interface or `just screenshots-compare` to compare it with the previous release’s local references. Review the results with `just screenshots-report`.
 2. Upload the replacement images, in the collection matching their language, with alt text that follows the [style guide](style-guide.md#screenshots).
 3. Replace the existing images on the affected pages. Delete the images that are no longer used.
 

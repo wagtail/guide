@@ -31,3 +31,9 @@ content/evals/translations-inspect_ai/glossary/
 /playwright/.cache/
 /playwright/.auth/
 /db_e2e.sqlite3
+
+# Guide screenshots
+/screenshots/output/
+/screenshots/reference/
+/screenshots/report/
+/screenshots/results/
