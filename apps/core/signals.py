@@ -28,7 +28,7 @@ from wagtail.signals import (
 )
 
 NAVIGATION_CACHE_FRAGMENT = "navigation"
-LANGUAGE_SELECTOR_CACHE_FRAGMENT = "page_language_selector"
+LANGUAGE_SELECTOR_CACHE_FRAGMENT = "page_language_selector_v2"
 
 
 def invalidate_navigation_cache():

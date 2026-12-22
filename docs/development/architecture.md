@@ -73,6 +73,8 @@ Changes to pages have to reach each of these caches:
 
 HTML pages aren’t cached at the edge for now. See [#519](https://github.com/wagtail/guide/issues/519) and [#498](https://github.com/wagtail/guide/issues/498) for the decisions in progress.
 
+Both language selectors list live translations that Wagtail can resolve to a URL for the current request. The desktop selector’s fragment name is versioned in both the template and its invalidator so a deploy can bypass cached links from the previous version.
+
 Read the docstring of `apps/core/signals.py` before changing what the cached navigation links or language selector display: anything they show has to be covered by a signal.
 
 Template fragments and `llms.txt` output are stored in Django’s cache: Redis in production, and otherwise a database table, which `just backend` creates.

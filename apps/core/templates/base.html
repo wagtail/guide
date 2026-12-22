@@ -104,7 +104,7 @@
                         {% include "components/copy_button.html" %}
                     {% endif %}
                     {# The selector only changes when the page's translations do. #}
-                    {% wagtailcache 86400 page_language_selector LANGUAGE_CODE page.id %}
+                    {% wagtailcache 86400 page_language_selector_v2 LANGUAGE_CODE page.id %}
                         {% language_selector %}
                     {% endwagtailcache %}
                 </div>

@@ -7,7 +7,7 @@
         {% if page.has_markdown_route %}
             {% include "components/copy_button.html" with mobile=True %}
         {% endif %}
-        {% include "components/language_selector.html" with mobile=True %}
+        {% language_selector mobile=True %}
     </div>
 
     {# Only the navigation links are shared across pages in a language. #}
