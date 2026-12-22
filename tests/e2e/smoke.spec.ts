@@ -11,6 +11,26 @@ test('homepage loads with title and sections', async ({ page }) => {
   ).toBeVisible();
 });
 
+test('skip link is a direct body child and bypasses navigation', async ({
+  page,
+}) => {
+  await page.goto('/en/');
+  const skipLink = page
+    .locator('body > a')
+    .and(page.getByRole('link', { name: 'Skip to main content' }));
+  await expect(skipLink).toHaveAttribute('href', '#main-content');
+  await expect(skipLink).not.toBeInViewport();
+
+  await page.keyboard.press('Tab');
+  await expect(skipLink).toBeFocused();
+  await expect(skipLink).toBeInViewport();
+
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#main-content$/);
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('main').getByRole('link').first()).toBeFocused();
+});
+
 test('tutorial section page loads', async ({ page }) => {
   const response = await page.goto('/en/tutorial/');
   expect(response?.status()).toBe(200);
