@@ -59,7 +59,7 @@ From the panel, you can perform the following actions:
 
 The _Your most recent edits_ panel displays the five pages you last edited.
 
-The panel also shows the date that you last edited the pages as well as the [current status of the page](https://guide.wagtail.org/en/reference/page-status-definitions/)s.
+The panel also shows when you last edited each page and its current status. See [Page status](https://guide.wagtail.org/en/concepts/page-status/) for what each status means.
 
 #### Your locked pages
 

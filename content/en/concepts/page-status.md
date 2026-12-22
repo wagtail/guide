@@ -26,6 +26,8 @@ The content of the page becomes available on your website only if a user with th
 
 A page assumes the _Scheduled_ state when you configure it for publication at a later date. The page locks itself until its publication, when it becomes _Live_.
 
+See [how to schedule or cancel scheduled publishing](https://guide.wagtail.org/en/concepts/scheduled-publishing/#scheduling-content-updates).
+
 ## Expired
 
 The page was Live, and subsequently unpublished because it had an expiry date set that has now passed. See [scheduled publishing](https://guide.wagtail.org/en/concepts/scheduled-publishing/) for more information.
