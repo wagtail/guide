@@ -48,6 +48,22 @@ e2e-ui:
 e2e-report:
     pnpm run e2e:report
 
+# Capture Guide screenshots from Bakerydemo, optionally filtered by name.
+screenshots filter=".*":
+    pnpm exec playwright test -c screenshots --grep "$1"
+
+# Capture and compare against the local reference images.
+screenshots-compare filter=".*":
+    COMPARE_SCREENSHOTS=1 pnpm exec playwright test -c screenshots --grep "$1"
+
+# List screenshot IDs and descriptions without starting a browser.
+screenshots-list:
+    pnpm exec playwright test -c screenshots --list --reporter=list
+
+# Open the last screenshot report.
+screenshots-report:
+    pnpm exec playwright show-report screenshots/report
+
 # Regenerate the axe-core baseline of known accessibility violations.
 a11y-baseline:
     pnpm run build
