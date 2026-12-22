@@ -24,7 +24,7 @@ All of the User Guide pages are maintained in Wagtail, on the guide website itse
 
 If you want to help with content, reach out to us in [GitHub Discussions](https://github.com/wagtail/guide/discussions) or on the #editor-guide channel of the [Wagtail Slack workspace](https://github.com/wagtail/wagtail/wiki/Slack). We will then create an account for you in Wagtail, making sure you have access to the right parts of the content.
 
-Before writing, read our [documentation style guide](docs/content/style-guide.md). It’s also linked from the CMS dashboard and “Help” menu.
+Before writing or reviewing a page, read our [documentation style guide](docs/content/style-guide.md). It includes [examples of what readers appreciate](docs/content/style-guide.md#what-readers-appreciate). The style guide is also linked from the CMS dashboard and “Help” menu.
 
 Translations work the same way, with a team for each language. See [Translations](docs/content/translations.md).
 

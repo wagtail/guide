@@ -9,6 +9,17 @@ This style guide defines the standard we are aiming for across the Wagtail User 
 - Terminology and structure stay consistent across the whole guide.
 - Where possible, strive for [timeless documentation](https://developers.google.com/style/timeless-documentation). Use wording that survives UI and product changes.
 
+## What readers appreciate
+
+Readers use the guide to finish a task and to understand what they see in the CMS. Keep these needs in mind when writing or reviewing a page.
+
+- Start with the task in plain language. Show where to begin, which controls to use, and what readers should see when they finish. Define unfamiliar terms such as _alias_ when the reader needs them.
+- Use a screenshot where readers need to find a control, recognize a result, or see what changed in a release. Identify the relevant part of the screenshot in the surrounding text and mention when the screen may vary by site or version.
+
+> Clear, short and straightforward - was exactly what I needed!
+
+Reader feedback on [Manage redirects](https://guide.wagtail.org/en/how-to-guides/manage-redirects/).
+
 ## Tone of voice
 
 We write in a **conversational-instructional** tone: friendly and approachable, focused on helping the reader accomplish a task or understand a concept.
@@ -101,6 +112,8 @@ Keyboard shortcuts are presented with platform variants separated by a slash. Mo
 - **Ctrl + Alt + M** / **⌘ + ⌥ + M**
 
 ## Terminology and language choices
+
+In English prose and headings, capitalize proper names and language names such as Wagtail, English, and French.
 
 ### Spelling
 
