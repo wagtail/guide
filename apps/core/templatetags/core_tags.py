@@ -1,5 +1,6 @@
 import json
 
+from bs4 import BeautifulSoup
 from django import template
 from django.conf import settings
 from django.utils.html import format_html
@@ -11,6 +12,22 @@ from apps.core.models import FooterContent, HomePage
 from apps.core.structured_data import build_graph
 
 register = template.Library()
+
+
+@register.filter
+def lazy_load_body_images(html):
+    if html.count("<img") < 2:
+        return html
+
+    # Keep the first rendered image available for LCP. This filter wraps the
+    # article body only, after Wagtail generates the image rendition markup.
+    body = BeautifulSoup(html, "html.parser")
+    changed = False
+    for image in body.select("img.richtext-image[src]")[1:]:
+        if "loading" not in image.attrs and image.get("fetchpriority") != "high":
+            image["loading"] = "lazy"
+            changed = True
+    return mark_safe(str(body)) if changed else html
 
 
 @register.inclusion_tag("components/header.html", takes_context=True)
@@ -45,7 +62,8 @@ def navigation_links(home):
 @register.inclusion_tag("components/hreflangs.html", takes_context=True)
 def hreflangs(context):
     page = context.get("page")
-    if not page:
+    request = context.get("request")
+    if not page or (request and request.GET.get("target_version") == "latest"):
         return {}
 
     # Each language version must list itself as well as all other versions,

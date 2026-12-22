@@ -75,6 +75,17 @@ class TestCodeRedirectMiddleware(TestCase):
             response, "/en/new/?source=temporary", fetch_redirect_response=False
         )
 
+    def test_unprefixed_paths_can_reach_localized_redirects(self):
+        Redirect.add_redirect("/en/former/?q=1", redirect_to="/en/new/")
+        for path, destination in (
+            ("/old/", "/en/old/"),
+            ("/former/?q=1", "/en/former/?q=1"),
+        ):
+            with self.subTest(path=path):
+                self.assertRedirects(
+                    self.client.get(path), destination, fetch_redirect_response=False
+                )
+
     def test_exact_rule_takes_precedence_over_version_pattern(self):
         response = self.client.get("/en/latest/old")
         self.assertRedirects(

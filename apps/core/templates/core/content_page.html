@@ -15,9 +15,11 @@
     {% endif %}
 
     <div class="streamfield">
-        {% for block in page.body %}
-            {% include_block block %}
-        {% endfor %}
+        {% filter lazy_load_body_images %}
+            {% for block in page.body %}
+                {% include_block block %}
+            {% endfor %}
+        {% endfilter %}
     </div>
 
     {% with children=page.get_children.live %}

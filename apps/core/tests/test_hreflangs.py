@@ -76,6 +76,20 @@ class TestHreflangs(TestCase):
                 lines,
             )
 
+    def test_latest_version_variant_only_emits_the_canonical(self):
+        for page in (self.home, self.en_page, self.fr_page):
+            with self.subTest(page=page):
+                self.assertEqual(
+                    self.get_hreflangs(f"{page.url}?target_version=latest"),
+                    [f'<link rel="canonical" href="{page.full_url}">'],
+                )
+
+    def test_other_queries_keep_hreflangs(self):
+        self.assertEqual(
+            self.get_hreflangs(f"{self.en_page.url}?target_version=7.4.x"),
+            self.get_hreflangs(self.en_page.url),
+        )
+
     def test_x_default_points_to_english(self):
         for page in (self.en_page, self.fr_page):
             lines = self.get_hreflangs(page.url)

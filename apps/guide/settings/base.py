@@ -88,7 +88,7 @@ MIDDLEWARE = [
     # http://whitenoise.evans.io/en/stable/#quickstart-for-django-apps
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "apps.core.middleware.VersionedUrlRedirectMiddleware",
-    "django.middleware.locale.LocaleMiddleware",
+    "apps.core.middleware.GuideLocaleMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
