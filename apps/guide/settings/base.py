@@ -58,7 +58,7 @@ INSTALLED_APPS = [
     "wagtail.users",
     "wagtail.snippets",
     "wagtail.documents",
-    "wagtail.images",
+    "apps.guide.apps.GuideImagesAppConfig",
     "wagtail.search",
     "wagtail.admin",
     "wagtail",

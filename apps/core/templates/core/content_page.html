@@ -15,11 +15,11 @@
     {% endif %}
 
     <div class="streamfield">
-        {% filter lazy_load_body_images %}
+        {% eager_first_image %}
             {% for block in page.body %}
                 {% include_block block %}
             {% endfor %}
-        {% endfilter %}
+        {% endeager_first_image %}
     </div>
 
     {% with children=page.get_children.live %}

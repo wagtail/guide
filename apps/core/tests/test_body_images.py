@@ -36,7 +36,7 @@ class TestBodyImages(TestCase):
         self.assertEqual(response.status_code, 200)
         soup = BeautifulSoup(response.content, "html.parser")
         first_img, second_img = soup.select(".streamfield img")
-        self.assertNotIn("loading", first_img.attrs)
+        self.assertEqual(first_img["loading"], "eager")
         self.assertEqual(first_img["alt"], "Editor & preview")
         self.assertEqual(first_img["src"], first.get_rendition("width-900").url)
         self.assertEqual(second_img["loading"], "lazy")
@@ -46,3 +46,16 @@ class TestBodyImages(TestCase):
 
         markdown = self.client.get(f"{page.url}markdown/")
         self.assertContains(markdown, f"[Editor & preview]({page.get_site().root_url}")
+
+    def test_first_homepage_introduction_image_is_eager(self):
+        image = ImageFactory()
+        home = HomePageFactory()
+        home.introduction = (
+            f'<embed embedtype="image" id="{image.pk}" format="fullwidth" alt=""/>'
+        )
+        home.save()
+
+        response = self.client.get(home.url)
+        self.assertEqual(response.status_code, 200)
+        soup = BeautifulSoup(response.content, "html.parser")
+        self.assertEqual(soup.select_one(".introduction img")["loading"], "eager")
