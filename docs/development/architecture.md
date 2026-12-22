@@ -130,7 +130,7 @@ Both record searches as query hits, which the CMS uses for promoted search resul
 - Styles are written in Sass, with one file per component in `apps/frontend/static_src/scss/components`. The copy and language dropdowns use native popovers with CSS anchor positioning, and search uses a native modal dialog.
 - Shared viewport queries and responsive font sizes live in `apps/frontend/static_src/scss/variables.scss`. Vite runs Lightning CSS after Sass to expand the named media queries in development and builds. The root follows the browser’s default font size, and the `rem` type scale gives body text an 18px size at the usual 16px browser default.
 - Scripts are strict TypeScript modules. `blocking.ts` sets the light or dark theme before the page renders. `main.ts` loads everything else. Django still resolves the compiled assets as `blocking.js` and `main.js` in the manifest.
-- Vite+ (`vp`) builds, lints, formats and tests the front end, configured in `vite.config.ts`. The build writes a manifest that templates read with the `{% manifest %}` tag, so file names can include a hash.
+- Vite+ (`vp`) builds, lints, formats and tests the front end, configured in `vite.config.ts`. The build writes a manifest that templates read with the `{% manifest %}` tag, so file names can include a hash. Production reads the manifest bundled with each release so its asset names match that release’s collected static files.
 - The site sets a Content Security Policy. Inline scripts need the `csp_nonce` from the template context.
 
 ## AI features in the CMS
