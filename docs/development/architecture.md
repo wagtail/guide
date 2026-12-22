@@ -57,6 +57,7 @@ CMS customizations are in `apps/core/wagtail_hooks.py`: the dashboard panel and 
 - Content is translated with [Wagtail Localize](https://wagtail-localize.org/): each language has its own page tree, synced from the English pages.
 - Machine translation uses `LLMTranslator` in `apps/core/translator.py`. It treats bold and italic text as labels from the Wagtail interface, and gives the model Wagtail’s official translations of those labels as a glossary.
 - When a page isn’t translated, the 404 page links to the same page in other languages (`get_fallback_pages` in `apps/core/views.py`).
+- The XML sitemap omits alternate links for translations that Wagtail cannot resolve to a URL (`GuideSitemap` in `apps/core/sitemaps.py`).
 - Interface strings are in `locale`, for templates (`django.po`) and scripts (`djangojs.po`). Update them with `just translations`. `yesglot.toml` configures their machine translation with Yesglot.
 - Right-to-left languages get `dir="rtl"` on the page. Styles use logical properties like `margin-inline`, so most layouts mirror without separate rules.
 - The guide used to have one copy of its content per Wagtail version, with URLs like `/en-6.0.x/`. `VersionedUrlRedirectMiddleware` redirects those to the current URLs.

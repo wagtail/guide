@@ -11,6 +11,7 @@ from wagtail.contrib.sitemaps.views import sitemap
 from wagtail.documents import urls as wagtaildocs_urls
 
 from apps.core import views as core_views
+from apps.core.sitemaps import GuideSitemap
 from apps.core.views import preview_page_not_found
 from apps.guide.api import api_router
 from apps.llms_txt import views as llms_txt_views
@@ -30,7 +31,7 @@ urlpatterns = [
         ),
         name="openapi_schema",
     ),
-    path("sitemap.xml", sitemap),
+    path("sitemap.xml", sitemap, {"sitemaps": {"wagtail": GuideSitemap}}),
     path(
         ".well-known/api-catalog",
         core_views.api_catalog,
