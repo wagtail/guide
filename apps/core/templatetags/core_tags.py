@@ -21,6 +21,17 @@ def header(context):
     if not home:
         home = HomePage.objects.first()
 
+    page = context.get("page")
+    return {
+        "site_title": home.title,
+        "home": home,
+        "page": page,
+        "request": context.get("request"),
+    }
+
+
+@register.simple_tag
+def navigation_links(home):
     pages = (
         Page.objects.descendant_of(home)
         .filter(depth__gt=2, depth__lte=5)
@@ -28,17 +39,7 @@ def header(context):
         .public()
         .in_menu()
     )
-    page = context.get("page")
-    return {
-        "site_title": home.title,
-        "current_page": page,
-        "annotated_list": Page.get_annotated_list_qs(pages),
-        "page": page,
-        "request": context.get("request"),
-        "translations": (
-            page.get_translations().live().select_related("locale") if page else []
-        ),
-    }
+    return Page.get_annotated_list_qs(pages)
 
 
 @register.inclusion_tag("components/hreflangs.html", takes_context=True)
@@ -77,17 +78,25 @@ def hreflangs(context):
 
 
 @register.inclusion_tag("components/language_selector.html", takes_context=True)
-def language_selector(context):
+def language_selector(context, mobile=False):
     page = context.get("page")
     if not page:
         return {"page": None, "translations": []}
 
-    translations = page.get_translations().live().select_related("locale")
+    request = context.get("request")
+    # Like hreflangs, skip translations with no URL: they are live but not
+    # reachable through a site, and {% pageurl %} would render href="None".
+    translations = [
+        translation
+        for translation in page.get_translations().live().select_related("locale")
+        if translation.get_url(request)
+    ]
     return {
         "page": page,
-        "request": context.get("request"),
+        "request": request,
         "translations": translations,
         "LANGUAGE_CODE": get_language(),
+        "mobile": mobile,
     }
 
 

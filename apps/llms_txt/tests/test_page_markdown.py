@@ -1,7 +1,6 @@
 import json
 
 from django.test import TestCase
-from django.urls import reverse
 
 from apps.core.factories import ContentPageFactory
 
@@ -35,12 +34,3 @@ class TestAnnotatedTextBlockMarkdown(TestCase):
         markdown = self._markdown(annotated_body())
         self.assertIn("Annotated content\n", markdown)
         self.assertNotIn("Wagtail", markdown)
-
-    def test_llms_full_txt_includes_annotations(self):
-        # llms-full.txt renders pages without a request, so the current site
-        # must come from the page rather than from `wagtail_site()`.
-        ContentPageFactory(
-            body=annotated_body(version="7.4", change_type="added"),
-        )
-        response = self.client.get(reverse("llms_full_txt"))
-        self.assertContains(response, "Added in Wagtail 7.4: Annotated content")

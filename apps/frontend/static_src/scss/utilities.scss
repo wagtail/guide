@@ -1,3 +1,5 @@
+@use 'variables' as *;
+
 // stylelint-disable declaration-no-important
 // Using !important because we want to enforce only one style is used across the UI.
 // Remove :focus selectors once we stop supporting Safari 15.4.

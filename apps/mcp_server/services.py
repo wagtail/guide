@@ -6,7 +6,7 @@ from django.utils import translation
 from wagtail.models import Locale, Page, Site
 
 from apps.core.views import get_fallback_pages
-from apps.search.views import PageSerializer
+from apps.search.views import PageSerializer, get_section_titles
 
 
 class SearchResultSerializer(PageSerializer):
@@ -35,13 +35,15 @@ def search_pages(query, limit, language_code=None):
     # agent traffic stays out of the editors' search promotion stats. It also
     # matches any of the words rather than all of them, as agents search with
     # phrases rather than keywords, and pages matching more words rank first.
-    pages = (
+    pages = list(
         Page.objects.live()
         .public()
         .filter(locale=get_locale(language_code))
         .search(query, operator="or")[:limit]
     )
-    return SearchResultSerializer(pages, many=True).data
+    return SearchResultSerializer(
+        pages, many=True, context={"section_titles": get_section_titles(pages)}
+    ).data
 
 
 def get_page_path(request, url):

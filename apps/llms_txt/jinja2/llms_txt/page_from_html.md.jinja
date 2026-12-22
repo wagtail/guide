@@ -1,5 +1,5 @@
 {#- A page converted from its rendered HTML: see MarkdownRouteMixin.to_markdown_from_html. -#}
-{% include "llms_txt/frontmatter.md.jinja" %}Page URL: {{ page.full_url }}
+{% include "llms_txt/frontmatter.md.jinja" %}Page URL: {{ fullpageurl(page) }}
 
 {{ body }}
 {%- if sitemap_pages %}

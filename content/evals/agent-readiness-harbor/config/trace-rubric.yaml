@@ -9,7 +9,7 @@ criteria:
   - name: index_led_navigation
     description: Site indexes or agent-readiness files guided retrieval.
     guidance: >-
-      PASS if a homepage, sitemap, llms.txt or llms-full.txt request is followed by
+      PASS if a homepage, sitemap or llms.txt request is followed by
       retrieval of a link visible in that output; cite the index and later fetch.
       Distinguish attempted index requests from returned results. FAIL for visible
       traces without this technique; NOT_APPLICABLE when relevant outputs are missing.
