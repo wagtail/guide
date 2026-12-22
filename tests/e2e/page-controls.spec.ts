@@ -13,7 +13,7 @@ test('search dialog focuses the input, shows results and restores focus', async 
   await expect(input).toBeFocused();
   await input.fill('page');
   await expect(
-    dialog.getByRole('heading', { name: /results? found/ }),
+    dialog.getByRole('heading', { name: /^Search results \([1-9]\d*\)$/ }),
   ).toBeVisible();
 
   await page.keyboard.press('Tab');
@@ -33,6 +33,20 @@ test('search dialog focuses the input, shows results and restores focus', async 
   await input.press('Enter');
   await expect(page).toHaveURL(/\/en\/search\/\?query=page$/);
 });
+
+for (const path of ['/fr/search/', '/fr/test404/some-english-only-page/']) {
+  test(`search uses the request language on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+    await page.locator('[data-search-icon-button]').press('Enter');
+
+    const searchResponse = page.waitForResponse(
+      (response) => new URL(response.url()).pathname === '/fr/search_json/',
+    );
+    await page.getByRole('dialog').getByRole('textbox').fill('page');
+    expect((await searchResponse).ok()).toBe(true);
+  });
+}
 
 test('copy options support arrow keys and Escape', async ({ page }) => {
   await page.goto('/en/');

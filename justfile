@@ -103,7 +103,6 @@ translations: makemessages compilemessages
 # Generate translation strings.
 makemessages:
     cd apps && uv run python ../manage.py makemessages --all --no-location
-    cd apps && uv run python ../manage.py makemessages --all --no-location -e ".ts" -d djangojs --ignore=frontend/static/*
 
 # Compile translation strings.
 compilemessages:

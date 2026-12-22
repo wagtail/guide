@@ -1,6 +1,6 @@
 {% load i18n %}
 
-<dialog class="search" id="search-modal" aria-label="{% trans 'Search' %}" closedby="any">
+<dialog class="search" id="search-modal" aria-label="{% trans 'Search' %}" data-search-json-url="{% url 'search_json' %}" closedby="any">
     <form action="{% url 'search' %}" method="get" toolname="search" tooldescription="Search the Wagtail documentation site. Submits the query and returns the full search results page.">
         <div class="search__container">
             <label for="search" class="u-sr-only">{% trans 'Search' %}</label>
@@ -8,6 +8,7 @@
         </div>
     </form>
     <div class="autocomplete">
+        <template data-results-count-label>{% blocktranslate with count="__count__" %}Search results ({{ count }}){% endblocktranslate %}</template>
         <div data-results-count-container aria-live="polite"></div>
         <div class="autocomplete__container" data-results></div>
     </div>

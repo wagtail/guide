@@ -95,7 +95,8 @@ class TestFeedback(TestCase):
         res = self.client.get(self.target_page.url)
         self.assertContains(
             res,
-            '<div class="feedback__status" role="status" tabindex="-1" dir="auto" data-feedback-status></div>',
+            '<div class="feedback__status" role="status" tabindex="-1" dir="auto" '
+            'data-feedback-status data-feedback-confirmation="Thanks for your feedback!"></div>',
             html=True,
         )
 

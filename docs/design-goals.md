@@ -28,9 +28,9 @@ Pages are rendered on the server, and their content is readable without JavaScri
 
 ## Language support
 
-We want the guide to ultimately be available in as many languages as Wagtail itself.
+We want the guide to ultimately be available in as many languages as Wagtail itself. For each supported language, we aim to translate 100% of the site’s content and user interface.
 
-- All interface text is translatable: use `{% trans %}` in templates and `gettext` in scripts, then run `just translations`.
+- Make all interface text translatable. Prefer defining strings in Django templates with `{% trans %}` or `{% blocktranslate %}`, and let JavaScript or TypeScript read the translated text from the rendered page. Run `just translations` after changing interface strings.
 - Layouts work in left-to-right and right-to-left languages. Use logical CSS properties like `margin-inline-start` rather than `margin-left`. If you’re unsure whether something should mirror or stay fixed, ask in [GitHub Discussions](https://github.com/wagtail/guide/discussions).
 - Languages are enabled one at a time in `WAGTAIL_GUIDE_LANGUAGES`, once their content is published.
 - When a page isn’t translated yet, the 404 page links to its versions in other languages, rather than showing a dead end.

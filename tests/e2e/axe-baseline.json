@@ -2,24 +2,8 @@
   "comment": "Pre-existing axe-core violations. Only new ones fail CI. Regenerate with `pnpm run e2e:a11y:update` after intentional fixes.",
   "pages": {
     "/fr/": [],
-    "/en/search/?q=page": [
-      {
-        "rule": "html-has-lang",
-        "target": "html",
-        "impact": "serious",
-        "help": "<html> element must have a lang attribute",
-        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright"
-      }
-    ],
-    "/en/test404/some-english-only-page/": [
-      {
-        "rule": "html-has-lang",
-        "target": "html",
-        "impact": "serious",
-        "help": "<html> element must have a lang attribute",
-        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright"
-      }
-    ],
+    "/en/search/?q=page": [],
+    "/en/test404/some-english-only-page/": [],
     "/en/": [],
     "/en/tutorial/getting-started/": [],
     "/en/tutorial/": [],
@@ -36,25 +20,9 @@
     "/en/reference/": [],
     "/en/reference/glossary/": [],
     "/en/explanation/rich-text-vs-streamfield-blocks/ [mobile]": [],
-    "/en/search/?q=page [mobile]": [
-      {
-        "rule": "html-has-lang",
-        "target": "html",
-        "impact": "serious",
-        "help": "<html> element must have a lang attribute",
-        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright"
-      }
-    ],
+    "/en/search/?q=page [mobile]": [],
     "/en/reference/ [mobile]": [],
-    "/en/test404/some-english-only-page/ [mobile]": [
-      {
-        "rule": "html-has-lang",
-        "target": "html",
-        "impact": "serious",
-        "help": "<html> element must have a lang attribute",
-        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright"
-      }
-    ],
+    "/en/test404/some-english-only-page/ [mobile]": [],
     "/fr/ [mobile]": [],
     "/en/reference/glossary/ [mobile]": [],
     "/ar/": [],

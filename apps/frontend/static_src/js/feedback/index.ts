@@ -90,6 +90,7 @@ export const handleFeedback = () => {
   const feedbackStatus = document.querySelector<HTMLElement>(
     '[data-feedback-status]',
   );
+  const feedbackConfirmation = feedbackStatus?.dataset.feedbackConfirmation;
   const additionalFeedbackContainer = document.querySelector(
     '[data-additional-feedback-container]',
   );
@@ -101,6 +102,7 @@ export const handleFeedback = () => {
   if (
     !feedbackContainer ||
     !feedbackStatus ||
+    !feedbackConfirmation ||
     !additionalFeedbackContainer ||
     !feedbackText
   )
@@ -122,7 +124,7 @@ export const handleFeedback = () => {
       });
       const data: FeedbackResponse = await res.json();
       // Update the existing live region before removing the feedback controls.
-      feedbackStatus.textContent = gettext('Thanks for your feedback!');
+      feedbackStatus.textContent = feedbackConfirmation;
       if (feedbackContainer.contains(document.activeElement)) {
         feedbackStatus.focus();
       }

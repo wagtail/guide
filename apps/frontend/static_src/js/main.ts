@@ -14,19 +14,15 @@ import { initDropdowns } from './dropdown';
 initSectionLink();
 initActiveNavItem();
 handleFeedback();
-initWebMcp();
 initContentMetrics();
 
 const removeExistingChildren = (parent: Element) => {
   parent.innerHTML = '';
 };
 
-function initSearch() {
+function initSearch(searchModal: HTMLDialogElement, searchJsonUrl: string) {
   const searchInput = document.querySelector<HTMLInputElement>(
     '[data-search-input]',
-  );
-  const searchModal = document.querySelector<HTMLDialogElement>(
-    'dialog#search-modal',
   );
   const searchToggle = document.querySelector<HTMLButtonElement>(
     '[data-search-icon-button]',
@@ -36,14 +32,17 @@ function initSearch() {
   const resultsCountContainer = document.querySelector(
     '[data-results-count-container]',
   );
+  const resultsCountLabel = document.querySelector<HTMLTemplateElement>(
+    '[data-results-count-label]',
+  )?.content.textContent;
 
   if (
     !searchInput ||
-    !searchModal ||
     !searchToggle ||
     !searchContainer ||
     !resultsDiv ||
-    !resultsCountContainer
+    !resultsCountContainer ||
+    !resultsCountLabel
   )
     return;
 
@@ -55,14 +54,10 @@ function initSearch() {
 
     const resultsCountHeading = document.createElement('h2');
     resultsCountHeading.dir = 'auto';
-    const resultHeadingString = ngettext(
-      '%s result found.',
-      '%s results found.',
-      results.length,
+    resultsCountHeading.textContent = resultsCountLabel.replace(
+      '__count__',
+      String(results.length),
     );
-    resultsCountHeading.innerText = interpolate(resultHeadingString, [
-      results.length,
-    ]);
     resultsCountHeading.classList.add('autocomplete__count');
     resultsCountContainer.appendChild(resultsCountHeading);
 
@@ -117,11 +112,7 @@ function initSearch() {
 
     try {
       const res = await fetch(
-        `${window.location.origin}${
-          window.languageCode ? `/${window.languageCode}` : ''
-        }/search_json/?${new URLSearchParams({
-          query,
-        }).toString()}`,
+        `${searchJsonUrl}?${new URLSearchParams({ query })}`,
         { signal },
       );
       const data: SearchResult[] = await res.json();
@@ -177,7 +168,12 @@ function initSearch() {
   });
 }
 
-initSearch();
+const searchModal = document.querySelector<HTMLDialogElement>('#search-modal');
+const searchJsonUrl = searchModal?.dataset.searchJsonUrl;
+if (searchModal && searchJsonUrl) {
+  initSearch(searchModal, searchJsonUrl);
+  initWebMcp(searchJsonUrl);
+}
 
 function initComponent(ComponentClass: {
   new (element: HTMLElement): object;

@@ -46,7 +46,7 @@ declare global {
  *
  * @returns {Promise<void>}
  */
-export const initWebMcp = async () => {
+export const initWebMcp = async (searchJsonUrl: string) => {
   // Older Chrome builds expose the API on navigator instead of document.
   const modelContext = document.modelContext ?? navigator.modelContext;
 
@@ -86,9 +86,7 @@ export const initWebMcp = async () => {
           required: ['query'],
         },
         execute: async ({ query, limit }) => {
-          const searchUrl = `${window.location.origin}${
-            window.languageCode ? `/${window.languageCode}` : ''
-          }/search_json/?${new URLSearchParams({ query })}`;
+          const searchUrl = `${searchJsonUrl}?${new URLSearchParams({ query })}`;
 
           try {
             const response = await fetch(searchUrl);

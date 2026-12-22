@@ -131,3 +131,10 @@ msgstr "Geen resultaten gevonden"
 
 msgid "Home"
 msgstr "Home"
+
+msgid "Thanks for your feedback!"
+msgstr "Bedankt voor je feedback!"
+
+#, python-format
+msgid "Search results (%(count)s)"
+msgstr "Zoekresultaten (%(count)s)"

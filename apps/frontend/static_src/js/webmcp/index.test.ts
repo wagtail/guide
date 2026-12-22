@@ -26,11 +26,11 @@ const createModelContext = () => ({
 });
 
 const csrfToken = 'test-csrf-token';
+const searchJsonUrl = '/fr/search_json/';
 
 beforeEach(() => {
   registeredTools.length = 0;
   document.body.innerHTML = `<input type="hidden" name="csrfmiddlewaretoken" value="${csrfToken}">`;
-  window.languageCode = '';
 });
 
 afterEach(() => {
@@ -38,13 +38,12 @@ afterEach(() => {
   vi.unstubAllGlobals();
   delete document.modelContext;
   delete navigator.modelContext;
-  delete window.languageCode;
 });
 
 describe('initWebMcp', () => {
   it('does nothing when the modelContext API is absent', async () => {
     const debug = vi.spyOn(console, 'debug').mockImplementation(() => {});
-    await initWebMcp();
+    await initWebMcp(searchJsonUrl);
     expect(debug).toHaveBeenCalledOnce();
     expect(registeredTools).toHaveLength(0);
   });
@@ -53,7 +52,7 @@ describe('initWebMcp', () => {
     const modelContext = createModelContext();
     document.modelContext = modelContext;
 
-    await initWebMcp();
+    await initWebMcp(searchJsonUrl);
 
     expect(modelContext.registerTool).toHaveBeenCalledTimes(4);
 
@@ -100,7 +99,7 @@ describe('initWebMcp', () => {
   it('annotates read tools and low-consequence feedback', async () => {
     document.modelContext = createModelContext();
 
-    await initWebMcp();
+    await initWebMcp(searchJsonUrl);
 
     for (const name of [
       'search_docs',
@@ -119,7 +118,7 @@ describe('initWebMcp', () => {
 
   it('aborts the tools on pagehide', async () => {
     document.modelContext = createModelContext();
-    await initWebMcp();
+    await initWebMcp(searchJsonUrl);
 
     document.dispatchEvent(new Event('pagehide'));
 
@@ -129,8 +128,7 @@ describe('initWebMcp', () => {
     expect(feedback.signal.aborted).toBe(true);
   });
 
-  it('search_docs fetches search_json with languageCode prefix and returns results', async () => {
-    window.languageCode = 'fr';
+  it('search_docs uses the supplied search URL and returns results', async () => {
     const results = [
       { id: 1, title: 'Page one', full_url: '/en/page-one/' },
       { id: 2, title: 'Page two', full_url: '/en/page-two/' },
@@ -141,13 +139,13 @@ describe('initWebMcp', () => {
     vi.stubGlobal('fetch', fetchMock);
     document.modelContext = createModelContext();
 
-    await initWebMcp();
+    await initWebMcp(searchJsonUrl);
     const search = getTool('search_docs');
 
     const returned = await search.execute({ query: 'streamfield' });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      'http://localhost:3000/fr/search_json/?query=streamfield',
+      '/fr/search_json/?query=streamfield',
     );
     expect(returned).toEqual(results);
   });
@@ -158,7 +156,7 @@ describe('initWebMcp', () => {
     vi.stubGlobal('fetch', fetchMock);
     document.modelContext = createModelContext();
 
-    await initWebMcp();
+    await initWebMcp(searchJsonUrl);
     const search = getTool('search_docs');
 
     expect(await search.execute({ query: 'x', limit: 2 })).toHaveLength(2);
@@ -174,7 +172,7 @@ describe('initWebMcp', () => {
     vi.stubGlobal('fetch', fetchMock);
     document.modelContext = createModelContext();
 
-    await initWebMcp();
+    await initWebMcp(searchJsonUrl);
     const feedback = getTool('submit_page_feedback');
 
     const result = await feedback.execute({ feedback: 'happy' });
@@ -196,7 +194,7 @@ describe('initWebMcp', () => {
     vi.stubGlobal('fetch', fetchMock);
     document.modelContext = createModelContext();
 
-    await initWebMcp();
+    await initWebMcp(searchJsonUrl);
     const feedback = getTool('submit_page_feedback');
 
     await feedback.execute({ feedback: 'unhappy', comment: 'Confusing part' });
@@ -219,7 +217,7 @@ describe('initWebMcp', () => {
     vi.stubGlobal('fetch', fetchMock);
     document.modelContext = createModelContext();
 
-    await initWebMcp();
+    await initWebMcp(searchJsonUrl);
     const feedback = getTool('submit_page_feedback');
 
     expect(await feedback.execute({ feedback: 'happy' })).toContain(
@@ -234,7 +232,7 @@ describe('initWebMcp', () => {
     vi.stubGlobal('fetch', fetchMock);
     document.modelContext = createModelContext();
 
-    await initWebMcp();
+    await initWebMcp(searchJsonUrl);
     const markdown = getTool('fetch_page_markdown');
 
     expect(await markdown.execute({})).toBe(
@@ -256,7 +254,7 @@ describe('initWebMcp', () => {
     vi.stubGlobal('fetch', fetchMock);
     document.modelContext = createModelContext();
 
-    await initWebMcp();
+    await initWebMcp(searchJsonUrl);
     const markdown = getTool('fetch_page_markdown');
 
     expect(await markdown.execute({})).toEqual({
@@ -280,7 +278,7 @@ describe('initWebMcp', () => {
     vi.stubGlobal('fetch', fetchMock);
     document.modelContext = createModelContext();
 
-    await initWebMcp();
+    await initWebMcp(searchJsonUrl);
     const markdown = getTool('fetch_page_markdown');
 
     expect(await markdown.execute({})).toEqual({
@@ -301,7 +299,7 @@ describe('initWebMcp', () => {
     vi.stubGlobal('fetch', fetchMock);
     document.modelContext = createModelContext();
 
-    await initWebMcp();
+    await initWebMcp(searchJsonUrl);
     const markdown = getTool('fetch_page_markdown');
 
     expect(await markdown.execute({})).toBe(
@@ -317,7 +315,7 @@ describe('initWebMcp', () => {
     vi.stubGlobal('fetch', fetchMock);
     document.modelContext = createModelContext();
 
-    await initWebMcp();
+    await initWebMcp(searchJsonUrl);
     const llms = getTool('fetch_llms_index');
 
     expect(await llms.execute({})).toEqual({
@@ -334,7 +332,7 @@ describe('initWebMcp', () => {
     vi.stubGlobal('fetch', fetchMock);
     document.modelContext = createModelContext();
 
-    await initWebMcp();
+    await initWebMcp(searchJsonUrl);
     const llms = getTool('fetch_llms_index');
 
     expect(await llms.execute({})).toBe('llms.txt fetch failed: network down');

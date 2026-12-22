@@ -14,7 +14,6 @@ describe('handleFeedback', () => {
   }));
 
   beforeEach(() => {
-    vi.stubGlobal('gettext', (text: string) => text);
     fetchMock.mockClear();
     vi.stubGlobal('fetch', fetchMock);
 
@@ -28,7 +27,7 @@ describe('handleFeedback', () => {
           <button data-feedback-tooltip-target popovertarget="feedback-unhappy-tooltip" popovertargetaction="show" aria-describedby="feedback-unhappy-tooltip" data-unhappy-button aria-label="Unhappy"></button>
           <div id="feedback-unhappy-tooltip" popover="auto" role="tooltip">This page could be improved</div>
         </div>
-        <div role="status" tabindex="-1" data-feedback-status></div>
+        <div role="status" tabindex="-1" data-feedback-status data-feedback-confirmation="Thanks for your feedback!"></div>
         <div data-additional-feedback-container>
           <label for="feedback">Your feedback</label>
           <textarea data-feedback-text id="feedback"></textarea>

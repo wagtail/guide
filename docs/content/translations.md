@@ -2,7 +2,7 @@
 
 How the guide’s content is translated, and how to keep English content translatable. For how translations work in the code, see [Languages and translations](../development/architecture.md#languages-and-translations).
 
-We want the guide to ultimately be available in as many languages as Wagtail itself.
+We aim for 100% translation coverage of the guide’s content and interface in each supported language. See [Language support](../design-goals.md#language-support).
 
 ## Join a translation team
 

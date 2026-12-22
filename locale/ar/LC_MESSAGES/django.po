@@ -190,3 +190,10 @@ msgstr "لم يتم العثور على نتائج"
 
 msgid "Home"
 msgstr "الرئيسية"
+
+msgid "Thanks for your feedback!"
+msgstr "شكرًا على ملاحظاتك!"
+
+#, python-format
+msgid "Search results (%(count)s)"
+msgstr "نتائج البحث (%(count)s)"

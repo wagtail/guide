@@ -47,9 +47,9 @@ You’ll find answers to many common new contributor questions in Wagtail’s [c
 Make all visitor-facing interface text translatable, including accessible names.
 
 - Use `{% trans %}` or `{% blocktrans %}` in Django templates and Django’s `gettext` or `gettext_lazy` in Python.
-- Use Django’s `gettext` or `ngettext` globals in frontend TypeScript. Use `interpolate` to substitute values into a translated string. The `djangojs` catalog provides these translations.
+- When JavaScript or TypeScript needs an interface string, prefer rendering the translation in a Django template and reading it from the page.
 - Run `just translations` after adding or changing interface text. Review the changes in `locale/` and revert unrelated changes such as timestamp-only updates. Commit the updated `.po` catalogs with their compiled `.mo` files.
-- [Yesglot](https://yesglot.com/) can draft translations. Add both `django.po` and `djangojs.po` to `yesglot.toml` when adding a target language, and review the generated translations before merging.
+- [Yesglot](https://yesglot.com/) can draft translations. Add the target language’s `django.po` to `yesglot.toml` and review the generated translations before merging.
 - Verify the result in at least one enabled language that has a translation for the string.
 
 ## Reviewing pull requests
@@ -58,7 +58,8 @@ Try the change on its review app, or locally for pull requests from forks, and r
 
 - New behavior is covered by tests.
 - It works with a keyboard, in both themes, and in right-to-left languages.
-- New interface text is translatable, and model changes come with migrations that are safe on production data.
+- New interface text is translatable and defined in Django templates where possible. See [Language support](docs/design-goals.md#language-support).
+- Model changes come with migrations that are safe on production data.
 - Changes to the header, language selector or the `llms.txt` index have a [cache invalidation](docs/development/architecture.md#caching) signal.
 - The documentation is up to date.
 

@@ -53,12 +53,13 @@ CMS customizations are in `apps/core/wagtail_hooks.py`: the dashboard panel and 
 ## Languages and translations
 
 - Page URLs start with a language code, like `/en/` or `/pt-br/` (`i18n_patterns` in `apps/guide/urls.py`).
+- The base template sets `<html lang>` from the Wagtail page’s locale or, for views such as search and 404s, the active request language.
 - `WAGTAIL_GUIDE_LANGUAGES` in `apps/guide/settings/base.py` lists the languages the site serves. To enable a language, publish its content, uncomment it, and deploy.
 - Content is translated with [Wagtail Localize](https://wagtail-localize.org/): each language has its own page tree, synced from the English pages.
 - Machine translation uses `LLMTranslator` in `apps/core/translator.py`. It treats bold and italic text as labels from the Wagtail interface, and gives the model Wagtail’s official translations of those labels as a glossary.
 - When a page isn’t translated, the 404 page links to the same page in other languages (`get_fallback_pages` in `apps/core/views.py`).
 - The XML sitemap omits alternate links for translations that Wagtail cannot resolve to a URL (`GuideSitemap` in `apps/core/sitemaps.py`).
-- Interface strings are in `locale`, for templates (`django.po`) and scripts (`djangojs.po`). Update them with `just translations`. `yesglot.toml` configures their machine translation with Yesglot.
+- Interface strings are in `locale` (`django.po`). The search dialog and feedback form provide translated messages for JavaScript in their templates. Update the catalogs with `just translations`. `yesglot.toml` configures their machine translation with Yesglot.
 - Right-to-left languages get `dir="rtl"` on the page. Styles use logical properties like `margin-inline`, so most layouts mirror without separate rules.
 - The guide used to have one copy of its content per Wagtail version, with URLs like `/en-6.0.x/`. `VersionedUrlRedirectMiddleware` redirects those to the current URLs.
 
@@ -98,7 +99,7 @@ Markdown responses chosen from the `Accept` header are marked as private, becaus
 Search uses Wagtail’s database search backend, on live public pages in the current language (`apps/search/views.py`):
 
 - `/<language>/search/` is the results page.
-- `/<language>/search_json/` returns results as JSON, matching partial words, for the search dialog in the header.
+- `/<language>/search_json/` returns results as JSON, matching partial words. The search dialog template supplies the localized URL to both the dialog and WebMCP.
 
 Both record searches as query hits, which the CMS uses for promoted search results. Searches through MCP aren’t recorded.
 
