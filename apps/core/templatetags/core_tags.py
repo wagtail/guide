@@ -27,9 +27,6 @@ def header(context):
         "home": home,
         "page": page,
         "request": context.get("request"),
-        "translations": (
-            page.get_translations().live().select_related("locale") if page else []
-        ),
     }
 
 
@@ -81,7 +78,7 @@ def hreflangs(context):
 
 
 @register.inclusion_tag("components/language_selector.html", takes_context=True)
-def language_selector(context):
+def language_selector(context, mobile=False):
     page = context.get("page")
     if not page:
         return {"page": None, "translations": []}
@@ -99,6 +96,7 @@ def language_selector(context):
         "request": request,
         "translations": translations,
         "LANGUAGE_CODE": get_language(),
+        "mobile": mobile,
     }
 
 
