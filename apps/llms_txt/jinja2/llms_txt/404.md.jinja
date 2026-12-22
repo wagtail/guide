@@ -6,7 +6,7 @@ The page you requested does not exist or has moved.
 It is available in other languages:
 
 {% for page in fallback_pages -%}
-- [{{ page.title }} - {{ page.locale }}]({{ page.full_url }})
+- [{{ page.title }} - {{ page.locale }}]({{ fullpageurl(page) }})
 {% endfor -%}
 {% endif %}
 Browse the documentation via [llms.txt]({{ root_url }}{{ url("llms_txt") }}).

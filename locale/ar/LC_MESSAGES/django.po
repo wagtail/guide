@@ -99,9 +99,6 @@ msgstr "عرض Markdown للصفحة"
 msgid "View llms.txt"
 msgstr "عرض llms.txt"
 
-msgid "View llms-full.txt"
-msgstr "عرض llms-full.txt"
-
 msgid "Copy prompt"
 msgstr "نسخ نص الأمر"
 

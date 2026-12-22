@@ -19,7 +19,7 @@ services:
       - staticfiles:/app/static
       # Keeps node_modules (installed into the dev image, see Dockerfile.dev)
       # from being shadowed by the bind mount above. Since Docker keeps this
-      # directory's contents separate from the host, run npm/Node commands
+      # directory's contents separate from the host, run pnpm/Node commands
       # consistently from inside the container (not from the host) so they
       # see the same node_modules.
       - node_modules:/app/node_modules

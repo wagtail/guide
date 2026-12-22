@@ -1,3 +1,5 @@
+@use '../variables' as *;
+
 .feedback {
   margin-bottom: ($gutter * 3);
 
@@ -7,7 +9,7 @@
   }
 
   &__heading {
-    @include fs(s);
+    font-size: var(--font-size-s);
     font-weight: 500;
     margin-bottom: ($gutter * 0.5);
   }
@@ -28,9 +30,46 @@
     background-color: transparent;
     padding: 0;
     margin: 0 ($gutter * 0.25);
-    // 42x42 to meet min touch device size
-    height: 42px;
-    width: 42px;
+    height: $tap-target-size;
+    width: $tap-target-size;
+  }
+
+  &__tooltip {
+    position: absolute;
+    inset: auto;
+    width: max-content;
+    max-width: 200px;
+    margin: ($gutter * 0.25) 0 0;
+    padding: ($gutter * 0.2) ($gutter * 0.4);
+    transform: translateX(-50%);
+    border: 0;
+    border-radius: $border-radius--m;
+    background-color: $color--black;
+    color: $color--light-grey;
+    text-align: center;
+    overflow-wrap: break-word;
+    overflow: visible;
+
+    &::before {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      inset-inline-start: calc(50% - 6px);
+      border: 6px solid transparent;
+      border-bottom-color: $color--black;
+    }
+
+    &[data-placement='top'] {
+      margin: 0 0 ($gutter * 0.25);
+      transform: translate(-50%, -100%);
+
+      &::before {
+        top: 100%;
+        bottom: auto;
+        border-top-color: $color--black;
+        border-bottom-color: transparent;
+      }
+    }
   }
 
   &__form {

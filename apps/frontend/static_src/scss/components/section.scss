@@ -1,3 +1,5 @@
+@use '../variables' as *;
+
 .section {
   $root: &;
   margin-bottom: ($gutter * 2);
@@ -8,7 +10,7 @@
     text-decoration: none;
     flex-direction: column;
 
-    @include media-query(large) {
+    @media (--large) {
       flex-direction: row;
     }
 
@@ -62,7 +64,7 @@
   }
 
   &__heading {
-    @include fs(xl);
+    font-size: var(--font-size-xl);
     color: light-dark($color--black, $color--white);
     margin-bottom: ($gutter * 0.25);
     font-weight: 700;
@@ -70,7 +72,7 @@
   }
 
   &__description {
-    @include fs(xs);
+    font-size: var(--font-size-xs);
     color: light-dark($color--grey, $color--light-grey);
     margin: 0;
   }
