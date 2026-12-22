@@ -1,5 +1,6 @@
 from http import HTTPStatus
 
+from django.conf import settings
 from django.test import TestCase
 from wagtail.models import Site
 
@@ -74,6 +75,18 @@ class TestPageNotFoundFallbackPages(TestCase):
     def test_unprefixed_home_uses_requested_language(self):
         response = self.client.get("/", headers={"Accept-Language": "de"})
         self.assertRedirects(response, "/de/")
+
+    def test_unprefixed_404_varies_by_language_cookie(self):
+        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "de"
+        response = self.client.get(
+            "/only-in-english/", headers={"Accept": "text/markdown"}
+        )
+        self.assertEqual(response.status_code, HTTPStatus.NOT_FOUND)
+        self.assertEqual(response["Content-Language"], "de")
+        self.assertIn("Cookie", response["Vary"])
+
+        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "en"
+        self.assertRedirects(self.client.get("/only-in-english/"), self.page_en.url)
 
     def test_markdown_lists_fallback_pages(self):
         response = self.client.get(

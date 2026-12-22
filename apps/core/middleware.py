@@ -37,7 +37,9 @@ class GuideLocaleMiddleware(LocaleMiddleware):
             if Page.route_for_request(request, match.args[0]):
                 return localized
 
-        if request.method in ("GET", "HEAD") and redirects.get_redirect(path):
+        if request.method in ("GET", "HEAD") and (
+            redirects.get_redirect(path) or DOCS_STYLE_LATEST_PATTERN.match(path)
+        ):
             return localized
         for old_path in dict.fromkeys((target.geturl(), target.path)):
             rule = get_wagtail_redirect(
@@ -46,7 +48,7 @@ class GuideLocaleMiddleware(LocaleMiddleware):
             if rule and rule.link:
                 return localized
 
-        patch_vary_headers(response, ("Accept-Language",))
+        patch_vary_headers(response, ("Accept-Language", "Cookie"))
         response.headers.setdefault("Content-Language", request.LANGUAGE_CODE)
         return response
 
