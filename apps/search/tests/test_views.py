@@ -3,8 +3,9 @@ from unittest.mock import patch
 from django.db import connection
 from django.test import TestCase
 from django.test.utils import CaptureQueriesContext
+from wagtail.models import Page, Site
 
-from apps.core.factories import ContentPageFactory, HomePageFactory
+from apps.core.factories import ContentPageFactory, HomePageFactory, LocaleFactory
 
 SEARCH_JSON_URL = "/en/search_json/"
 
@@ -84,3 +85,58 @@ class TestSearchJson(TestCase):
 
         self.assertEqual(len(self.search("zebra")), 20)
         self.assertEqual(self.get_query_count("zebra"), expected)
+
+
+class TestLocalizedSearch(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        home = HomePageFactory(locale=LocaleFactory(language_code="en"))
+        arabic = LocaleFactory(language_code="ar")
+        home_ar = home.copy_for_translation(arabic)
+        home_ar.save_revision().publish()
+        cls.valid_pages = [
+            ContentPageFactory(parent=home_ar, locale=arabic, title=f"Zebra {i}")
+            for i in range(11)
+        ]
+        ContentPageFactory(parent=home_ar, title="Zebra English")
+        ContentPageFactory(parent=home, title="Zebra English home")
+        ContentPageFactory(
+            parent=home.get_parent(), locale=arabic, title="Zebra detached"
+        )
+        other_site = ContentPageFactory(
+            parent=home.get_parent(), locale=arabic, title="Other site"
+        )
+        Site.objects.create(hostname="other.example", root_page=other_site)
+        ContentPageFactory(parent=other_site, locale=arabic, title="Zebra other site")
+        malformed = ContentPageFactory(
+            parent=home_ar, locale=arabic, title="Zebra malformed", show_in_menus=False
+        )
+        Page.objects.filter(pk=malformed.pk).update(
+            url_path=f"{home_ar.url_path}invalid%slug/"
+        )
+
+    def test_html_paginates_only_linkable_results(self):
+        results = []
+        for page_number, size in [(1, 10), (2, 1)]:
+            response = self.client.get(
+                "/ar/search/", {"query": "zebra", "page": page_number}
+            )
+            self.assertEqual(response.status_code, 200)
+            page = response.context["search_results"]
+            self.assertEqual(page.paginator.count, 11)
+            self.assertEqual(len(page), size)
+            self.assertEqual(page.has_next(), page_number == 1)
+            self.assertNotContains(response, 'href="None"')
+            for result, url in page:
+                self.assertContains(response, f'href="{url}"')
+                results.append(result.pk)
+        self.assertCountEqual(results, [page.pk for page in self.valid_pages])
+
+    def test_json_returns_only_results_with_urls_on_this_site(self):
+        response = self.client.get("/ar/search_json/", {"query": "zeb"})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertCountEqual(
+            [(item["id"], item["full_url"]) for item in response.json()],
+            [(page.pk, page.full_url) for page in self.valid_pages],
+        )

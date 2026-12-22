@@ -45,7 +45,7 @@ Models are in `apps/core/models`, and blocks in `apps/core/blocks.py`.
 Navigation comes from the page tree rather than from separate menu models:
 
 - The header menu lists the live pages shown in menus, down to three levels below the homepage (`header` in `apps/core/templatetags/core_tags.py`).
-- “Previous” and “next” links follow the page tree’s order (`ContentPage.get_context`).
+- “Previous” and “next” links follow the tree Wagtail routes for the current site and language, skipping pages without public links (`ContentPage.get_context`).
 - “On this page” is built from the `h2` to `h4` headings in the page body's stored rich text (`create_table_of_contents`), which link to the `id` attributes added by `apps/richtext`. Reading the stored HTML avoids resolving rich-text links again.
 
 CMS customizations are in `apps/core/wagtail_hooks.py`: the dashboard panel and Help menu links to the contributor documentation, extra rich text features, and the Wagtail AI panels.
@@ -112,7 +112,7 @@ Markdown responses chosen from the `Accept` header are marked as private, becaus
 
 ## Search
 
-Search uses Wagtail’s database search backend, on live public pages in the current language (`apps/search/views.py`):
+Search uses Wagtail’s database search backend, on live public pages in the current language that have URLs in the tree Wagtail serves for the active site (`apps/search/views.py`):
 
 - `/<language>/search/` is the results page.
 - `/<language>/search_json/` returns results as JSON, matching partial words. The search dialog template supplies the localized URL to both the dialog and WebMCP.

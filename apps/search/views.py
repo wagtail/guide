@@ -7,6 +7,13 @@ from rest_framework.response import Response
 from wagtail.contrib.search_promotions.models import Query
 from wagtail.models import Locale, Page
 
+from apps.core.page_queries import public_pages_for_request
+
+
+def get_searchable_pages(request):
+    locale = Locale.get_active()
+    return public_pages_for_request(request).filter(locale=locale)
+
 
 def search(request):
     search_query = request.GET.get("query", None)
@@ -14,18 +21,19 @@ def search(request):
 
     # Search
     if search_query:
-        search_results = (
-            Page.objects.live()
-            .public()
-            .filter(locale=Locale.get_active())
-            .search(search_query)
-        )
+        pages = get_searchable_pages(request).search(search_query)
+        # Resolve URLs before paginating so every counted hit is a link.
+        search_results = [
+            (result, url)
+            for result in pages
+            if (url := result.get_url(request=request))
+        ]
         query = Query.get(search_query)
 
         # Record hit
         query.add_hit()
     else:
-        search_results = Page.objects.none()
+        search_results = []
 
     # Pagination
     paginator = Paginator(search_results, 10)
@@ -85,11 +93,8 @@ class PageSerializer(serializers.ModelSerializer):
 @api_view(["GET"])
 def search_json(request):
     if search_query := request.GET.get("query"):
-        search_results = (
-            Page.objects.live()
-            .public()
-            .filter(locale=Locale.get_active())
-            .autocomplete(search_query)
+        search_results = get_searchable_pages(request._request).autocomplete(
+            search_query
         )
         query = Query.get(search_query)
 
@@ -103,8 +108,8 @@ def search_json(request):
         search_results,
         many=True,
         context={
-            "request": request,
+            "request": request._request,
             "section_titles": get_section_titles(search_results),
         },
     )
-    return Response(serializer.data)
+    return Response([result for result in serializer.data if result["full_url"]])
