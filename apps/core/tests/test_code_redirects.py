@@ -3,8 +3,9 @@ from unittest.mock import patch
 
 from django.test import SimpleTestCase, TestCase
 from wagtail.contrib.redirects.models import Redirect
+from wagtail.models import PageViewRestriction
 
-from apps.core.factories import HomePageFactory
+from apps.core.factories import ContentPageFactory, HomePageFactory
 from apps.core.redirects import build_redirect_lookup
 
 
@@ -89,13 +90,43 @@ class TestCodeRedirectMiddleware(TestCase):
 
 
 class TestLegacyRedirects(TestCase):
-    def test_permanent_redirects_with_and_without_trailing_slashes(self):
+    @classmethod
+    def setUpTestData(cls):
         HomePageFactory()
+
+    def test_permanent_redirects_with_and_without_trailing_slashes(self):
         contributing_url = "https://github.com/wagtail/guide/blob/main/CONTRIBUTING.md"
+        contributing_markdown = (
+            "https://raw.githubusercontent.com/wagtail/guide/main/CONTRIBUTING.md"
+        )
         for source, target in (
             ("/latest", "/en/?q=1"),
+            ("/content-checks", "/en/reference/content-checks/?q=1"),
             ("/en-latest/about/contributing", contributing_url),
+            ("/en-latest/contributing", contributing_url),
+            ("/en/about/contributing", contributing_url),
             ("/en/contributing", contributing_url),
+            ("/en/about/contributing/markdown", contributing_markdown),
+            ("/en/contributing/markdown", contributing_markdown),
+            ("/en/how-to", "/en/how-to-guides/?q=1"),
+            ("/en/explanation", "/en/concepts/?q=1"),
+            ("/en/tutorials", "/en/getting-started/?q=1"),
+            (
+                "/en-latest/how-to/creating-and-editing-pages",
+                "/en/how-to-guides/manage-pages/?q=1",
+            ),
+            (
+                "/en-latest/reference/browser-issues",
+                "/en/reference/browser-compatibility/?q=1",
+            ),
+            (
+                "/en-latest/how-to/configuring-moderation-workflows",
+                "/en/how-to-guides/configure-workflows-for-moderation/?q=1",
+            ),
+            (
+                "/en-latest/how-to/finding-your-way-around",
+                "/en/how-to-guides/find-your-way-around/?q=1",
+            ),
         ):
             for suffix in ("", "/"):
                 path = source + suffix
@@ -103,3 +134,110 @@ class TestLegacyRedirects(TestCase):
                     response = self.client.get(f"{path}?q=1")
                     self.assertEqual(response.status_code, HTTPStatus.MOVED_PERMANENTLY)
                     self.assertEqual(response["Location"], target)
+
+    def test_versioned_urls_reach_unversioned_registry_rules(self):
+        for language, version, old_path, target in (
+            (
+                "is",
+                "4.1.x",
+                "/explanation/page-status/",
+                "/is/concepts/page-status/",
+            ),
+            (
+                "is",
+                "latest",
+                "/explanation/wagtail-interfaces/markdown/",
+                "/is/concepts/wagtail-interfaces/markdown/",
+            ),
+            (
+                "en",
+                "5.0.x",
+                "/reference/wagtail-page-status-definitions/markdown/",
+                "/en/concepts/page-status/markdown/",
+            ),
+            (
+                "en",
+                "latest",
+                "/how-to/managing-documents/",
+                "/en/how-to-guides/manage-documents/",
+            ),
+            (
+                "en",
+                "6.4.x",
+                "/how-to/creating-and-editing-pages/",
+                "/en/how-to-guides/manage-pages/",
+            ),
+            (
+                "en",
+                "latest",
+                "/releases/8.0/",
+                "/en/releases/new-in-wagtail-8-0/",
+            ),
+        ):
+            path = f"/{language}-{version}{old_path}"
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertRedirects(
+                    response,
+                    f"/{language}{old_path}?target_version={version}",
+                    fetch_redirect_response=False,
+                )
+                self.assertRedirects(
+                    self.client.get(response["Location"]),
+                    f"{target}?target_version={version}",
+                    status_code=HTTPStatus.MOVED_PERMANENTLY,
+                    fetch_redirect_response=False,
+                )
+
+    def test_try_api_preserves_temporary_redirect_and_fragment(self):
+        self.assertRedirects(
+            self.client.get("/try-api/"),
+            "https://guide.wagtail.org/en/about/documentation-formats/#api",
+            fetch_redirect_response=False,
+        )
+
+
+class TestLatestReleaseRedirect(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.releases = ContentPageFactory(slug="releases")
+
+    def test_aliases_select_highest_public_release_version(self):
+        latest = ContentPageFactory(parent=self.releases, slug="new-in-wagtail-9-10")
+        ContentPageFactory(parent=self.releases, slug="new-in-wagtail-9-9")
+        ContentPageFactory(parent=self.releases, slug="new-in-wagtail-8-99")
+        ContentPageFactory(parent=self.releases, slug="new-in-wagtail-90-0-preview")
+        ContentPageFactory(parent=latest, slug="new-in-wagtail-90-0")
+        restricted = ContentPageFactory(
+            parent=self.releases, slug="new-in-wagtail-11-0"
+        )
+        PageViewRestriction.objects.create(
+            page=restricted, restriction_type=PageViewRestriction.LOGIN
+        )
+        draft = ContentPageFactory(
+            parent=self.releases, slug="new-in-wagtail-10-0", live=False
+        )
+        Redirect.add_redirect("/en-latest/releases/latest/", redirect_to="/en/")
+
+        for alias in ("/en/releases/latest", "/en-latest/releases/latest"):
+            for suffix in ("", "/"):
+                with self.subTest(alias=alias, suffix=suffix):
+                    self.assertRedirects(
+                        self.client.head(
+                            f"{alias}{suffix}?q=&q=two",
+                            headers={"accept-language": "fr"},
+                        ),
+                        "/en/releases/new-in-wagtail-9-10/?q=&q=two",
+                        fetch_redirect_response=False,
+                    )
+
+        draft.save_revision().publish()
+        self.assertRedirects(
+            self.client.get("/en/releases/latest/"),
+            "/en/releases/new-in-wagtail-10-0/",
+        )
+
+    def test_no_published_release_falls_back_to_the_index(self):
+        self.assertRedirects(
+            self.client.get("/en-latest/releases/latest/"), "/en/releases/"
+        )

@@ -10,6 +10,8 @@ There’s no release step that copies content. After a new Wagtail release:
 
 Add a “New in Wagtail X.Y” page under “Releases”, following the [release notes guidance](style-guide.md#release-notes-guidance) of the style guide.
 
+Use the slug `new-in-wagtail-X-Y`. The `/en/releases/latest/` and `/en-latest/releases/latest/` links temporarily redirect to the public, published English release page with the highest version number. Publishing that page updates both links automatically.
+
 The `write-release-notes` skill in [`.agents/skills`](../../.agents/skills/write-release-notes/SKILL.md) drafts the page from the developer release notes with an AI coding agent. Review the draft and add screenshots before publishing.
 
 ## 2. Annotate what changed

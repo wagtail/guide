@@ -10,6 +10,7 @@ from wagtail.contrib.sitemaps.views import sitemap
 from wagtail.documents import urls as wagtaildocs_urls
 
 from apps.core import views as core_views
+from apps.core.redirects import LATEST_RELEASE_PATH
 from apps.core.sitemaps import GuideSitemap
 from apps.core.views import preview_page_not_found
 from apps.guide.api import api_router
@@ -22,6 +23,9 @@ urlpatterns = [
     path("documents/", include(wagtaildocs_urls)),
     path("api/v2/", api_router.urls),
     path("api/v3-preview/", wagtail_api_v3.urls),
+    re_path(
+        rf"^{LATEST_RELEASE_PATH}$", core_views.latest_release, name="latest_release"
+    ),
     path(
         "openapi.json",
         RedirectView.as_view(
