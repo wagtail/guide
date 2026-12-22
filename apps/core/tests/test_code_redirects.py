@@ -120,6 +120,11 @@ class TestLegacyRedirects(TestCase):
             ("/en/about/contributing/markdown", contributing_markdown),
             ("/en/contributing/markdown", contributing_markdown),
             ("/en/how-to", "/en/how-to-guides/?q=1"),
+            ("/is/how-to", "/is/how-to-guides/?q=1"),
+            (
+                "/is/how-to/creating-and-editing-pages",
+                "/is/how-to-guides/creating-and-editing-pages/?q=1",
+            ),
             ("/en/explanation", "/en/concepts/?q=1"),
             ("/en/tutorials", "/en/getting-started/?q=1"),
             (
