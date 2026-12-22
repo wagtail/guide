@@ -109,7 +109,7 @@ Use the keyboard only for the scenarios that happen on the site, to check focus 
 
 1. On the homepage, switch to French with the language selector. The French homepage should show, with the interface in French.
 2. Go to a page that isn’t translated. In production, change `/en/` to `/fr/` in the URL of a page that only exists in English. Locally, go to `/fr/test404/how-to/add-a-user/`. The “page not found” page should link to the English page.
-3. Check a right-to-left layout. Go to an Arabic page, like the homepage at `/ar/`. Check for overlaps and clipped text. Check that the tutorial icon follows the reading direction and the Wagtail logo keeps its orientation.
+3. Check a right-to-left layout. Go to an Arabic page, like the homepage at `/ar/`. Check for overlaps and clipped text. Check that the Wagtail logo keeps its orientation. If an Arabic page has directional artwork such as the tutorial icon, check that it follows the reading direction.
 
 ### Content editing and moderation
 
