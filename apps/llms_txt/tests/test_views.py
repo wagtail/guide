@@ -6,21 +6,94 @@ from django.db import connection
 from django.test import TestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
-from wagtail.models import Site
+from wagtail.models import PageViewRestriction, Site
 
-from apps.core.factories import ContentPageFactory, HomePageFactory
+from apps.core.factories import ContentPageFactory, HomePageFactory, LocaleFactory
 from apps.llms_txt.views import SKILL_DESCRIPTION, get_cache_key
 
 
 class TestLLMsTxtViews(TestCase):
     def setUp(self):
+        cache.clear()
         self.home_page = HomePageFactory()
         self.content_page = ContentPageFactory(parent=self.home_page)
         self.site = Site.objects.get(is_default_site=True)
 
     @property
     def cache_key(self):
-        return get_cache_key(self.site.pk)
+        return get_cache_key(self.site.pk, "en")
+
+    def create_translation(self, language_code, title):
+        locale = LocaleFactory(language_code=language_code)
+        home = self.home_page.copy_for_translation(locale)
+        home.title = title
+        home.save_revision().publish()
+        page = self.content_page.copy_for_translation(locale)
+        page.title = f"{title} page"
+        page.slug = f"page-{language_code}"
+        page.save_revision().publish()
+        page.refresh_from_db()
+        return home, page
+
+    def test_english_index_matches_root(self):
+        localized = self.client.get("/en/llms.txt")
+        root = self.client.get("/llms.txt", HTTP_ACCEPT_LANGUAGE="fr")
+
+        self.assertEqual(localized.status_code, 200)
+        self.assertEqual(root.status_code, 200)
+        self.assertEqual(localized.content, root.content)
+        self.assertEqual(
+            root.headers["Cache-Control"], localized.headers["Cache-Control"]
+        )
+
+    def test_localized_indexes_use_translated_trees_and_separate_cache_entries(self):
+        for language_code, title in (("fr", "Guide français"), ("ar", "دليل Wagtail")):
+            with self.subTest(language_code=language_code):
+                home, page = self.create_translation(language_code, title)
+                response = self.client.get(f"/{language_code}/llms.txt")
+                self.assertContains(response, f"# {home.title}")
+                self.assertContains(response, f"]({page.full_url}markdown/)")
+                self.assertNotContains(response, self.content_page.title)
+                cached = cache.get(get_cache_key(self.site.pk, language_code))
+                self.assertEqual(response.content.decode(), cached)
+
+        root = self.client.get("/llms.txt")
+        self.assertContains(root, self.content_page.title)
+        self.assertNotContains(root, "Guide français")
+
+    def test_missing_translation_returns_404(self):
+        self.assertEqual(self.client.get("/de/llms.txt").status_code, 404)
+
+    def test_unroutable_translated_page_is_omitted(self):
+        home, page = self.create_translation("fr", "Guide français")
+        type(page).objects.filter(pk=page.pk).update(url_path="/orphan/")
+
+        response = self.client.get("/fr/llms.txt")
+
+        self.assertContains(response, home.title)
+        self.assertNotContains(response, page.title)
+
+    def test_unroutable_translated_root_returns_404(self):
+        home, _ = self.create_translation("fr", "Guide français")
+        type(home).objects.filter(pk=home.pk).update(url_path="/orphan/")
+
+        self.assertEqual(self.client.get("/fr/llms.txt").status_code, 404)
+
+    def test_localized_index_excludes_drafts_and_restricted_pages(self):
+        home, page = self.create_translation("fr", "Guide français")
+        page.unpublish()
+        restricted = ContentPageFactory(
+            parent=home, locale=home.locale, title="Restricted French page"
+        )
+        PageViewRestriction.objects.create(
+            page=restricted, restriction_type=PageViewRestriction.LOGIN
+        )
+
+        response = self.client.get("/fr/llms.txt")
+
+        self.assertContains(response, home.title)
+        self.assertNotContains(response, page.title)
+        self.assertNotContains(response, restricted.title)
 
     def test_llms_txt_renders_pages(self):
         response = self.client.get("/llms.txt")
@@ -112,8 +185,10 @@ class TestLLMsTxtViews(TestCase):
         self.assertContains(response, f"MCP server at {self.site.root_url}/mcp")
 
     def test_removed_full_document_returns_404(self):
-        response = self.client.get("/llms-full.txt")
-        self.assertEqual(response.status_code, 404)
+        for prefix in ("", "/en", "/fr"):
+            with self.subTest(prefix=prefix):
+                response = self.client.get(f"{prefix}/llms-full.txt")
+                self.assertEqual(response.status_code, 404)
 
     @override_settings(
         CACHES={
@@ -157,10 +232,18 @@ class TestLLMsTxtViews(TestCase):
         self.assertIn(b"cached content", response.content)
 
     def test_publish_invalidates_cache(self):
+        _, page = self.create_translation("fr", "Guide français")
         self.client.get("/llms.txt")
-        self.content_page.save_revision().publish()
+        self.assertContains(self.client.get("/fr/llms.txt"), page.title)
+        french_cache_key = get_cache_key(self.site.pk, "fr")
+        self.assertIsNotNone(cache.get(french_cache_key))
+
+        page.title = "Titre actualisé"
+        page.save_revision().publish()
 
         self.assertIsNone(cache.get(self.cache_key))
+        self.assertIsNone(cache.get(french_cache_key))
+        self.assertContains(self.client.get("/fr/llms.txt"), page.title)
 
     def test_unpublish_invalidates_cache(self):
         self.client.get("/llms.txt")

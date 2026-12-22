@@ -4,7 +4,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from wagtail.models import Site
 
-from apps.core.factories import ContentPageFactory, HomePageFactory
+from apps.core.factories import ContentPageFactory, HomePageFactory, LocaleFactory
 
 
 class TestMarkdownRouteMixin(TestCase):
@@ -138,6 +138,25 @@ class TestMarkdownNegotiation(TestCase):
     def test_markdown_response_includes_token_estimate(self):
         response = self.get("text/markdown")
         self.assertGreater(int(response["x-markdown-tokens"]), 0)
+
+    def test_both_markdown_routes_link_to_the_html_canonical(self):
+        home = self.content_page.get_parent().specific
+        translation = home.copy_for_translation(LocaleFactory(language_code="fr"))
+        translation.save_revision().publish()
+        page = self.content_page.copy_for_translation(translation.locale)
+        page.slug = "guide-traduit"
+        page.save_revision().publish()
+        page.refresh_from_db()
+
+        html = self.get("text/html", path=page.url)
+        self.assertContains(html, f'<link rel="canonical" href="{page.full_url}">')
+        for path in (page.url, f"{page.url}markdown/"):
+            with self.subTest(path=path):
+                response = self.get("text/markdown", path=f"{path}?source=test")
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(
+                    response["Link"], f'<{page.full_url}>; rel="canonical"'
+                )
 
     def test_negotiated_markdown_is_not_shared_cacheable(self):
         response = self.get("text/markdown")
@@ -342,6 +361,22 @@ class TestMarkdownFromHtml(TestCase):
             and self.page_link(self.section) not in line
         ]
         self.assertEqual(self.sitemap_lines(markdown), expected)
+
+    def test_translated_page_links_to_its_documentation_index(self):
+        home = self.home_page.copy_for_translation(LocaleFactory(language_code="fr"))
+        home.save_revision().publish()
+        section = self.section.copy_for_translation(home.locale)
+        section.save_revision().publish()
+        child = self.child.copy_for_translation(home.locale)
+        child.save_revision().publish()
+
+        markdown = self.get_markdown(section)
+        root_url = Site.objects.get(is_default_site=True).root_url
+
+        self.assertIn(f"{root_url}/fr/llms.txt", markdown)
+        self.assertIn(self.page_link(child), markdown)
+        self.assertNotIn(self.page_link(self.child), markdown)
+        self.assertContains(self.client.get(section.url), 'href="/fr/llms.txt"')
 
     def test_homepage_sitemap_lists_every_page_but_itself(self):
         markdown = self.get_markdown(self.home_page)
