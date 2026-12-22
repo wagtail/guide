@@ -91,9 +91,9 @@ Use the keyboard only for the scenarios that happen on the site, to check focus 
 
 1. Go to a content page.
 2. Go to the feedback form at the end of the page.
-3. Press the “happy” button.
-4. When the form field shows, add further details.
-5. Submit the form. A success message should appear.
+3. Activate the “Happy” button with the keyboard. Focus should move to the confirmation, and pressing Tab should reach the comment field.
+4. Add further details and submit the comment. Focus should return to the confirmation if it was still on the form.
+5. With network throttling enabled, repeat each submission and Tab to a link outside the feedback area while the request is pending. Focus should stay there when the response arrives.
 6. In the CMS, check that the feedback and its details are saved, under “Feedback items” in the snippets.
 
 ### Themes

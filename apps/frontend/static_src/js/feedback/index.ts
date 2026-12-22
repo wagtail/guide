@@ -123,7 +123,9 @@ export const handleFeedback = () => {
       const data: FeedbackResponse = await res.json();
       // Update the existing live region before removing the feedback controls.
       feedbackStatus.textContent = gettext('Thanks for your feedback!');
-      feedbackStatus.focus();
+      if (feedbackContainer.contains(document.activeElement)) {
+        feedbackStatus.focus();
+      }
       feedbackContainer.remove();
       feedbackPk = data.pk;
       additionalFeedbackContainer.classList.add('active');
@@ -145,7 +147,9 @@ export const handleFeedback = () => {
           'Content-type': 'application/json; charset=UTF-8',
         },
       });
-      feedbackStatus.focus();
+      if (additionalFeedbackContainer.contains(document.activeElement)) {
+        feedbackStatus.focus();
+      }
       additionalFeedbackContainer.innerHTML = '';
     } catch (err) {
       console.log(err);
