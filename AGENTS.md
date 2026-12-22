@@ -47,6 +47,8 @@ Contributor documentation is in `docs/`, listed by role in `docs/README.md`:
 - `docs/development/testing.md`: automated checks and manual QA scenarios.
 - `docs/content/style-guide.md`: writing style for the guide’s content.
 
+For changes to templates, styles or scripts, follow the [manual QA scenarios](docs/development/testing.md#manual-qa) for the components you touch.
+
 Update the docs in the same pull request as the change they describe.
 
 ## Coding style & naming conventions
