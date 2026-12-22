@@ -11,7 +11,9 @@ from apps.core.factories import ContentPageFactory, HomePageFactory, LocaleFacto
 
 
 def language_selector_cache_key(page, language_code="en"):
-    return make_template_fragment_key("language_selector", [language_code, page.pk])
+    return make_template_fragment_key(
+        "page_language_selector", [language_code, page.pk]
+    )
 
 
 class TestLanguageSelector(TestCase):

@@ -8,7 +8,7 @@
     inset: 30% 70%;
     display: none;
 
-    @include media-query(large) {
+    @media (--large) {
       display: block;
     }
   }

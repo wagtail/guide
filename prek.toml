@@ -19,7 +19,9 @@ hooks = [
   { id = "check-json5" }, # Validate JSON5 files
   { id = "check-toml" }, # Validate TOML files
   { id = "check-vcs-permalinks" }, # Check that VCS links are permalinks
-  { id = "check-yaml" }, # Validate YAML files
+  { id = "check-yaml", args = [
+    "--allow-multiple-documents",
+  ] }, # Validate YAML files, including the pnpm lockfile
   { id = "check-xml" }, # Validate XML files
   { id = "mixed-line-ending" }, # Normalize or check line endings
   { id = "check-symlinks" }, # Check for broken symlinks
@@ -41,20 +43,30 @@ repo = "local"
 [[repos.hooks]]
 id = "oxfmt"
 name = "oxfmt"
-entry = "npx vp fmt"
+exclude = "^pnpm-lock\\.yaml$"
+entry = "pnpm exec vp fmt"
 language = "system"
-types_or = ["css", "scss", "javascript", "json", "yaml", "toml", "markdown"]
+types_or = [
+  "css",
+  "scss",
+  "javascript",
+  "ts",
+  "json",
+  "yaml",
+  "toml",
+  "markdown",
+]
 
 [[repos.hooks]]
 id = "oxlint"
 name = "oxlint"
-entry = "npx vp lint --report-unused-disable-directives"
+entry = "pnpm exec vp lint --report-unused-disable-directives"
 language = "system"
-types_or = ["javascript"]
+types_or = ["javascript", "ts"]
 
 [[repos.hooks]]
 id = "stylelint"
 name = "stylelint"
-entry = "npx stylelint"
+entry = "pnpm exec stylelint"
 language = "system"
 types_or = ["css", "scss"]

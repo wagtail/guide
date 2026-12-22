@@ -1,11 +1,12 @@
 ---
 title: 'New in Wagtail 5.2'
-last_modified: '2024-02-05'
+description: 'Highlights from the new admin features in Wagtail 5.2'
+last_modified: '2026-10-05'
 ---
 
-# New in Wagtail 5.2
-
 Page URL: https://guide.wagtail.org/en/releases/new-in-wagtail-5-2/
+
+# New in Wagtail 5.2
 
 Here are highlights from Wagtail 5.2. For more details, view the full [v5.2 release notes](https://docs.wagtail.org/en/v5.2.3/releases/5.2.html).
 
