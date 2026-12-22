@@ -59,7 +59,7 @@ See [Testing and QA](testing.md) for more on tests.
 ## Configuration
 
 - The project uses the `apps.guide.settings.dev` settings by default. Tests use `apps.guide.settings.test`, and production `apps.guide.settings.production`.
-- `just` loads environment variables from a `.env` file at the root of the project, if there is one.
+- To override environment variables, copy [`.env.example`](../../.env.example) to `.env` at the root of the project. `just` loads `.env` automatically.
 - The database is SQLite by default. Set `DATABASE_URL` to use PostgreSQL, like production and CI do.
 - For settings specific to your machine, create `apps/guide/settings/local.py`. The `local.py.example` file next to it configures Wagtail AI with a local LLM.
 
@@ -81,15 +81,7 @@ uv run wt api_tokens create --user=<username> --name=<token name>
 
 ## Docker
 
-1. Optionally, create a `.env` file at the root of the project with these variables, adjusting the values to your preferences:
-
-   ```
-   ALLOWED_HOSTS=localhost
-   PORT=8000
-   SECRET_KEY=some-random-secret
-   DJANGO_SETTINGS_MODULE=apps.guide.settings.dev
-   ```
-
+1. For local overrides, copy [`.env.example`](../../.env.example) to `.env` and adjust the settings you need.
 2. Build and start the development container with `docker compose up --remove-orphans`. This starts the server in the foreground. To run it in the background, add `-d`.
 3. In another terminal, open a shell in the container with `docker compose exec web bash`.
 4. From that shell, run `just backend` to set up the database, and `just frontend` to build the static files. The container bundles Python, Node and pnpm, so every other `just` recipe works as it does on the host.

@@ -253,12 +253,7 @@ Only Heroku's built-in metrics and the Papertrail drain are configured through t
 
 ### Application logs
 
-Query Papertrail with the [SolarWinds Observability CLI](https://github.com/solarwinds/swo-cli).
-
-```bash
-export SWO_API_TOKEN=...
-export SWO_API_URL=https://api.na-01.cloud.solarwinds.com
-```
+To query Papertrail with the [SolarWinds Observability CLI](https://github.com/solarwinds/swo-cli), export `SWO_API_TOKEN` and `SWO_API_URL` in the shell where you run `swo`. See [`.env.example`](../../.env.example) for the endpoint.
 
 ```bash
 swo logs get -s wagtail-guide-production --min-time '1 hour ago' error
