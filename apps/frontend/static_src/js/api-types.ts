@@ -9,5 +9,5 @@ export interface SearchResult {
 export type Feedback = 'happy' | 'unhappy';
 
 export interface FeedbackResponse {
-  pk: number;
+  token: string;
 }

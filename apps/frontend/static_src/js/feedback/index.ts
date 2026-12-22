@@ -108,7 +108,7 @@ export const handleFeedback = () => {
   )
     return;
 
-  let feedbackPk: number | null = null;
+  let feedbackToken: string | undefined;
 
   const postFeedback = async (feedback: Feedback) => {
     try {
@@ -122,26 +122,29 @@ export const handleFeedback = () => {
           'Content-type': 'application/json; charset=UTF-8',
         },
       });
+      if (!res.ok) throw new Error(`Feedback vote failed (${res.status})`);
       const data: FeedbackResponse = await res.json();
+      if (!data.token) throw new Error('Feedback response is missing a token');
       // Update the existing live region before removing the feedback controls.
       feedbackStatus.textContent = feedbackConfirmation;
       if (feedbackContainer.contains(document.activeElement)) {
         feedbackStatus.focus();
       }
       feedbackContainer.remove();
-      feedbackPk = data.pk;
+      feedbackToken = data.token;
       additionalFeedbackContainer.classList.add('active');
     } catch (err) {
       console.log(err);
     }
   };
 
-  const updateFeedback = async (pk: number | null) => {
+  const updateFeedback = async () => {
+    if (!feedbackToken) return;
     try {
-      await fetch(window.location.pathname, {
+      const res = await fetch(window.location.pathname, {
         method: 'POST',
         body: JSON.stringify({
-          pk,
+          token: feedbackToken,
           feedback_text: feedbackText.value,
         }),
         headers: {
@@ -149,6 +152,7 @@ export const handleFeedback = () => {
           'Content-type': 'application/json; charset=UTF-8',
         },
       });
+      if (!res.ok) throw new Error(`Feedback comment failed (${res.status})`);
       if (additionalFeedbackContainer.contains(document.activeElement)) {
         feedbackStatus.focus();
       }
@@ -164,6 +168,6 @@ export const handleFeedback = () => {
     unhappyButton.addEventListener('click', () => postFeedback('unhappy'));
   }
   if (submitButton) {
-    submitButton.addEventListener('click', () => updateFeedback(feedbackPk));
+    submitButton.addEventListener('click', updateFeedback);
   }
 };

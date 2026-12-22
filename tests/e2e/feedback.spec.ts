@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
 
-import type { Feedback } from '../../apps/frontend/static_src/js/api-types';
+import type {
+  Feedback,
+  FeedbackResponse,
+} from '../../apps/frontend/static_src/js/api-types';
 
 const contentPage = '/en/tutorial/getting-started/';
 
@@ -255,7 +258,7 @@ test.describe('touch', () => {
   }) => {
     const feedbackRequests: (
       | { feedback: Feedback }
-      | { pk: number; feedback_text: string }
+      | { token: string; feedback_text: string }
     )[] = [];
     const { promise: feedbackGate, resolve: releaseFeedback } =
       Promise.withResolvers<void>();
@@ -269,6 +272,11 @@ test.describe('touch', () => {
     });
     await page.goto(contentPage);
 
+    const voteResponse = page.waitForResponse(
+      (response) =>
+        response.request().method() === 'POST' &&
+        new URL(response.url()).pathname === contentPage,
+    );
     const happy = page.getByRole('button', { name: 'Happy', exact: true });
     const tooltip = page.getByRole('tooltip', {
       name: 'This page was helpful',
@@ -278,6 +286,10 @@ test.describe('touch', () => {
     await expect(tooltip).toBeVisible();
 
     releaseFeedback();
+    const vote = await voteResponse;
+    expect(vote.ok()).toBe(true);
+    const { token }: FeedbackResponse = await vote.json();
+    expect(token).toEqual(expect.any(String));
     await expect(
       page.getByText('Thanks for your feedback!', { exact: true }),
     ).toBeVisible();
@@ -290,7 +302,7 @@ test.describe('touch', () => {
 
     expect(feedbackRequests[0]).toEqual({ feedback: 'happy' });
     expect(feedbackRequests[1]).toEqual({
-      pk: expect.any(Number),
+      token,
       feedback_text: 'Needs clearer examples',
     });
   });

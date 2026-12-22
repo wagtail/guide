@@ -9,8 +9,10 @@ import {
 import { handleFeedback } from '.';
 
 describe('feedback popovers', () => {
+  const token = 'e81557a0-b126-4f85-9427-0c7472ac209f';
   const fetchMock = vi.fn(async (_url: string, _options: { body: string }) => ({
-    json: async () => ({ pk: 7 }),
+    ok: true,
+    json: async () => ({ token }),
   }));
 
   beforeEach(() => {
@@ -149,7 +151,7 @@ describe('feedback popovers', () => {
       expect(submit.isConnected).toBe(false);
     });
     expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({
-      pk: 7,
+      token,
       feedback_text: 'Add an example',
     });
   });

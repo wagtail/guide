@@ -40,7 +40,7 @@ Models are in `apps/core/models`, and blocks in `apps/core/blocks.py`.
   - `text_annotated`: rich text with an optional Wagtail version and change type, shown as a badge like “Added in Wagtail 7.3”.
   - `alert`: a note or a warning.
 - `FooterContent` and `FooterItem`: translatable snippets for the footer.
-- `Feedback`: the “Was this page helpful?” answers. The page’s own URL accepts them as `POST` requests (`ContentPage.serve`), and they are listed in the CMS.
+- `Feedback`: the “Was this page helpful?” answers. The page’s own URL accepts them as `POST` requests (`ContentPage.serve`), and they are listed in the CMS. The vote response returns a UUID token that the feedback form and WebMCP use to add a comment on the same page.
 
 Navigation comes from the page tree rather than from separate menu models:
 

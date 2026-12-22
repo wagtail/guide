@@ -168,7 +168,9 @@ describe('initWebMcp', () => {
   });
 
   it('submit_page_feedback posts the feedback with the CSRF header', async () => {
-    const fetchMock = vi.fn(async () => ({ json: async () => ({ pk: 7 }) }));
+    const fetchMock = vi.fn(async () =>
+      Response.json({ token: crypto.randomUUID() }),
+    );
     vi.stubGlobal('fetch', fetchMock);
     document.modelContext = createModelContext();
 
@@ -189,8 +191,9 @@ describe('initWebMcp', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
-  it('submit_page_feedback sends the comment follow-up when pk is returned', async () => {
-    const fetchMock = vi.fn(async () => ({ json: async () => ({ pk: 42 }) }));
+  it('submit_page_feedback sends the comment follow-up using the returned token', async () => {
+    const token = crypto.randomUUID();
+    const fetchMock = vi.fn(async () => Response.json({ token }));
     vi.stubGlobal('fetch', fetchMock);
     document.modelContext = createModelContext();
 
@@ -204,7 +207,7 @@ describe('initWebMcp', () => {
       window.location.pathname,
       expect.objectContaining({
         method: 'POST',
-        body: JSON.stringify({ pk: 42, feedback_text: 'Confusing part' }),
+        body: JSON.stringify({ token, feedback_text: 'Confusing part' }),
         headers: expect.objectContaining({ 'X-CSRFToken': csrfToken }),
       }),
     );
@@ -223,6 +226,22 @@ describe('initWebMcp', () => {
     expect(await feedback.execute({ feedback: 'happy' })).toContain(
       'Feedback submission failed',
     );
+  });
+
+  it('reports a rejected comment after a successful vote', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json({ token: crypto.randomUUID() }))
+      .mockResolvedValueOnce(new Response(null, { status: 404 }));
+    vi.stubGlobal('fetch', fetchMock);
+    document.modelContext = createModelContext();
+
+    await initWebMcp(searchJsonUrl);
+    const feedback = getTool('submit_page_feedback');
+
+    expect(
+      await feedback.execute({ feedback: 'happy', comment: 'Example' }),
+    ).toBe('Feedback (happy) submitted. Saving the comment failed (HTTP 404).');
   });
 
   it('fetch_page_markdown returns a message when the page has no markdown link', async () => {
