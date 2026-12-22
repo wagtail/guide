@@ -81,6 +81,8 @@ An inline diff replaces one part of the path. Leave either side of `→` empty i
 
 For `GET` and `HEAD`, an exact code rule takes precedence over the versioned URL patterns and handles a 404 before Wagtail checks its database redirects. Live pages continue to serve normally. Duplicate sources, chains and loops within the code registry raise an error at startup.
 
+When moving a CMS redirect into code, verify the deployed rule before deleting the CMS record. For a redirect to a Wagtail page, use the page's current public URL as the code destination.
+
 Use the unversioned path as the source for a page move that applies to all former versions. For example, a rule for `/is/explanation/page-status/` also catches `/is-4.1.x/explanation/page-status/` after the version middleware removes the version from the path.
 
 The version middleware redirects legacy language homepages with or without a trailing slash. Add an exact `/markdown/` redirect when an old Markdown URL should keep serving that format at its new address.
