@@ -7,6 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from harbor.agents.factory import AgentFactory
+from harbor.models.job.config import JobConfig
 from harbor.models.trial.config import AgentConfig
 from replay import call_api, empty_vibe_discovery, get_assert, normalize
 from report import report
@@ -198,7 +199,9 @@ class TestAdapter(unittest.TestCase):
                         "results": {
                             "results": [
                                 {
-                                    "testCase": {"vars": {"trial_path": str(trial)}},
+                                    "testCase": {
+                                        "vars": {"trial_path": str(trial.resolve())}
+                                    },
                                     "success": False,
                                     "response": {"error": "Invalid no-tools arm"},
                                 }
@@ -290,7 +293,7 @@ class TestAdapter(unittest.TestCase):
                     case=",".join(sorted(names)),
                     directory=root / str(allowed),
                     arms="native+mcp",
-                    repeat=1,
+                    repeat=2,
                     timeout=30,
                     concurrency=1,
                 )
@@ -305,6 +308,10 @@ class TestAdapter(unittest.TestCase):
                     prepare(args)
                 manifest = json.loads((args.directory / "manifest.json").read_text())
                 self.assertIsNone(manifest["jobs"][0]["pricing"])
+                job = args.directory / f"{manifest['jobs'][0]['name']}.json"
+                self.assertEqual(
+                    JobConfig.model_validate_json(job.read_text()).n_samples, 2
+                )
                 self.assertEqual(
                     manifest["cases"],
                     [

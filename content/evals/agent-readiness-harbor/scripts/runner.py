@@ -255,7 +255,7 @@ def prepare(args):
             config = {
                 "job_name": name,
                 "jobs_dir": str(root / "jobs"),
-                "n_attempts": args.repeat,
+                "n_samples": args.repeat,
                 "n_concurrent_trials": args.concurrency,
                 "retry": {"max_retries": 0},
                 "environment": {"type": "docker"},

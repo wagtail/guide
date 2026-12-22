@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.10
+# syntax=docker/dockerfile:1.29
 # check=error=true
 
 # Opt into newer Dockerfile syntax, make `docker build .` fail on warnings

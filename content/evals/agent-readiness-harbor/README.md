@@ -33,7 +33,7 @@ The [matrix](config/matrix.yaml) contains 18 full-suite model/harness pairs and 
 
 ## Run
 
-Requirements: Docker, Node, `just`, `uv` and provider credentials. Harbor 0.25.0 is pinned.
+Requirements: Docker, Node, `just`, `uv`, Python 3.12–3.14 and provider credentials. Harbor 0.28.0 is pinned.
 
 - Keys: environment variables, then `~/dev/.keys.yml`; override with `--keys`.
 - Tavily also reads a literal `TAVILY_API_KEY` assignment from `~/.extra`.

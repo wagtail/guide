@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.10
+# syntax=docker/dockerfile:1.29
 # check=error=true
 
 # Development-only image, used by `docker compose` (see docker-compose.yml).
