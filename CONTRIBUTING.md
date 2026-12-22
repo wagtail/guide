@@ -42,6 +42,16 @@ Write commit messages as a single line: a short, sentence case, imperative summa
 
 You’ll find answers to many common new contributor questions in Wagtail’s [contributing guidelines](https://docs.wagtail.org/en/stable/contributing/index.html).
 
+### Interface translations
+
+Make all visitor-facing interface text translatable, including accessible names.
+
+- Use `{% trans %}` or `{% blocktrans %}` in Django templates and Django’s `gettext` or `gettext_lazy` in Python.
+- Use Django’s `gettext` or `ngettext` globals in frontend TypeScript. Use `interpolate` to substitute values into a translated string. The `djangojs` catalog provides these translations.
+- Run `just translations` after adding or changing interface text. Review the changes in `locale/` and revert unrelated changes such as timestamp-only updates. Commit the updated `.po` catalogs with their compiled `.mo` files.
+- [Yesglot](https://yesglot.com/) can draft translations. Add both `django.po` and `djangojs.po` to `yesglot.toml` when adding a target language, and review the generated translations before merging.
+- Verify the result in at least one enabled language that has a translation for the string.
+
 ## Reviewing pull requests
 
 Try the change on its review app, or locally for pull requests from forks, and run the [QA scenarios](docs/development/testing.md#what-to-test) for the parts of the site it touches. While reading the code, check that:
