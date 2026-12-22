@@ -13,7 +13,9 @@ from wagtail_ai.panels import AIDescriptionFieldPanel
 
 from apps.core.models.feedback import Feedback
 
-STYLE_GUIDE_URL = "https://github.com/wagtail/guide/blob/main/docs/style-guide.md"
+STYLE_GUIDE_URL = (
+    "https://github.com/wagtail/guide/blob/main/docs/content/style-guide.md"
+)
 CONTRIBUTING_URL = "https://github.com/wagtail/guide/blob/main/CONTRIBUTING.md"
 
 
@@ -73,16 +75,6 @@ def register_contributing_help_menu_item():
         reverse("llms_txt"),
         icon_name="doc-empty",
         order=202,
-    )
-
-
-@hooks.register("register_help_menu_item")
-def register_llms_full_txt_help_menu_item():
-    return MenuItem(
-        "llms-full.txt",
-        reverse("llms_full_txt"),
-        icon_name="doc-full",
-        order=203,
     )
 
 

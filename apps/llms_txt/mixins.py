@@ -6,7 +6,7 @@ from wagtail.contrib.routable_page.models import RoutablePageMixin, route
 from wagtail.models import Site
 
 from .negotiation import MARKDOWN_CONTENT_TYPE
-from .pages import get_llms_url, get_pages, get_root_page
+from .pages import get_index_pages, get_llms_txt_url
 
 
 def estimate_tokens(content):
@@ -43,7 +43,7 @@ class MarkdownRouteMixin(RoutablePageMixin):
         return super().get_cached_paths() + ["/markdown/"]
 
     def get_llms_txt_url(self):
-        return get_llms_url("llms_txt", self.locale.language_code, localized=True)
+        return get_llms_txt_url(self.locale.language_code)
 
     def to_markdown(self, request=None, frontmatter=False):
         """
@@ -59,7 +59,6 @@ class MarkdownRouteMixin(RoutablePageMixin):
         context = {
             "page": self,
             "frontmatter": frontmatter,
-            "llms_txt_url": self.get_llms_txt_url(),
         }
         return template.render(context, request)
 
@@ -90,7 +89,6 @@ class MarkdownRouteMixin(RoutablePageMixin):
             "request": request,
             "frontmatter": True,
             "body": body,
-            "llms_txt_url": self.get_llms_txt_url(),
             "sitemap_pages": self.get_sitemap_pages(request),
         }
         return template.render(context, request)
@@ -103,23 +101,18 @@ class MarkdownRouteMixin(RoutablePageMixin):
         discover the rest of the site without fetching llms.txt first.
         """
         site = Site.find_for_request(request)
-        root_page = get_root_page(site, localized=True)
-        if (
-            root_page is None
-            or not root_page.live
-            or root_page.get_full_url(request) is None
-        ):
+        if site is None:
             return []
-        return [
-            page
-            for page in get_pages(root_page, request, defer_streamfields=False)
-            if page.pk != self.pk
-        ]
+        pages = get_index_pages(site, request, self.locale.language_code)
+        return [page for page in pages if page.pk != self.pk]
 
     def markdown_response(self, request):
         content = self.to_markdown_from_html(request)
         response = HttpResponse(content, content_type=MARKDOWN_CONTENT_TYPE)
         response["x-markdown-tokens"] = estimate_tokens(content)
+        canonical_url = self.full_url
+        if canonical_url:
+            response["Link"] = f'<{canonical_url}>; rel="canonical"'
         return response
 
     @route(r"^markdown/$", name="markdown")

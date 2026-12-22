@@ -39,10 +39,6 @@ class TestMarkdownRouteMixin(TestCase):
         self.assertIn(f'title: "{self.content_page.title}"', content)
 
     def test_to_markdown_omits_frontmatter_by_default(self):
-        """
-        llms-full.txt concatenates every page, so the embedded form must not
-        carry its own `---` block.
-        """
         markdown = self.content_page.to_markdown()
         self.assertFalse(markdown.startswith("---"))
         self.assertNotIn("lang:", markdown)
@@ -63,10 +59,7 @@ class TestMarkdownRouteMixin(TestCase):
         )
 
     def test_to_markdown_index_url_without_request(self):
-        """
-        Callers that render pages without a request (llms-full.txt, the MCP
-        server) must still link to the full llms.txt URL, not a bare path.
-        """
+        """Request-less renderers use an absolute index URL."""
         markdown = self.content_page.to_markdown(frontmatter=True)
         site = Site.objects.get(is_default_site=True)
         self.assertIn(
@@ -87,12 +80,6 @@ class TestMarkdownRouteMixin(TestCase):
             content.index("> Documentation Index"), content.index("Page URL:")
         )
         self.assertLess(content.index("Page URL:"), content.index("\n# "))
-
-    def test_llms_full_txt_omits_documentation_index(self):
-        """The index callout would be wrong in llms-full.txt: llms.txt already
-        contains it, referenced as the table of contents."""
-        response = self.client.get("/llms-full.txt")
-        self.assertNotIn(b"> Documentation Index", response.content)
 
 
 class TestMarkdownFrontendCachePurging(TestCase):
@@ -151,6 +138,25 @@ class TestMarkdownNegotiation(TestCase):
     def test_markdown_response_includes_token_estimate(self):
         response = self.get("text/markdown")
         self.assertGreater(int(response["x-markdown-tokens"]), 0)
+
+    def test_both_markdown_routes_link_to_the_html_canonical(self):
+        home = self.content_page.get_parent().specific
+        translation = home.copy_for_translation(LocaleFactory(language_code="fr"))
+        translation.save_revision().publish()
+        page = self.content_page.copy_for_translation(translation.locale)
+        page.slug = "guide-traduit"
+        page.save_revision().publish()
+        page.refresh_from_db()
+
+        html = self.get("text/html", path=page.url)
+        self.assertContains(html, f'<link rel="canonical" href="{page.full_url}">')
+        for path in (page.url, f"{page.url}markdown/"):
+            with self.subTest(path=path):
+                response = self.get("text/markdown", path=f"{path}?source=test")
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(
+                    response["Link"], f'<{page.full_url}>; rel="canonical"'
+                )
 
     def test_negotiated_markdown_is_not_shared_cacheable(self):
         response = self.get("text/markdown")
@@ -276,26 +282,6 @@ class TestMarkdownFromHtml(TestCase):
         self.assertIn("Warning", markdown)
         self.assertIn("Save first.", markdown)
 
-    def test_localized_pages_use_localized_llms_links(self):
-        root_url = Site.objects.get(is_default_site=True).root_url
-        for language_code in ("fr", "ar"):
-            with self.subTest(language_code=language_code):
-                home = self.home_page.copy_for_translation(
-                    LocaleFactory(language_code=language_code)
-                )
-                home.save_revision().publish()
-                section = self.section.copy_for_translation(home.locale)
-                section.save_revision().publish()
-                child = self.child.copy_for_translation(home.locale)
-                child.save_revision().publish()
-
-                markdown = self.get_markdown(section)
-
-                self.assertIn(f"{root_url}/{language_code}/llms.txt", markdown)
-                self.assertIn(f"Page URL: {section.full_url}", markdown)
-                self.assertIn(self.page_link(child), markdown)
-                self.assertNotIn(self.page_link(self.child), markdown)
-
     def test_keeps_the_header(self):
         markdown = self.get_markdown(self.section)
         self.assertTrue(markdown.startswith("---\n"))
@@ -318,7 +304,7 @@ class TestMarkdownFromHtml(TestCase):
         self.assertNotIn(f"Manage images]({self.menu_page.full_url})", markdown)
 
     def test_to_markdown_is_unchanged(self):
-        """llms-full.txt and the MCP server keep using the page's content only."""
+        """The basic Markdown rendering contains only the page content."""
         markdown = self.section.to_markdown()
         self.assertNotIn("In this section", markdown)
         self.assertNotIn("llms.txt", markdown)
@@ -375,6 +361,22 @@ class TestMarkdownFromHtml(TestCase):
             and self.page_link(self.section) not in line
         ]
         self.assertEqual(self.sitemap_lines(markdown), expected)
+
+    def test_translated_page_links_to_its_documentation_index(self):
+        home = self.home_page.copy_for_translation(LocaleFactory(language_code="fr"))
+        home.save_revision().publish()
+        section = self.section.copy_for_translation(home.locale)
+        section.save_revision().publish()
+        child = self.child.copy_for_translation(home.locale)
+        child.save_revision().publish()
+
+        markdown = self.get_markdown(section)
+        root_url = Site.objects.get(is_default_site=True).root_url
+
+        self.assertIn(f"{root_url}/fr/llms.txt", markdown)
+        self.assertIn(self.page_link(child), markdown)
+        self.assertNotIn(self.page_link(self.child), markdown)
+        self.assertContains(self.client.get(section.url), 'href="/fr/llms.txt"')
 
     def test_homepage_sitemap_lists_every_page_but_itself(self):
         markdown = self.get_markdown(self.home_page)

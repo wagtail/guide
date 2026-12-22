@@ -1,0 +1,72 @@
+name: Accessibility issue
+description: Report a barrier that prevents you from using the guide website, or contributing to this repository.
+labels: [accessibility]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an accessibility barrier. Describe the problem in your own words – screenshots and recordings are optional.
+  - type: textarea
+    id: barrier
+    attributes:
+      label: What were you trying to do, and what happened instead?
+      description: Describe the barrier in your own words – the task you wanted to complete, what you expected, and what actually happened.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Where did you encounter the barrier?
+      description: A link to the affected page of the guide website, or the file or discussion in this repository.
+      placeholder: https://guide.wagtail.org/en/…
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome
+        - Edge
+        - Firefox
+        - Safari
+        - Other
+        - Not sure
+    validations:
+      required: false
+  - type: dropdown
+    id: assistive-technology
+    attributes:
+      label: Assistive technology
+      description: Optional – if you used assistive technology, let us know so we can test with the same setup.
+      options:
+        - None
+        - NVDA
+        - VoiceOver on macOS
+        - VoiceOver on iOS
+        - TalkBack on Android
+        - Screen magnification
+        - Voice control or dictation
+        - Windows contrast themes
+        - Other
+        - Not sure
+    validations:
+      required: false
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Optional – the steps you took, so we can reproduce the problem.
+      placeholder: |-
+        1. Go to …
+        2. Press …
+        3. Observe …
+    validations:
+      required: false
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or recordings
+      description: Optional – attach anything that shows the barrier. A clear description is enough on its own.
+    validations:
+      required: false

@@ -1,5 +1,5 @@
-{%- set current_site = wagtail_site() -%}
-{%- set root_url = current_site.root_url -%}
+{%- set root_url = site.root_url -%}
+{%- set root_page = pages[0] -%}
 
 # {{ root_page.title }}
 
@@ -28,8 +28,7 @@ Features and available options can vary between Wagtail sites because sites may 
 
 1. Find relevant pages in the table of contents below.
 2. Fetch the Markdown version of each page from the linked URL.
-3. For broad questions that span many topics, fetch llms-full.txt (listed under Optional), which contains every page in one file.
-4. When citing a page, use the `Page URL` given at the top of its Markdown.
+3. When citing a page, use the `Page URL` given at the top of its Markdown.
 
 ## Table of Contents
 
@@ -37,7 +36,6 @@ Features and available options can vary between Wagtail sites because sites may 
 
 ## Optional
 
-- [llms-full.txt]({{ root_url }}{{ llms_full_url }}): Every page of this guide in one file.
 - [{{ skill_name }}]({{ root_url }}{{ url('agent_skill') }}): Agent skill for answering Wagtail CMS user questions with this guide. Load it into any agent that supports Agent Skills.
 - [Agent skills index]({{ root_url }}{{ url('agent_skills_index') }}): Agent Skills discovery index for this site.
 - [MCP server]({{ root_url }}{{ url('mcp') }}): Public Model Context Protocol server, with no authentication, to search and read this guide. Add it to MCP clients as a remote Streamable HTTP server. Its [server card]({{ root_url }}{{ url('mcp_server_card') }}) describes it for clients that discover servers.

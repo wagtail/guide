@@ -33,10 +33,10 @@ class TestHeadLinks(TestCase):
         self.assertEqual(response.status_code, HTTPStatus.OK)
         self.assertEqual(response["Content-Type"], "application/json")
 
-    def test_ai_catalog_lists_llms_txt_files(self):
+    def test_ai_catalog_lists_llms_txt(self):
         urls = {entry["url"] for entry in self.get_ai_catalog_entries()}
         self.assertIn("https://guide.wagtail.org/llms.txt", urls)
-        self.assertIn("https://guide.wagtail.org/llms-full.txt", urls)
+        self.assertNotIn("https://guide.wagtail.org/llms-full.txt", urls)
 
     def test_ai_catalog_lists_the_openapi_description(self):
         openapi = [
@@ -50,6 +50,17 @@ class TestHeadLinks(TestCase):
             "https://guide.wagtail.org/api/v3-preview/openapi.json",
         )
         self.assertEqual(openapi[0]["auth"]["status"], "none")
+
+    def test_ai_catalog_describes_the_mcp_server(self):
+        mcp = next(
+            entry
+            for entry in self.get_ai_catalog_entries()
+            if entry["identifier"] == "urn:air:guide.wagtail.org:mcp:wagtail-guide"
+        )
+        self.assertEqual(
+            mcp["description"],
+            "Search and read the Wagtail user guide, for people using the Wagtail CMS.",
+        )
 
     def get_ai_catalog_entries(self):
         response = self.client.get("/.well-known/ai-catalog.json")

@@ -131,3 +131,10 @@ msgstr "Engar síður fundust"
 
 msgid "Home"
 msgstr "Heim"
+
+msgid "Thanks for your feedback!"
+msgstr "Takk fyrir að gefa þitt álit!"
+
+#, python-format
+msgid "Search results (%(count)s)"
+msgstr "Leitarniðurstöður (%(count)s)"
