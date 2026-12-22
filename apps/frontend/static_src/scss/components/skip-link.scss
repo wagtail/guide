@@ -1,3 +1,5 @@
+@use '../variables' as *;
+
 .skip-link {
   position: absolute;
   z-index: 4;
@@ -5,7 +7,7 @@
   inset-inline-start: 0;
 
   &__link {
-    @include fs(xxs);
+    font-size: var(--font-size-xxs);
     display: block;
     position: absolute;
     top: -200px;
