@@ -72,7 +72,7 @@ class PageSerializer(serializers.ModelSerializer):
     def get_full_url(self, page):
         # With the request, Wagtail looks up the site root paths once for all
         # results, rather than once per result.
-        return page.get_full_url(self.context["request"])
+        return page.get_full_url(self.context.get("request"))
 
     def get_parent_section(self, page):
         if page.depth > SECTION_DEPTH:
