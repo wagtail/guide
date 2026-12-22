@@ -120,6 +120,8 @@ Use the keyboard only for the scenarios that happen on the site, to check focus 
 5. Go to the dashboard and “Request changes” on the newly-submitted page.
 6. Go to the page editing UI and cancel the workflow.
 
+Sign in as a CMS superuser and open **Reports → Internal links**. Search for a published page by title, check its linking page count, and select the count to open that page’s Wagtail **Usage** view.
+
 ### Cache invalidation
 
 1. In the CMS, change the title of a page that shows in the header menu, and publish it.

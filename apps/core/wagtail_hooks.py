@@ -1,7 +1,7 @@
 import wagtail.admin.rich_text.editors.draftail.features as draftail_features
-from django.urls import reverse
+from django.urls import path, reverse
 from wagtail import hooks
-from wagtail.admin.menu import MenuItem
+from wagtail.admin.menu import AdminOnlyMenuItem, MenuItem
 from wagtail.admin.rich_text.converters.html_to_contentstate import (
     InlineStyleElementHandler,
 )
@@ -12,6 +12,7 @@ from wagtail.snippets.views.snippets import SnippetViewSet
 from wagtail_ai.panels import AIDescriptionFieldPanel
 
 from apps.core.models.feedback import Feedback
+from apps.core.reports import InternalLinksReportView
 
 STYLE_GUIDE_URL = (
     "https://github.com/wagtail/guide/blob/main/docs/content/style-guide.md"
@@ -30,6 +31,32 @@ class FeedbackViewSet(SnippetViewSet):
 
 
 register_snippet(FeedbackViewSet)
+
+
+@hooks.register("register_reports_menu_item")
+def register_internal_links_report_menu_item():
+    return AdminOnlyMenuItem(
+        InternalLinksReportView.page_title,
+        reverse(InternalLinksReportView.index_url_name),
+        icon_name=InternalLinksReportView.header_icon,
+        order=700,
+    )
+
+
+@hooks.register("register_admin_urls")
+def register_internal_links_report_urls():
+    return [
+        path(
+            "reports/internal-links/",
+            InternalLinksReportView.as_view(),
+            name=InternalLinksReportView.index_url_name,
+        ),
+        path(
+            "reports/internal-links/results/",
+            InternalLinksReportView.as_view(results_only=True),
+            name=InternalLinksReportView.index_results_url_name,
+        ),
+    ]
 
 
 class CMSResourcesPanel(Component):
