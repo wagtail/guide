@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from django.db import connection
 from django.test import TestCase
 from django.test.utils import CaptureQueriesContext
@@ -44,12 +46,32 @@ class TestSearchJson(TestCase):
             ],
         )
 
-    def test_full_url(self):
-        page = ContentPageFactory(parent=self.section, title="Zebra page")
+    def test_missing_section_falls_back_to_home(self):
+        page = ContentPageFactory(
+            parent=self.section,
+            title="Zebra page",
+            search_description="About zebras",
+        )
 
-        results = self.search("zebra")
+        with (
+            patch("apps.search.views.get_section_titles", return_value={}),
+            patch("apps.search.views._", return_value="Translated Home") as translate,
+        ):
+            results = self.search("zebra")
 
-        self.assertEqual([result["full_url"] for result in results], [page.full_url])
+        self.assertEqual(
+            results,
+            [
+                {
+                    "id": page.pk,
+                    "title": page.title,
+                    "search_description": page.search_description,
+                    "full_url": page.full_url,
+                    "parent_section": "Translated Home",
+                }
+            ],
+        )
+        translate.assert_called_once_with("Home")
 
     def test_results_do_not_add_queries(self):
         ContentPageFactory(parent=self.section, title="Zebra 0")
@@ -57,8 +79,8 @@ class TestSearchJson(TestCase):
         expected = self.get_query_count("zebra")
 
         other_section = ContentPageFactory(parent=self.home, title="Other")
-        for i in range(1, 5):
+        for i in range(1, 20):
             ContentPageFactory(parent=other_section, title=f"Zebra {i}")
 
-        self.assertEqual(len(self.search("zebra")), 5)
+        self.assertEqual(len(self.search("zebra")), 20)
         self.assertEqual(self.get_query_count("zebra"), expected)

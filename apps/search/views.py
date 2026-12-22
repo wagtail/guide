@@ -76,9 +76,10 @@ class PageSerializer(serializers.ModelSerializer):
 
     def get_parent_section(self, page):
         if page.depth > SECTION_DEPTH:
-            return self.context["section_titles"][get_section_path(page)]
-        else:
-            return _("Home")
+            section_title = self.context["section_titles"].get(get_section_path(page))
+            if section_title is not None:
+                return section_title
+        return _("Home")
 
 
 @api_view(["GET"])
