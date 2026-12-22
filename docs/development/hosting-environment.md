@@ -133,6 +133,12 @@ pg_restore --clean --no-acl --if-exists --no-owner --host db.guide.orb.local --u
 
 Adapt the hostname. `heroku_ext` must exist before restoring. Remote restores: not done, undocumented.
 
+If your local PostgreSQL tools are older than the backup, use the PostgreSQL 18 tools in the Compose container. After recreating the database and schema as above, run this from the host:
+
+```sh
+docker compose exec -T db pg_restore --clean --no-acl --if-exists --no-owner -d guide < database_dumps/YYYYMMDD-wagtail-guide-production.dump
+```
+
 ## File storage
 
 AWS S3 via `django-storages` (`S3Boto3Storage`), `boto3` env credentials. Settings in `settings/base.py`:

@@ -90,6 +90,30 @@ uv run wt api_tokens create --user=<username> --name=<token name>
 
 Code changes are picked up automatically. Only rebuild the image when dependencies change, with `docker compose build`.
 
+### Moving local data from PostgreSQL 17 to 18
+
+Docker Compose starts PostgreSQL 18 with a new `pgdata18` volume. If you only need sample data, follow the setup steps above. The old `pgdata` volume stays intact.
+
+To keep your local data, run these commands **with the PostgreSQL 17 Compose file** before updating your checkout. If you’ve already updated, switch back to the previous revision for this step.
+
+```sh
+docker compose stop web
+docker compose up -d --wait db
+mkdir -p database_dumps
+docker compose exec -T db pg_dump -Fc guide > database_dumps/guide-17.dump
+docker compose down
+```
+
+After updating your checkout, restore into the empty PostgreSQL 18 database before running migrations or building fixtures. Use the same Compose project name throughout.
+
+```sh
+docker compose up -d --wait db
+docker compose exec -T db pg_restore --exit-on-error -d guide < database_dumps/guide-17.dump
+docker compose run --rm web uv run python manage.py migrate
+```
+
+Start the site with `docker compose up` and check your content. Skip `just buildfixtures`, which would replace the restored pages.
+
 ## Production data
 
 To work with a copy of the production database, see [Database management](hosting-environment.md#database).
