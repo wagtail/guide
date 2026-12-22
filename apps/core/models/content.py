@@ -17,6 +17,7 @@ from wagtail.search import index
 from wagtail_ai.panels import AITitleFieldPanel
 
 from apps.core.models.feedback import Feedback
+from apps.core.page_queries import public_pages_for_request
 from apps.llms_txt.mixins import MarkdownRouteMixin
 
 from ..blocks import CONTENT_BLOCKS
@@ -75,6 +76,13 @@ def create_table_of_contents(body):
     return toc
 
 
+def first_page_link(pages, request):
+    for page in pages.iterator(chunk_size=16):
+        if url := page.get_url(request=request):
+            return page, url
+    return None, None
+
+
 class ContentPage(MarkdownRouteMixin, Page):
     show_in_menus_default = True
     subpage_types = ["core.ContentPage"]
@@ -100,10 +108,12 @@ class ContentPage(MarkdownRouteMixin, Page):
         context = super().get_context(request, *args, **kwargs)
 
         if self.live and self.show_in_menus:
-            pages = Page.objects.live().public().in_menu()
-            context.update(
-                previous=pages.filter(path__lt=self.path).last(),
-                next=pages.filter(path__gt=self.path).first(),
+            pages = public_pages_for_request(request).in_menu()
+            context["previous"], context["previous_url"] = first_page_link(
+                pages.filter(path__lt=self.path).order_by("-path"), request
+            )
+            context["next"], context["next_url"] = first_page_link(
+                pages.filter(path__gt=self.path).order_by("path"), request
             )
 
         return context

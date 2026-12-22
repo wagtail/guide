@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static wagtailcore_tags i18n %}
+{% load i18n %}
 
 {% block title %}{% trans 'Search' %}{% endblock %}
 
@@ -16,9 +16,9 @@
 
 {% if search_results %}
 <ul>
-    {% for result in search_results %}
+    {% for result, url in search_results %}
     <li>
-        <h4 dir="auto"><a href="{% pageurl result %}">{{ result }}</a></h4>
+        <h4 dir="auto"><a href="{{ url }}">{{ result }}</a></h4>
         {% if result.search_description %}
         <div dir="auto">{{ result.search_description }}</div>
         {% endif %}

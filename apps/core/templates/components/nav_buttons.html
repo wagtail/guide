@@ -1,16 +1,14 @@
-{% load wagtailcore_tags core_tags manifest %}
-
 <nav class="nav-buttons">
-    {% if previous %}
-        <a href="{% pageurl previous %}" class="nav-buttons__link" rel="prev">
+    {% if previous_url %}
+        <a href="{{ previous_url }}" class="nav-buttons__link" rel="prev">
             {% include "core/svg/arrow.svg" %}
             <div class="nav-buttons__label" dir="auto">
                 {{ previous }}
             </div>
         </a>
     {% endif %}
-    {% if next %}
-        <a href="{% pageurl next %}" class="nav-buttons__link" rel="next">
+    {% if next_url %}
+        <a href="{{ next_url }}" class="nav-buttons__link" rel="next">
             <div class="nav-buttons__label" dir="auto">
                 {{ next }}
             </div>
