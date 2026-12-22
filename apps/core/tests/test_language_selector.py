@@ -1,3 +1,4 @@
+from bs4 import BeautifulSoup
 from django.core.cache import cache
 from django.core.cache.utils import make_template_fragment_key
 from django.db import connection
@@ -5,12 +6,15 @@ from django.template import Context, Template
 from django.test import TestCase
 from django.test.utils import CaptureQueriesContext
 from django.utils import translation as translation_utils
+from wagtail.models import Page
 
 from apps.core.factories import ContentPageFactory, HomePageFactory, LocaleFactory
 
 
 def language_selector_cache_key(page, language_code="en"):
-    return make_template_fragment_key("language_selector", [language_code, page.pk])
+    return make_template_fragment_key(
+        "page_language_selector_v2", [language_code, page.pk]
+    )
 
 
 class TestLanguageSelector(TestCase):
@@ -65,6 +69,31 @@ class TestLanguageSelector(TestCase):
         ]
         self.assertEqual(len(joined_queries), 1)
 
+    def test_translation_without_url_is_omitted_from_both_selectors(self):
+        nl_page = self.add_translation("nl")
+        ar_page = self.add_translation("ar")
+
+        # Move the live translation out from under the site root so it
+        # resolves to no URL, while staying live.
+        ar_page.move(Page.get_first_root_node(), pos="last-child")
+        ar_page.refresh_from_db()
+        self.assertIsNone(ar_page.url)
+        self.assertTrue(ar_page.live)
+
+        response = self.client.get(self.page.url)
+        self.assertEqual(response.status_code, 200)
+        soup = BeautifulSoup(response.content, "html.parser")
+
+        for menu_id in ("language-options", "language-options-mobile"):
+            with self.subTest(menu_id=menu_id):
+                self.assertEqual(len(soup.select(f"#{menu_id}")), 1)
+                self.assertEqual(len(soup.select(f'[popovertarget="{menu_id}"]')), 1)
+                links = soup.select(f"#{menu_id} a")
+                self.assertEqual(
+                    [(link["hreflang"], link["href"]) for link in links],
+                    [("nl", nl_page.url)],
+                )
+
     def test_without_page_renders_no_dropdown(self):
         result = self.render_selector()
 
@@ -95,6 +124,17 @@ class TestLanguageSelectorCache(TestCase):
         response = self.client.get(self.url)
 
         self.assertContains(response, "cached selector")
+
+    def test_pre_deploy_selector_fragment_is_ignored(self):
+        old_key = make_template_fragment_key(
+            "page_language_selector", ["en", self.page.pk]
+        )
+        cache.set(old_key, "stale language selector", 86400)
+
+        response = self.client.get(self.url)
+
+        self.assertNotContains(response, "stale language selector")
+        self.assertIsNotNone(cache.get(self.cache_key))
 
     def test_cached_requests_make_fewer_queries(self):
         self.client.get(self.url)

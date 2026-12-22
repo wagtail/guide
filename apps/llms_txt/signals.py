@@ -1,8 +1,8 @@
 """Invalidate the llms.txt server-side cache when page content changes.
 
-The llms.txt views cache their rendered output (see apps.llms_txt.views).
+The llms.txt view caches the rendered index (see apps.llms_txt.views).
 That output depends on the live page tree: which pages exist, their URLs, and
-their content. Those only change through publishing, unpublishing, slug
+their index metadata. Those only change through publishing, unpublishing, slug
 changes, moves, or deletions.
 """
 

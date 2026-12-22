@@ -2,65 +2,73 @@
 
 We welcome all support for this User Guide, whether on bug reports, code, design, reviews, tests, documentation, translations or just feature requests.
 
-For details on how to run this project locally, please read the [contributing section in the README](https://github.com/wagtail/guide#contributing).
+We use [GitHub Discussions](https://github.com/wagtail/guide/discussions) to coordinate content improvements, with feature requests and bug reports for the site in the [issue tracker](https://github.com/wagtail/guide/issues). You can also reach us on the #editor-guide channel of the [Wagtail Slack workspace](https://github.com/wagtail/wagtail/wiki/Slack). Everyone taking part is expected to follow Wagtail’s [code of conduct](https://github.com/wagtail/.github/blob/main/CODE_OF_CONDUCT.md).
+
+## Where to start
+
+| To                                         | Start with                                                   |
+| ------------------------------------------ | ------------------------------------------------------------ |
+| Report a problem or suggest an improvement | The [issue tracker](https://github.com/wagtail/guide/issues) |
+| Write or edit the guide’s pages            | [Content contributions](#content-contributions)              |
+| Translate the guide                        | [Translations](docs/content/translations.md)                 |
+| Update the guide for a Wagtail release     | [Wagtail release updates](docs/content/wagtail-releases.md)  |
+| Work on the website’s code                 | [Code contributions](#code-contributions)                    |
+| Review a pull request                      | [Reviewing pull requests](#reviewing-pull-requests)          |
+| Improve this documentation                 | [Documentation contributions](#documentation-contributions)  |
+
+All of our contributor documentation is listed in the [documentation index](docs/README.md).
 
 ## Content contributions
 
-All of the User Guide pages are maintained in Wagtail. We use [GitHub Discussions](https://github.com/wagtail/guide/discussions) to coordinate content improvements, with features requests and bug reports for the site in the [issue tracker](https://github.com/wagtail/guide/issues).
-
-### Writing content
+All of the User Guide pages are maintained in Wagtail, on the guide website itself. They aren’t in this repository.
 
 If you want to help with content, reach out to us in [GitHub Discussions](https://github.com/wagtail/guide/discussions) or on the #editor-guide channel of the [Wagtail Slack workspace](https://github.com/wagtail/wagtail/wiki/Slack). We will then create an account for you in Wagtail, making sure you have access to the right parts of the content.
 
-### Translations
+Before writing or reviewing a page, read our [documentation style guide](docs/content/style-guide.md). It includes [examples of what readers appreciate](docs/content/style-guide.md#what-readers-appreciate). The style guide is also linked from the CMS dashboard and “Help” menu.
 
-We want the guide to ultimately be available in as many languages as Wagtail itself. If you want to help with translations, start a thread in [GitHub Discussions](https://github.com/wagtail/guide/discussions) or join the #editor-guide channel of the [Wagtail Slack workspace](https://github.com/wagtail/wagtail/wiki/Slack). We will then create an account for you in Wagtail, making sure you have access to the right parts of the content.
+Translations work the same way, with a team for each language. See [Translations](docs/content/translations.md).
 
-#### How to translate
+## Code contributions
 
-We set up a separate translation team for each language, with their own Group able to submit changes to all pages and images in their locale. Translation teams reflect the changes in the “latest” version of the documentation, with legacy versions only being accessible to admin users.
+The website is a Wagtail project. If you’re a Python or Django developer, fork the repository and join us:
 
-For example, the _Translators: Icelandic (latest)_ group has access to:
+1. Set up the project with the [development setup](docs/development/setup.md) instructions.
+2. Get to know the code with the [architecture](docs/development/architecture.md) overview, and what we aim for with the [design goals](docs/design-goals.md).
+3. Test your changes, and run `just format`, `just lint` and `just test`. See [Testing and QA](docs/development/testing.md).
+4. Update the [documentation](#documentation-contributions) that describes what you changed.
+5. Open a pull request on a single topic, with a title that says what it fixes or adds. In the description, explain why the change is needed, what you tested, and how AI tools were involved, if they were.
 
-- Translation: Can submit translations
-- Can access Wagtail admin: Yes
-- Pages: Notendahandbók Wagtail (latest homepage): Add, Edit, Lock, Unlock
-- Images: "Icelandic (latest)": Add, Edit, Choose
+Write commit messages as a single line: a short, sentence case, imperative summary, like “Fix language selector links on the 404 page”.
 
-When working on changes to the "latest" source content in English, make sure to avoid unnecessarily removing and adding StreamField blocks, so block references are stable between revisions.
+You’ll find answers to many common new contributor questions in Wagtail’s [contributing guidelines](https://docs.wagtail.org/en/stable/contributing/index.html).
 
-#### RTL support
+### Interface translations
 
-The guide supports right-to-left languages, like Arabic and Hebrew. All layout and styling changes must work correctly in both LTR and RTL.
+Make all visitor-facing interface text translatable, including accessible names.
 
-If you're unsure whether something should mirror or stay fixed, start a thread in [GitHub Discussions](https://github.com/wagtail/guide/discussions) or the #editor-guide channel of the [Wagtail Slack workspace](https://github.com/wagtail/wagtail/wiki/Slack).
+- Use `{% trans %}` or `{% blocktrans %}` in Django templates and Django’s `gettext` or `gettext_lazy` in Python.
+- When JavaScript or TypeScript needs an interface string, prefer rendering the translation in a Django template and reading it from the page.
+- Run `just translations` after adding or changing interface text. Review the changes in `locale/` and revert unrelated changes such as timestamp-only updates. Commit the updated `.po` catalogs with their compiled `.mo` files.
+- [Yesglot](https://yesglot.com/) can draft translations. Add the target language’s `django.po` to `yesglot.toml` and review the generated translations before merging.
+- Verify the result in at least one enabled language that has a translation for the string.
 
-### Versioning
+## Reviewing pull requests
 
-Our default "latest" version of the guide corresponds to Wagtail’s release currently in development. When Wagtail has a new release, we create a copy of the guide’s "latest" content for that release. Here are the preliminary steps to do this:
+Try the change on its review app, or locally for pull requests from forks, and run the [QA scenarios](docs/development/testing.md#what-to-test) for the parts of the site it touches. While reading the code, check that:
 
-1. Add the new version in the CMS in [Locales](https://guide.wagtail.org/admin/locales/).
-2. Add the new version in the CMS in [Collections](https://guide.wagtail.org/admin/collections/) – with a parent collection matching the version number, and then a child collection for any language with translated images (currently English only).
+- New behavior is covered by tests.
+- It works with a keyboard, in both themes, and in right-to-left languages.
+- New interface text is translatable and defined in Django templates where possible. See [Language support](docs/design-goals.md#language-support).
+- Model changes come with migrations that are safe on production data.
+- Changes to the header, language selector or the `llms.txt` index have a [cache invalidation](docs/development/architecture.md#caching) signal.
+- The documentation is up to date.
 
-We then review and update the website’s content in the "Latest" version to match the current capabilities of Wagtail, before proceeding to make a copy of all content for the new release.
+Merging to `main` deploys to production, so check the change on [guide.wagtail.org](https://guide.wagtail.org/) afterwards. See [Hosting environment](docs/development/hosting-environment.md#deployment) for deployments and rollbacks.
 
-#### Page content
+## Documentation contributions
 
-Then for every locale:
+Contributor documentation is in the [`docs`](docs/README.md) folder, organized by role. Update it in the same pull request as the change it describes. To add a document, see [Adding documentation](docs/README.md#adding-documentation).
 
-1. Translate the "latest" homepage of the site (without child pages) to the new locale.
-2. Translate all child pages of the "latest" homepage (with child pages) to the new locale.
-3. For all pages of the new locale, manually publish changes for published pages only (page by page).
-4. Make sure to re-order the pages of the new locale so they show in the correct order in the site’s sidebar.
+## Security
 
-#### Images
-
-First, use the "docs-screenshot" suite of [wagtail-tooling](https://github.com/thibaudcolas/wagtail-tooling) to take new screenshots of the CMS with the [bakerydemo](https://github.com/wagtail/bakerydemo) project as the target. Screenshots all use standardized sizes, and a uniform style for highlights on the screen.
-
-Then, upload the new images in the CMS:
-
-1. Bulk-move all images in the "English (latest)" collection to the new collection.
-2. Create a new copy of every image in the new collection, assigning it to the "English (latest)" collection
-3. Go through all "latest" pages of the site and update them to use the new copies of the images
-4. For all pages of the "latest" locale, manually sync translations (without publishing).
-5. For all "latest" locales, go through the pages and publish the ones that have no translations missing, so they use the latest images.
+Please don’t report security issues in public. See our [security policy](SECURITY.md).

@@ -1,6 +1,11 @@
-from django.http import HttpResponseNotFound, JsonResponse
+import re
+
+from django.http import Http404, HttpResponseNotFound, JsonResponse
+from django.shortcuts import redirect
 from django.template import loader
 from django.urls import reverse
+from django.utils.translation import override
+from django.views.decorators.http import require_safe
 from wagtail.models import Site
 
 from apps.llms_txt.negotiation import (
@@ -19,6 +24,47 @@ OPENAPI_CONTENT_TYPE = "application/vnd.oai.openapi+json;version=3.1"
 # MCP has no machine-readable service description in this catalog, so the MCP
 # entry only links to the guide page documenting it.
 MCP_DOCS_URL = "https://guide.wagtail.org/en/about/documentation-formats/"
+RELEASE_SLUG_PATTERN = re.compile(r"new-in-wagtail-([0-9]+)-([0-9]+)")
+
+
+@require_safe
+def latest_release(request):
+    site = Site.find_for_request(request)
+    if site is None:
+        raise Http404
+
+    with override("en"):
+        releases = (
+            site.root_page.localized.get_children()
+            .live()
+            .public()
+            .filter(slug="releases", locale__language_code="en")
+            .first()
+        )
+        if releases is None:
+            raise Http404
+
+    release_pages = (
+        releases.get_children()
+        .live()
+        .public()
+        .filter(locale_id=releases.locale_id, slug__startswith="new-in-wagtail-")
+        .only("slug", "url_path")
+    )
+    latest_page = releases
+    latest_version = (-1, -1)
+    for page in release_pages:
+        if match := RELEASE_SLUG_PATTERN.fullmatch(page.slug):
+            version = tuple(map(int, match.groups()))
+            if version > latest_version:
+                latest_page = page
+                latest_version = version
+
+    target = latest_page.get_url(request=request)
+    if target is None:
+        raise Http404
+    query = request.META.get("QUERY_STRING")
+    return redirect(f"{target}?{query}" if query else target)
 
 
 def api_catalog(request):

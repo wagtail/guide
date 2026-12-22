@@ -11,11 +11,10 @@ custom_prompt = "This is the Wagtail CMS \"guide\" onboarding/training site. Pre
 [source_language]
 tag = "en"
 
-
 [[target_language]]
 tag = "fr"
 path = "locale/fr/LC_MESSAGES/django.po"
 
 [[target_language]]
-tag = "fr"
-path = "locale/fr/LC_MESSAGES/djangojs.po"
+tag = "ar"
+path = "locale/ar/LC_MESSAGES/django.po"

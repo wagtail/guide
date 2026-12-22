@@ -2,7 +2,7 @@
 
 Two fragments are cached via {% wagtailcache %} (see base.html):
 
-- The header is cached per language. Its content depends on the live page
+- The navigation links are cached per language. Its content depends on the live page
   tree: which pages are in the menu, their URLs, and their titles. Those only
   change through publishing, unpublishing, slug changes, moves, or deletions,
   and any of those can affect any language, so all languages are invalidated
@@ -27,13 +27,13 @@ from wagtail.signals import (
     post_page_move,
 )
 
-HEADER_CACHE_FRAGMENT = "header"
-LANGUAGE_SELECTOR_CACHE_FRAGMENT = "language_selector"
+NAVIGATION_CACHE_FRAGMENT = "navigation"
+LANGUAGE_SELECTOR_CACHE_FRAGMENT = "page_language_selector_v2"
 
 
-def invalidate_header_cache():
+def invalidate_navigation_cache():
     for language_code, _name in settings.WAGTAIL_CONTENT_LANGUAGES:
-        key = make_template_fragment_key(HEADER_CACHE_FRAGMENT, [language_code])
+        key = make_template_fragment_key(NAVIGATION_CACHE_FRAGMENT, [language_code])
         cache.delete(key)
 
 
@@ -80,17 +80,17 @@ def invalidate_language_selector_for_subtree(page):
 
 
 def invalidate_caches_for_page_change(sender, instance, **kwargs):
-    invalidate_header_cache()
+    invalidate_navigation_cache()
     invalidate_language_selector_for_page(instance)
 
 
 def invalidate_caches_for_url_change(sender, instance, **kwargs):
-    invalidate_header_cache()
+    invalidate_navigation_cache()
     invalidate_language_selector_for_subtree(instance)
 
 
-def invalidate_header_cache_for_signal(sender, **kwargs):
-    invalidate_header_cache()
+def invalidate_navigation_cache_for_signal(sender, **kwargs):
+    invalidate_navigation_cache()
 
 
 def register_signals():
@@ -101,4 +101,4 @@ def register_signals():
     pre_delete.connect(invalidate_caches_for_page_change, sender=Page)
     page_slug_changed.connect(invalidate_caches_for_url_change)
     post_page_move.connect(invalidate_caches_for_url_change)
-    post_delete.connect(invalidate_header_cache_for_signal, sender=Page)
+    post_delete.connect(invalidate_navigation_cache_for_signal, sender=Page)

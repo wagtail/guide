@@ -1,18 +1,18 @@
 ---
 title: 'Wagtail API'
 description: 'The Wagtail API lets other applications and integrations read, create, edit, and publish your content, with the same permissions and rules as the Admin interface.'
-last_modified: '2026-11-10'
+last_modified: '2026-11-18'
 ---
-
-# Wagtail API
 
 Page URL: https://guide.wagtail.org/en/concepts/wagtail-api/
 
-> The Wagtail API lets other applications and integrations read, create, edit, and publish your content, with the same permissions and rules as the Admin interface.
+# Wagtail API
 
-The Wagtail API lets other applications and integrations work with your site's content without going through the [Admin interface](/en/concepts/wagtail-interfaces/). It can read, create, edit, and publish pages, manage images and documents, and take part in moderation workflows, all while following the same permissions and rules as the Admin interface.
+The Wagtail API lets other applications and integrations work with your site's content without going through the [Admin interface](https://guide.wagtail.org/en/concepts/wagtail-interfaces/). It can read, create, edit, and publish pages, manage images and documents, and take part in moderation workflows, all while following the same permissions and rules as the Admin interface.
 
-Added in Wagtail 8.0: the v3 API is available as a preview. Developers need to enable it when building the site, so it may not be available on your site. This is because Wagtail is highly customizable. If this is the case, contact your web developer for more information.
+Added in Wagtail 8.0
+
+The v3 API is available as a preview. Developers need to enable it when building the site, so it may not be available on your site. This is because Wagtail is highly customizable. If this is the case, contact your web developer for more information.
 
 ## What the API is used for
 
@@ -28,7 +28,7 @@ Here are some examples of what your organization might use the API for:
 
 The API comes with built-in documentation that your developers can browse to see everything it supports for your site, based on your site's own page types and fields.
 
-![Preview of the Wagtail v3 API documentation showing an OpenAPI schema generated from a site's models, with a list of pages endpoints and example request and response](https://guide-media.wagtail.org/images/Wagtail_API_v3_schema_docs_viewer_with_pages_o.width-900.png)
+![Preview of the Wagtail v3 API documentation showing an OpenAPI schema generated from a site&#x27;s models, with a list of pages endpoints and example request and response](https://guide-media.wagtail.org/images/Wagtail_API_v3_schema_docs_viewer_with_pages_o.width-900.png)
 
 ## What integrations can do
 
@@ -47,23 +47,25 @@ Integrations can find, read, create, edit, and delete pages. They can read eithe
 
 Integrations can filter and search pages, for example to list all child pages of a section, or all pages of one type in a given language.
 
+Added in Wagtail 8.1
+
 ### Workflows
 
-Integrations can take part in [moderation workflows](/en/how-to-guides/configure-workflows-for-moderation/) for pages and snippets. They can submit content for moderation, approve or reject the current task with a comment, resume a workflow after making changes, and cancel a workflow. They can also read the current status of a workflow and its history.
+Integrations can take part in [moderation workflows](https://guide.wagtail.org/en/how-to-guides/configure-workflows-for-moderation/) for pages and snippets. They can submit content for moderation, approve or reject the current task with a comment, resume a workflow after making changes, and cancel a workflow. They can also read the current status of a workflow and its history.
 
 ### Images and documents
 
-Integrations can upload, read, and delete [images](/en/how-to-guides/manage-images/) and [documents](/en/how-to-guides/manage-documents/), and update their details, such as their title, collection, or an image's focal point.
+Integrations can upload, read, and delete [images](https://guide.wagtail.org/en/how-to-guides/manage-images/) and [documents](https://guide.wagtail.org/en/how-to-guides/manage-documents/), and update their details, such as their title, collection, or an image's focal point.
 
 Keep in mind that integrations can't replace the file of an existing image or document, and can't change their tags.
 
 ### Snippets
 
-Integrations can read, create, edit, and delete [snippets](/en/how-to-guides/manage-snippets/), for the snippet types that developers made available in the API. When a snippet type supports drafts, revisions, translations, or workflows in the Admin interface, the matching actions are available in the API too.
+Integrations can read, create, edit, and delete [snippets](https://guide.wagtail.org/en/how-to-guides/manage-snippets/), for the snippet types that developers made available in the API. When a snippet type supports drafts, revisions, translations, or workflows in the Admin interface, the matching actions are available in the API too.
 
 ### Redirects, sites, and locales
 
-Integrations can manage [redirects](/en/how-to-guides/manage-redirects/), [sites](/en/how-to-guides/manage-sites/), and the languages (locales) available on multilingual sites.
+Integrations can manage [redirects](https://guide.wagtail.org/en/how-to-guides/manage-redirects/), [sites](https://guide.wagtail.org/en/how-to-guides/manage-sites/), and the languages (locales) available on multilingual sites.
 
 ### Rich text
 
@@ -88,7 +90,7 @@ Requests to the API can either be anonymous or be made on behalf of a user accou
 
 Anyone can read the content that's already public on your site, without any credentials. This includes:
 
-- Live pages, without any [privacy restrictions](/en/how-to-guides/manage-pages/).
+- Live pages, without any [privacy restrictions](https://guide.wagtail.org/en/how-to-guides/manage-pages/).
 - Images and documents, except those in collections with a privacy restriction.
 - Redirects.
 
@@ -100,7 +102,7 @@ Note that only a privacy restriction on a document's own collection hides it fro
 
 To do more than read public content, an integration needs an API token. Each token belongs to a user account, and the integration acts as that user. It has exactly the same permissions as the user has in the Admin interface. For example, an integration using the token of an editor who can only edit blog pages can't create pages anywhere else on the site.
 
-With a token, integrations can see the pages the user can edit or publish, including drafts. To learn how to create and revoke tokens, see [Manage API tokens](/en/how-to-guides/manage-api-tokens/).
+With a token, integrations can see the pages the user can edit or publish, including drafts. To learn how to create and revoke tokens, see [Manage API tokens](https://guide.wagtail.org/en/how-to-guides/manage-api-tokens/).
 
 As in the Admin interface, moderators who can approve or reject the current workflow task can read the workflow status of that content while it awaits their review, even if they don't otherwise have permission to edit it.
 
@@ -109,8 +111,8 @@ As in the Admin interface, moderators who can approve or reject the current work
 Changes made through the API go through the same checks and processes as changes made in the Admin interface:
 
 - Content is validated with the same rules. For example, a page can't use a slug that's already taken by another page under the same parent, and uploaded files must meet the same file type and size limits.
-- Every save creates a revision, recorded under the user the token belongs to. You can review and compare these in the [page history](/en/how-to-guides/manage-pages/), like any other edit.
-- Actions are logged, so you can see them in the [Site history report](/en/concepts/reports/).
+- Every save creates a revision, recorded under the user the token belongs to. You can review and compare these in the [page history](https://guide.wagtail.org/en/how-to-guides/manage-pages/), like any other edit.
+- Actions are logged, so you can see them in the [Site history report](https://guide.wagtail.org/en/concepts/reports/).
 - Workflow actions send the same notification emails to the same people.
 - Publishing content cancels any workflow in progress on it, like in the Admin interface.
 - Approving the last task of a workflow publishes the content, so the approver needs permission to publish.

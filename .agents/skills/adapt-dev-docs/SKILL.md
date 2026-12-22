@@ -10,7 +10,7 @@ metadata:
 
 ## Overview
 
-Generate a CMS-user-facing guide page from the official Wagtail developer documentation. The output is a Markdown file ready for review and screenshot insertion, following our [style guide](../../../docs/style-guide.md).
+Generate a CMS-user-facing guide page from the official Wagtail developer documentation. The output is a Markdown draft ready for review and screenshot insertion, following our [style guide](../../../docs/content/style-guide.md). The live guide is published through the CMS.
 
 Usage:
 
@@ -42,7 +42,7 @@ To detect from the context or request from the user if unclear:
 
 Always fetch the latest information from the canonical sources rather than relying on local caches.
 
-- **Style guide**: [Release notes guidance](../../../docs/style-guide.md) — the source of truth for page structure, tone, what to include/exclude, and how to translate developer jargon.
+- **Style guide**: [Documentation style guide](../../../docs/content/style-guide.md) for page structure, tone, and terminology.
 - **Developer release notes**: `https://docs.wagtail.org/en/latest/releases/<X.Y>.html.md`.
 - **Recent precedents**: `content/en/**` — find existing content that may have been similarly adapted from the developer docs, such as "concepts" pages or the release notes.
 - **User guide pages worth linking to**: search `content/en/` for destinations matching the new content. Feel free to suggest documentation changes to link to.
@@ -65,12 +65,12 @@ After writing the file, report:
 - [ ] Confirm the source developer documentation page(s) with the user.
 - [ ] Compute the output structure under `content/en/**`. Read it if similar content already exists.
 - [ ] Fetch the developer documentation Markdown source.
-- [ ] Read the [Style guide](../../../docs/style-guide.md) and precedent files if any.
+- [ ] Read the [Style guide](../../../docs/content/style-guide.md) and precedent files if any.
 
 ### 2. Draft the page
 
 - [ ] Follow the guidance from the style guide.
-- [ ] For each section to adapt, translate developer wording per the [Content style](../../../docs/style-guide.md#content-style) guidance.
+- [ ] For each section to adapt, follow the [terminology and language choices](../../../docs/content/style-guide.md#terminology-and-language-choices) guidance.
 - [ ] Include a screenshot placeholder where necessary:
 
   ```html

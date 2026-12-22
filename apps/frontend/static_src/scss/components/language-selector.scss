@@ -1,8 +1,8 @@
-.language-selector {
-  overflow: hidden;
+@use '../variables' as *;
 
+.language-selector {
   &__toggle {
-    @include fs(xxs);
+    font-size: var(--font-size-xxs);
     min-height: $tap-target-size;
     display: inline-flex;
     align-items: center;
@@ -15,8 +15,8 @@
     cursor: pointer;
     transition: color $transition;
 
-    @include media-query(large) {
-      @include fs(xs);
+    @media (--large) {
+      font-size: var(--font-size-xs);
       font-weight: 700;
     }
 
@@ -27,32 +27,14 @@
     }
   }
 
-  &__dropdown {
-    --bs-dropdown-bg: #{light-dark($color--white, $color--black)};
-    overflow: hidden;
-    border-radius: $border-radius--m;
-    border: 1px solid rgba($color--off-black, 0.15);
-    box-shadow: 0 0.5rem 1rem rgba($color--black, 0.15);
-    padding: 0.5rem 0;
-    background-color: light-dark($color--white, $color--black);
-    color: light-dark($color--off-black, $color--light-grey);
-  }
-
   &__dropdown-item {
-    @include fs(xxs);
-    display: flex;
-    align-items: center;
-    min-height: $tap-target-size;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    white-space: nowrap;
-    max-width: 200px;
-    width: auto;
+    font-size: var(--font-size-xxs);
+    max-inline-size: 200px;
 
     &:hover,
     &:focus {
-      color: light-dark(currentcolor, $color--light-teal);
-      border-color: light-dark(currentcolor, $color--light-teal);
+      color: light-dark($color--black, $color--light-teal);
+      background-color: light-dark($color--light-grey, $color--grey);
     }
   }
 }

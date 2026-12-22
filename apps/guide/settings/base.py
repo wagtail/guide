@@ -58,7 +58,7 @@ INSTALLED_APPS = [
     "wagtail.users",
     "wagtail.snippets",
     "wagtail.documents",
-    "wagtail.images",
+    "apps.guide.apps.GuideImagesAppConfig",
     "wagtail.search",
     "wagtail.admin",
     "wagtail",
@@ -88,7 +88,7 @@ MIDDLEWARE = [
     # http://whitenoise.evans.io/en/stable/#quickstart-for-django-apps
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "apps.core.middleware.VersionedUrlRedirectMiddleware",
-    "django.middleware.locale.LocaleMiddleware",
+    "apps.core.middleware.GuideLocaleMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -96,6 +96,8 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "wagtail.contrib.redirects.middleware.RedirectMiddleware",
+    # Code redirects get the first chance to handle a 404 as the response unwinds.
+    "apps.core.middleware.CodeRedirectMiddleware",
 ]
 
 ROOT_URLCONF = "apps.guide.urls"

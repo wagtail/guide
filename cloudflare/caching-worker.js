@@ -79,8 +79,23 @@ function requestIsCachable(request) {
 function responseIsCachable(response) {
   /*
    * Given a Response, determine if it should be cached.
-   * Currently the only factor here is whether the status code is cachable.
+   * Never cache responses the origin has marked as private or explicitly
+   * opted out of storage with no-store, regardless of status code.
    */
+  const cacheControl = response.headers.get('Cache-Control');
+  if (
+    cacheControl &&
+    cacheControl
+      // Quoted arguments may contain commas and escaped quotes.
+      .replace(/"(?:[^"\\]|\\.)*"/g, '""')
+      .split(',')
+      .some((directive) => {
+        const directiveName = directive.split('=', 1)[0].trim().toLowerCase();
+        return directiveName === 'private' || directiveName === 'no-store';
+      })
+  ) {
+    return false;
+  }
   return CACHABLE_HTTP_STATUS_CODES.includes(response.status);
 }
 

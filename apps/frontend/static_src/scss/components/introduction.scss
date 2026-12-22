@@ -1,5 +1,7 @@
+@use '../variables' as *;
+
 .introduction {
-  font-size: $base-font-size;
+  font-size: var(--font-size-xs);
   margin-bottom: ($gutter * 3);
   color: light-dark($color--off-black, $color--light-grey);
 }

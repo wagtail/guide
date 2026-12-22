@@ -14,7 +14,9 @@ if allowed_hosts := env.get("ALLOWED_HOSTS"):  # noqa: F405
 elif DEBUG:
     ALLOWED_HOSTS = ["*"]
 
-MANIFEST_LOADER["cache"] = True  # noqa: F405
+# Read the Vite manifest from this release. The loader's shared cache key
+# can point to filenames that are absent from this release's staticfiles.
+MANIFEST_LOADER["cache"] = False  # noqa: F405
 
 # Force HTTPS redirect (enabled by default!)
 # https://docs.djangoproject.com/en/stable/ref/settings/#secure-ssl-redirect

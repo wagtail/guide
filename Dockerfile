@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.10
+# syntax=docker/dockerfile:1.29
 # check=error=true
 
 # Opt into newer Dockerfile syntax, make `docker build .` fail on warnings
@@ -14,6 +14,9 @@ ARG UV_VERSION=0.11.19
 # The development container is built from Dockerfile.dev instead, so this file
 # only contains stages needed for production.
 
+# Keep the pnpm version in sync with package.json and Dockerfile.dev.
+FROM ghcr.io/pnpm/pnpm:12.30.1 AS pnpm-binary
+
 # frontend stages
 
 # Keep the Node version in sync with Dockerfile.dev and .node-version.
@@ -21,16 +24,19 @@ FROM node:26 AS frontend-deps
 
 # Make build & post-install scripts behave as if in CI (e.g. logging verbosity).
 ARG CI=true
+ENV PATH=/opt/pnpm:$PATH
+WORKDIR /app
+COPY --from=pnpm-binary /opt/pnpm /opt/pnpm
 
-# Split from frontend-build so Dockerfile.dev can reuse node_modules without
-# needing to run the production build.
-COPY package.json package-lock.json vite.config.ts ./
-RUN npm ci
+# Install dependencies in their own layer so source edits can reuse them.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
 
 FROM frontend-deps AS frontend-build
 
+COPY vite.config.ts tsconfig.json ./
 COPY ./apps/frontend/static_src/ ./apps/frontend/static_src/
-RUN npm run build
+RUN pnpm run build
 
 # base stage
 
@@ -116,7 +122,7 @@ COPY --chown=guide pyproject.toml uv.lock ./
 RUN python -m venv $VIRTUAL_ENV \
     && uv sync --frozen ${UV_SYNC_ARGS}
 
-COPY --chown=guide --from=frontend-build ./apps/frontend/static ./apps/frontend/static
+COPY --chown=guide --from=frontend-build /app/apps/frontend/static ./apps/frontend/static
 COPY --chown=guide . .
 
 RUN SECRET_KEY=none python manage.py collectstatic --noinput --clear

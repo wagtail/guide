@@ -1,3 +1,5 @@
+@use '../variables' as *;
+
 .alert {
   $root: &;
   box-shadow: 2px 2px 8px 0 rgba($color--black, 0.3);
@@ -17,6 +19,10 @@
 
   &__content {
     padding: $gutter;
+
+    a:not(:hover, :focus) {
+      color: light-dark($color--blue, $color--light-teal);
+    }
   }
 
   &__icon {
@@ -53,7 +59,7 @@
   // Extra specificity to override default StreamField values
   .streamfield & {
     #{$root}__heading {
-      @include rem-font-size($base-font-size);
+      font-size: var(--font-size-xs);
       font-weight: 700;
       /* stylelint-disable-next-line declaration-no-important */
       margin: 0 !important;

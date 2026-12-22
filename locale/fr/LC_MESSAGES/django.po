@@ -91,7 +91,7 @@ msgid "Mobile menu toggle"
 msgstr ""
 
 msgid "Search"
-msgstr ""
+msgstr "Rechercher"
 
 msgid "Skip to main content"
 msgstr ""
@@ -130,4 +130,11 @@ msgid "No results found"
 msgstr ""
 
 msgid "Home"
+msgstr ""
+
+msgid "Thanks for your feedback!"
+msgstr ""
+
+#, python-format
+msgid "Search results (%(count)s)"
 msgstr ""
