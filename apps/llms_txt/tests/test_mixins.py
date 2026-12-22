@@ -39,10 +39,6 @@ class TestMarkdownRouteMixin(TestCase):
         self.assertIn(f'title: "{self.content_page.title}"', content)
 
     def test_to_markdown_omits_frontmatter_by_default(self):
-        """
-        llms-full.txt concatenates every page, so the embedded form must not
-        carry its own `---` block.
-        """
         markdown = self.content_page.to_markdown()
         self.assertFalse(markdown.startswith("---"))
         self.assertNotIn("lang:", markdown)
@@ -63,10 +59,7 @@ class TestMarkdownRouteMixin(TestCase):
         )
 
     def test_to_markdown_index_url_without_request(self):
-        """
-        Callers that render pages without a request (llms-full.txt, the MCP
-        server) must still link to the full llms.txt URL, not a bare path.
-        """
+        """Request-less renderers use an absolute index URL."""
         markdown = self.content_page.to_markdown(frontmatter=True)
         site = Site.objects.get(is_default_site=True)
         self.assertIn(
@@ -87,12 +80,6 @@ class TestMarkdownRouteMixin(TestCase):
             content.index("> Documentation Index"), content.index("Page URL:")
         )
         self.assertLess(content.index("Page URL:"), content.index("\n# "))
-
-    def test_llms_full_txt_omits_documentation_index(self):
-        """The index callout would be wrong in llms-full.txt: llms.txt already
-        contains it, referenced as the table of contents."""
-        response = self.client.get("/llms-full.txt")
-        self.assertNotIn(b"> Documentation Index", response.content)
 
 
 class TestMarkdownFrontendCachePurging(TestCase):
@@ -298,7 +285,7 @@ class TestMarkdownFromHtml(TestCase):
         self.assertNotIn(f"Manage images]({self.menu_page.full_url})", markdown)
 
     def test_to_markdown_is_unchanged(self):
-        """llms-full.txt and the MCP server keep using the page's content only."""
+        """The basic Markdown rendering contains only the page content."""
         markdown = self.section.to_markdown()
         self.assertNotIn("In this section", markdown)
         self.assertNotIn("llms.txt", markdown)

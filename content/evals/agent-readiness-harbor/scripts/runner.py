@@ -21,7 +21,12 @@ from harbor.models.job.config import JobConfig
 SCRIPTS = Path(__file__).resolve().parent
 HERE = SCRIPTS.parent
 SOURCE = HERE.parent / "agent-readiness"
+EVAL_CACHE = (
+    Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "guide-agent-eval"
+)
 CACHE = Path.home() / ".cache/guide-agent-eval/harbor"
+PROMPTFOO_MODULES = EVAL_CACHE / "promptfoo/node_modules"
+PROMPTFOO = PROMPTFOO_MODULES / ".bin/promptfoo"
 sys.path.insert(0, str(SOURCE / "graders"))
 from check_cases import check
 
@@ -339,9 +344,11 @@ def grade(args):
         },
     )
     (root / "empty").mkdir(exist_ok=True)
+    if not PROMPTFOO.is_file():
+        raise RuntimeError("Promptfoo not found - run just eval-agents-init")
     modules = root / "node_modules"
-    if not modules.exists():
-        modules.symlink_to(HERE.parents[2] / "node_modules", target_is_directory=True)
+    if not modules.is_symlink() and not modules.exists():
+        modules.symlink_to(PROMPTFOO_MODULES, target_is_directory=True)
     env = {
         **os.environ,
         "EVAL_AGENTS_FIXTURES": str(root),
@@ -358,8 +365,7 @@ def grade(args):
     )
     result = subprocess.run(
         [
-            "npx",
-            "promptfoo",
+            str(PROMPTFOO),
             "eval",
             "-c",
             str(root / "grading.json"),
@@ -385,9 +391,7 @@ def doctor(args):
     print("Docker:", shutil.which("docker") or "missing")
     print(
         "Promptfoo SDK:",
-        "installed"
-        if (HERE.parents[2] / "node_modules/@anthropic-ai/claude-agent-sdk").exists()
-        else "run just eval-agents-init",
+        "installed" if PROMPTFOO.is_file() else "run just eval-agents-init",
     )
     if shutil.which("cursor-agent"):
         models = subprocess.run(

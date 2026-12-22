@@ -1,15 +1,17 @@
+@use '../variables' as *;
+
 .theme-toggle {
   $root: &;
   margin-inline-end: $gutter;
   display: flex;
   align-items: center;
 
-  @include media-query(large) {
+  @media (--large) {
     margin-inline-end: ($gutter * 1.5);
   }
 
   &__label {
-    @include fs(xxs);
+    font-size: var(--font-size-xxs);
     color: light-dark($color--off-black, $color--light-grey);
   }
 

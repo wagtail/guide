@@ -1,51 +1,40 @@
 // Setup
-@import './vendor/normalize';
-@import './variables';
-@import './functions';
-@import './mixins';
-
-// Bootstrap components and config
-@import 'bootstrap/scss/functions';
-@import 'bootstrap/scss/variables';
-@import 'bootstrap/scss/mixins';
-@import 'bootstrap/scss/dropdown';
-@import 'bootstrap/scss/modal';
-@import 'bootstrap/scss/tooltip';
+@use 'vendor/normalize';
 
 // Project-wide elements styles.
-@import './components/base';
+@use 'components/base';
 
 // Custom component styles
-@import './components/alert';
-@import './components/version-badge';
-@import './components/app';
-@import './components/copy-button';
-@import './components/autocomplete';
-@import './components/burger';
-@import './components/dropdown-toggle';
-@import './components/error-page';
-@import './components/feedback-emoji';
-@import './components/feedback';
-@import './components/footer';
-@import './components/grid';
-@import './components/header';
-@import './components/heading';
-@import './components/introduction';
-@import './components/language-selector';
-@import './components/link-block';
-@import './components/nav-buttons';
-@import './components/navigation';
-@import './components/page-tools';
-@import './components/primary-nav';
-@import './components/rich-text';
-@import './components/rich-text-image';
-@import './components/search';
-@import './components/section';
-@import './components/section-link';
-@import './components/skip-link';
-@import './components/streamfield';
-@import './components/toc';
-@import './components/theme-toggle';
-@import './components/byline';
+@use 'components/alert';
+@use 'components/version-badge';
+@use 'components/app';
+@use 'components/copy-button';
+@use 'components/autocomplete';
+@use 'components/burger';
+@use 'components/dropdown';
+@use 'components/error-page';
+@use 'components/feedback-emoji';
+@use 'components/feedback';
+@use 'components/footer';
+@use 'components/grid';
+@use 'components/header';
+@use 'components/heading';
+@use 'components/introduction';
+@use 'components/language-selector';
+@use 'components/link-block';
+@use 'components/nav-buttons';
+@use 'components/navigation';
+@use 'components/page-tools';
+@use 'components/primary-nav';
+@use 'components/rich-text';
+@use 'components/rich-text-image';
+@use 'components/search';
+@use 'components/section';
+@use 'components/section-link';
+@use 'components/skip-link';
+@use 'components/streamfield';
+@use 'components/toc';
+@use 'components/theme-toggle';
+@use 'components/byline';
 
-@import './utilities';
+@use 'utilities';

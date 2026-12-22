@@ -4,11 +4,9 @@ description: 'For the best experience and security, we recommend that you keep y
 last_modified: '2023-01-12'
 ---
 
-# Browser compatibility
-
 Page URL: https://guide.wagtail.org/en/reference/browser-compatibility/
 
-> For the best experience and security, we recommend that you keep your browser up to date.
+# Browser compatibility
 
 Some issues with Wagtail may come from the browser. Try [clearing the browser cache and cookies](https://www.refreshyourcache.com/), or you can also try using Wagtail with [another browser](https://browsehappy.com/) to see if the problem persists.
 
