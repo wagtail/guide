@@ -19,6 +19,10 @@
 
   &__content {
     padding: $gutter;
+
+    a:not(:hover, :focus) {
+      color: light-dark($color--blue, $color--light-teal);
+    }
   }
 
   &__icon {

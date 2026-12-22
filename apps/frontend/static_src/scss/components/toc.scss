@@ -26,7 +26,7 @@
     ul ul {
       box-sizing: border-box;
       flex-basis: 100%; // wrap onto its own line below the parent item’s link
-      margin-top: ($gutter * 0.25);
+      margin-top: ($gutter * 0.5);
       padding-inline-start: 33px; // 20px icon + 13px icon margin, to align with the parent item’s text
     }
 
