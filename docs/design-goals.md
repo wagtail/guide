@@ -39,7 +39,7 @@ We want the guide to ultimately be available in as many languages as Wagtail its
 
 The guide documents Wagtail’s accessibility features, and has to be usable with a keyboard and assistive technologies itself. Test changes with a keyboard, as the manual [QA scenarios](development/testing.md#manual-qa) do.
 
-The end-to-end tests include automated [accessibility scans](development/testing.md#end-to-end-and-accessibility-tests) of the site’s templates. There’s no formal conformance target yet: see [#547](https://github.com/wagtail/guide/issues/547) for an accessibility statement, and [#179](https://github.com/wagtail/guide/issues/179) for audit feedback.
+The end-to-end tests include automated [accessibility scans](development/testing.md#end-to-end-and-accessibility-tests) of the site’s templates. See the [guide’s accessibility statement](../ACCESSIBILITY.md) for its target and how to report barriers, and [#179](https://github.com/wagtail/guide/issues/179) for audit feedback.
 
 ## Readable by AI agents
 

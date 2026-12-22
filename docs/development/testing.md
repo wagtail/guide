@@ -39,13 +39,15 @@ End-to-end tests run the site with Playwright in Chromium and Firefox, on the sa
 - Stop any development server on port 8000 before running `just e2e`: the tests start their own, with the `apps.guide.settings.e2e` settings and a separate database.
 - `just e2e-ui` runs them interactively, and `just e2e-report` opens the last report.
 
-The run includes axe-core accessibility scans of key pages, in desktop and mobile viewports, and in left-to-right and right-to-left languages. They fail on new violations, and skip known ones recorded in `tests/e2e/axe-baseline.json`. After fixing or accepting violations, regenerate the baseline with `just a11y-baseline` and commit the change. The scans check the site’s templates rather than editors’ content, and are no substitute for manual testing.
+The [axe-core scans](../../tests/e2e/accessibility.spec.ts) run in Chromium at desktop and mobile widths, including on the Arabic homepage. They fail on violations absent from the [baseline](../../tests/e2e/axe-baseline.json). Check interactive states separately in [manual QA](#manual-qa).
+
+Fix regressions. After fixing a known violation, run `just a11y-baseline` and commit the removal so a recurrence fails CI. Review the baseline diff and explain any newly recorded pre-existing violations in the pull request.
 
 CI cancels superseded runs when a pull request is updated. It runs the end-to-end tests with headless Chromium and Firefox using two workers, and keeps the Playwright report as an artifact of the run.
 
 ## Manual QA
 
-Test changes in the browser as well: the end-to-end tests only check that key pages load and have no new accessibility violations.
+Use these browser scenarios to check the parts of the site your change affects.
 
 ### Where to test
 
@@ -56,8 +58,6 @@ Test changes in the browser as well: the end-to-end tests only check that key pa
 The sample content has a homepage in English, French, Portuguese (Brazil) and Arabic, and “Tutorial”, “How-to”, “Explanation” and “Reference” sections in English only.
 
 ### What to test
-
-Run the scenarios for the parts of the site your change touches:
 
 | Change                                     | Scenarios                                                      |
 | ------------------------------------------ | -------------------------------------------------------------- |
@@ -80,14 +80,15 @@ Use the keyboard only for the scenarios that happen on the site, to check focus 
 4. Go to the next page.
 5. Go back to the previous page.
 6. Go to the first section under “On this page”.
-7. Narrow the window to the width of a phone, open the menu, and go to another page.
+7. Open the copy options and Tab through them. Focus should be able to leave the popover. Reopen it and press <kbd>Escape</kbd> to close it and return focus to its button.
+8. Narrow the window to the width of a phone, open the menu, and go to another page.
 
 ### Site search
 
 1. Go to the homepage.
 2. Open the search form by focusing on the header search icon and pressing <kbd>Enter</kbd>.
-3. Search for “collections”. There should be results.
-4. Search for “potato”. There should be no results.
+3. Type “collections” in the search field. Check that results appear and focus stays in the field. With a screen reader, check that the result count is announced.
+4. Type “potato” and check that the count is zero. Press <kbd>Escape</kbd> and check that focus returns to the search button.
 
 ### Feedback form
 
@@ -108,7 +109,7 @@ Use the keyboard only for the scenarios that happen on the site, to check focus 
 
 1. On the homepage, switch to French with the language selector. The French homepage should show, with the interface in French.
 2. Go to a page that isn’t translated. In production, change `/en/` to `/fr/` in the URL of a page that only exists in English. Locally, go to `/fr/test404/how-to/add-a-user/`. The “page not found” page should link to the English page.
-3. Check a right-to-left layout. Go to an Arabic page, like the homepage at `/ar/`. The layout should be mirrored, with nothing overlapping or cut off.
+3. Check a right-to-left layout. Go to an Arabic page, like the homepage at `/ar/`. Check for overlaps and clipped text. Check that the tutorial icon follows the reading direction and the Wagtail logo keeps its orientation.
 
 ### Content editing and moderation
 

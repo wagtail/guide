@@ -47,6 +47,8 @@ Contributor documentation is in `docs/`, listed by role in `docs/README.md`:
 - `docs/development/testing.md`: automated checks and manual QA scenarios.
 - `docs/content/style-guide.md`: writing style for the guide’s content.
 
+For changes to templates, styles or scripts, follow the [manual QA scenarios](docs/development/testing.md#manual-qa) for the components you touch.
+
 Update the docs in the same pull request as the change they describe.
 
 ## Coding style & naming conventions
@@ -60,19 +62,6 @@ Defined in `ruff.toml`, `vite.config.ts` (Oxlint and Oxfmt), `stylelint.config.m
 - **Tests**: Python modules named `test_*.py`, classes named `Test*`, methods named `test_*`. TypeScript tests use Vitest (`vp test`), in `*.test.ts` files next to the code
 
 Keep migrations focused. Preserve existing call sites and formatting where possible, and avoid mechanical edits that the migration does not require.
-
-## Accessibility
-
-Target WCAG 2.2 AA (see `ACCESSIBILITY.md`). When changing templates, SCSS or JS:
-
-- **Structure**: use semantic headings in order (one `h1` per page, no skipped levels) and landmark elements (`header`, `nav`, `main`, `footer`) rather than styled `div`s.
-- **Accessible names**: every interactive control needs a programmatic name — visible text, `aria-label`, or `aria-labelledby`. Icons/buttons with no text must not rely on `placeholder` or `title`.
-- **Keyboard & focus**: everything reachable by mouse must be reachable by keyboard, in DOM order; keep a visible `:focus-visible` style in SCSS; use `<button>`/`<a href>` (not click handlers on `div`s). Modal dialogs trap focus and support `Esc` to close; menus and disclosures move focus appropriately and support `Esc` without trapping focus unless they are modal.
-- **Live updates**: use persistent live regions (`aria-live="polite"` / `role="status"`, created once and reused) only for meaningful, concise status results — e.g. search completion, form success/error. For expanding controls, set state attributes such as `aria-expanded` instead of announcing every DOM change. Preserve focused controls; move focus explicitly only when an update removes the focused element.
-- **RTL**: the site renders `dir="rtl"` for Arabic (`LANGUAGE_BIDI` in `apps/core/templates/base.html`). Use logical CSS properties (`margin-inline-start`, not `margin-left`). Mirror directional icons/controls (arrows, chevrons, progress) only when semantically appropriate; keep non-directional logos and imagery fixed. Test with `/ar/`.
-- **axe baseline**: `just e2e` runs axe-core on key pages (desktop + mobile viewports) and fails on violations not in `tests/e2e/axe-baseline.json`. New violations fail CI — fix them. Regenerate the baseline via `just a11y-baseline` after fixes, to prune the fixed entries (stale entries can hide recurrences), or when accepting intentional / pre-existing tracked violations — explain which in the PR.
-
-See `tests/e2e/accessibility.spec.js` for the scanned pages and `a11y-baseline.js` for how violations are compared.
 
 ## Commit & pull request guidelines
 
