@@ -9,29 +9,8 @@ from wagtail.models import Page
 
 from apps.core.models import FooterContent, HomePage
 from apps.core.structured_data import build_graph
-from apps.custom_media.models import first_image_pending
 
 register = template.Library()
-
-
-class EagerFirstImageNode(template.Node):
-    def __init__(self, nodelist):
-        self.nodelist = nodelist
-
-    def render(self, context):
-        # Share the first-image flag across rich-text blocks in this section.
-        token = first_image_pending.set(True)
-        try:
-            return self.nodelist.render(context)
-        finally:
-            first_image_pending.reset(token)
-
-
-@register.tag
-def eager_first_image(parser, token):
-    nodelist = parser.parse(("endeager_first_image",))
-    parser.delete_first_token()
-    return EagerFirstImageNode(nodelist)
 
 
 @register.inclusion_tag("components/header.html", takes_context=True)

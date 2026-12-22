@@ -15,11 +15,9 @@
     {% endif %}
 
     <div class="streamfield">
-        {% eager_first_image %}
-            {% for block in page.body %}
-                {% include_block block %}
-            {% endfor %}
-        {% endeager_first_image %}
+        {% for block in page.body %}
+            {% include_block block %}
+        {% endfor %}
     </div>
 
     {% with children=page.get_children.live %}

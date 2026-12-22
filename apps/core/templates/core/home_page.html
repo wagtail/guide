@@ -1,14 +1,12 @@
 {% extends "base.html" %}
-{% load core_tags manifest wagtailimages_tags wagtailcore_tags i18n %}
+{% load manifest wagtailimages_tags wagtailcore_tags i18n %}
 
 {% block content %}
 
     <h1 class="heading heading--display" dir="auto">{{ page.title }}</h1>
 
     <div class="introduction">
-        {% eager_first_image %}
-            {{ page.introduction|richtext }}
-        {% endeager_first_image %}
+        {{ page.introduction|richtext }}
     </div>
 
     {# Simple events promotion, comment out or add back on as needed. #}

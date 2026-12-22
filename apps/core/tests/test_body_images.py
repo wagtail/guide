@@ -6,7 +6,7 @@ from apps.custom_media.factories import ImageFactory
 
 
 class TestBodyImages(TestCase):
-    def test_content_images_after_the_first_are_lazy_loaded(self):
+    def test_content_images_are_lazy_loaded(self):
         home = HomePageFactory()
         first = ImageFactory(title="First screenshot")
         second = ImageFactory(title="Second screenshot")
@@ -36,7 +36,7 @@ class TestBodyImages(TestCase):
         self.assertEqual(response.status_code, 200)
         soup = BeautifulSoup(response.content, "html.parser")
         first_img, second_img = soup.select(".streamfield img")
-        self.assertEqual(first_img["loading"], "eager")
+        self.assertEqual(first_img["loading"], "lazy")
         self.assertEqual(first_img["alt"], "Editor & preview")
         self.assertEqual(first_img["src"], first.get_rendition("width-900").url)
         self.assertEqual(second_img["loading"], "lazy")
@@ -47,7 +47,7 @@ class TestBodyImages(TestCase):
         markdown = self.client.get(f"{page.url}markdown/")
         self.assertContains(markdown, f"[Editor & preview]({page.get_site().root_url}")
 
-    def test_first_homepage_introduction_image_is_eager(self):
+    def test_homepage_introduction_image_is_lazy_loaded(self):
         image = ImageFactory()
         home = HomePageFactory()
         home.introduction = (
@@ -58,4 +58,4 @@ class TestBodyImages(TestCase):
         response = self.client.get(home.url)
         self.assertEqual(response.status_code, 200)
         soup = BeautifulSoup(response.content, "html.parser")
-        self.assertEqual(soup.select_one(".introduction img")["loading"], "eager")
+        self.assertEqual(soup.select_one(".introduction img")["loading"], "lazy")
