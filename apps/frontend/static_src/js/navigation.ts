@@ -147,14 +147,32 @@ export function initNavigation() {
 }
 
 export function initOutline() {
-  const outline =
-    document.querySelector<HTMLDetailsElement>('.outline details');
-  if (!outline) return;
+  const layout = document.querySelector('.article');
+  const sidebar = layout?.querySelector<HTMLElement>('.article__sidebar');
+  const tools = layout?.querySelector('.page-tools');
+  const contribute = sidebar?.querySelector('.contribute');
+  if (!layout || !sidebar || !tools || !contribute) return;
+
+  const outline = sidebar.querySelector<HTMLDetailsElement>('.outline details');
   const wide = window.matchMedia('(min-width: 1150px)');
-  outline.open = wide.matches;
-  wide.addEventListener('change', () => {
-    outline.open = wide.matches;
-  });
+  // Keep tab order in sync with the single-column layout. Move the existing
+  // controls so feedback and copy state survive a change in viewport width.
+  const syncLayout = () => {
+    if (wide.matches) {
+      if (contribute.parentElement !== sidebar) {
+        sidebar.append(contribute);
+        tools.before(sidebar);
+      }
+    } else {
+      layout.append(contribute);
+      tools.after(sidebar);
+    }
+    if (outline) outline.open = wide.matches;
+  };
+  syncLayout();
+  wide.addEventListener('change', syncLayout);
+  if (!outline) return;
+
   const links = document.querySelectorAll<HTMLAnchorElement>('.outline a');
   const sections = Array.from(links).flatMap((link) => {
     const heading = document.getElementById(
@@ -208,7 +226,6 @@ export function initOutline() {
   new ResizeObserver(drawRail).observe(container);
 
   const article = document.querySelector('.article__body .streamfield');
-  const sidebar = outline.closest<HTMLElement>('.article__sidebar');
   const update = () => {
     // A short last section may never reach the usual activation line.
     const atEnd =
@@ -227,7 +244,7 @@ export function initOutline() {
     moveMarker();
 
     // Keep the marker visible in long outlines without scrolling the page.
-    if (active && sidebar && wide.matches && outline.open) {
+    if (active && wide.matches && outline.open) {
       const bounds = sidebar.getBoundingClientRect();
       const rect = active.getBoundingClientRect();
       if (rect.bottom > bounds.bottom) {

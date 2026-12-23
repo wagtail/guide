@@ -1,13 +1,14 @@
 @use '../variables' as *;
 
 .primary-nav {
+  --nav-padding: 1.125rem;
   display: none;
   position: fixed;
   inset: var(--bar) 0 0;
   z-index: 2;
   background: var(--surface);
   overflow: auto;
-  padding: 1.5rem 1.125rem;
+  padding: 1.5rem var(--nav-padding);
   font-size: 0.9rem;
   line-height: 1.4;
   scrollbar-width: thin;
@@ -62,8 +63,8 @@
     > .navigation {
       overflow-y: auto;
       scrollbar-width: thin;
-      padding: 5px;
-      margin: -5px;
+      padding: 5px var(--nav-padding);
+      margin: -5px calc(-1 * var(--nav-padding));
       scroll-padding: 5px;
     }
 

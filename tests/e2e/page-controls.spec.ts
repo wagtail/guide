@@ -276,3 +276,40 @@ test('header tab order follows the links and search stays on screen', async ({
   await page.keyboard.press('Tab');
   await expect(header.getByRole('button', { name: /Language/ })).toBeFocused();
 });
+
+test('article sidebar follows breadcrumbs before the title controls on desktop', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await page.goto('/en/');
+  const title = page.getByRole('heading', { level: 1 });
+  const home = await title.boundingBox();
+  await page.goto('/en/how-to-guides/manage-pages/');
+  const article = await title.boundingBox();
+  expect(article?.x).toBe(home?.x);
+  expect(article?.y).toBe(home?.y);
+
+  const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
+  const summary = page.locator('.outline summary');
+  const copy = page
+    .getByRole('main')
+    .getByRole('button', { name: 'Copy page' });
+  await breadcrumb.getByRole('link').last().press('Tab');
+  await expect(summary).toBeFocused();
+  await summary.press('Tab');
+  await expect(page.locator('.outline a').first()).toBeFocused();
+  await page.getByRole('link', { name: 'Report an issue' }).press('Tab');
+  await expect(copy).toBeFocused();
+
+  await page.setViewportSize({ width: 375, height: 740 });
+  await expect(page.locator('.outline details')).toHaveJSProperty(
+    'open',
+    false,
+  );
+  await breadcrumb.getByRole('link').last().press('Tab');
+  await expect(copy).toBeFocused();
+  await page.getByRole('button', { name: 'Toggle options' }).press('Tab');
+  await expect(summary).toBeFocused();
+  await summary.press('Tab');
+  await expect(page.locator('.article__body :focus')).toHaveCount(1);
+});

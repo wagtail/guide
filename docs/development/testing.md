@@ -76,13 +76,15 @@ Use the keyboard only for the scenarios that happen on the site, to check focus 
 
 Check that the sidebar is announced as “Main menu”. On desktop, tab from the logo through wagtail.org, dev docs, Search, the theme toggle and the language selector. Check that search stays within the viewport in English and Arabic. Check that each footer heading is followed by a list in the accessibility tree. Verify that the five footer groups wrap on smaller screens and that “This Week in Wagtail” opens the newsletter signup page.
 
-Check that the mobile menu icon stays centered in the header when opened and closed. On the homepage, check that Copy page sits beside the title when space allows and wraps below it on narrow screens.
+Check that the mobile menu icon stays centered in the header when opened and closed. On the homepage and articles, check that Copy page sits beside the title when space allows and wraps below it on narrow screens.
 
-At desktop and ultrawide widths, check that the sidebar meets the viewport edge while the text stays at a comfortable reading width. On the homepage, tab to each card and confirm the link name contains just its heading. Clicking the description or illustration should follow the same link.
+At desktop and ultrawide widths, check that the sidebar meets the viewport edge while the text stays at a comfortable reading width. Compare the homepage and an article at the same width. Their headings should share a starting edge, including in Arabic, and line up vertically when breadcrumbs fit on one line. With scrollbars always visible, check the page list scrollbar sits against the sidebar edge. On the homepage, tab to each card and confirm the link name contains just its heading. Clicking the description or illustration should follow the same link.
 
 Open the language menu in both themes. Check that the selected language has a check mark and that links to translated homepages have a Home label when the page is unavailable.
 
 Collapse a section and reload. Filter for a page inside it, then clear the filter. The section should return to its collapsed state. Repeat with the mobile menu. Use Ctrl+/ or Command+/ to focus the filter. Check the highlighted text, press Down to reach the first match, then refocus the filter and press Escape to clear it. Check that Ctrl+K or Command+K opens search.
+
+On desktop, tab from the breadcrumbs through “On this page”, the sidebar actions and the copy controls before reaching the article body. On mobile, check that the title controls precede the outline and feedback follows the article. Confirm “Last updated” appears just above the previous and next links and that the copy menu still offers “View page Markdown”.
 
 On a long page, check that the current heading is highlighted as you scroll. Scroll to the end of the article and check that the final section is active, then scroll back up. With reduced motion enabled, the marker and sidebar sections should change immediately. Check that “Edit this page” opens the corresponding synced English Markdown file, when available, and that “Report an issue” includes the page URL.
 

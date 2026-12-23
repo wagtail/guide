@@ -1,26 +1,26 @@
 .page-tools {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  gap: 0.875rem 1rem;
   border-bottom: 1px solid var(--line);
   padding-bottom: 0.75rem;
   margin-bottom: 1.5rem;
   font-size: 0.875rem;
-  color: var(--muted);
 
   &--home {
-    justify-content: space-between;
-    row-gap: 0.875rem;
-    color: inherit;
+    // Reserve the same space as one line of breadcrumbs.
+    padding-top: calc(1lh + var(--breadcrumb-gap));
+  }
 
-    .heading {
-      margin: 0;
-    }
+  .heading {
+    flex: 1 1 18rem;
+    margin: 0;
+  }
 
-    .copy-button {
-      margin: 0;
-    }
+  .copy-button {
+    margin: 0;
   }
 
   .copy-button__btn,
