@@ -76,7 +76,7 @@ test.describe('mobile page controls', () => {
     page,
   }) => {
     await page.goto('/en/');
-    await page.goto('/en/how-to/add-a-user/');
+    await page.goto('/en/how-to-guides/manage-users-and-roles/');
     const menuToggle = page.getByRole('button', { name: 'Mobile menu toggle' });
 
     await menuToggle.tap();
@@ -89,7 +89,10 @@ test.describe('mobile page controls', () => {
     expect(bounds.x + bounds.width).toBeLessThanOrEqual(320);
     await expect(
       menu.getByRole('link', { name: 'View page Markdown' }),
-    ).toHaveAttribute('href', '/en/how-to/add-a-user/markdown/');
+    ).toHaveAttribute(
+      'href',
+      '/en/how-to-guides/manage-users-and-roles/markdown/',
+    );
 
     await menuToggle.tap();
     await expect(menu).toBeHidden();

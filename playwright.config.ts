@@ -25,7 +25,7 @@ export default defineConfig({
   ],
   webServer: {
     command:
-      'rm -f db_e2e.sqlite3 && uv run python manage.py migrate && uv run python manage.py buildfixtures && uv run python manage.py runserver --noreload 127.0.0.1:8000',
+      'rm -f db_e2e.sqlite3 && uv run python manage.py migrate && uv run python manage.py buildfixtures --skip-images && uv run python manage.py runserver --noreload 127.0.0.1:8000',
     url: 'http://127.0.0.1:8000/en/',
     reuseExistingServer: false,
     timeout: 120_000,

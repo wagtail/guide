@@ -55,7 +55,7 @@ Use these browser scenarios to check the parts of the site your change affects.
 - **On a review app**. Pull requests from branches of this repository get one, with the same sample content. Log in to its CMS as the `admin` user from the fixtures.
 - **In production**, after a deployment. Only make changes there that you would make as an editor.
 
-The sample content has a homepage in English, French, Portuguese (Brazil) and Arabic, and “Tutorial”, “How-to”, “Explanation” and “Reference” sections in English only.
+The sample content has a homepage in English, French, Portuguese (Brazil) and Arabic, and the sections from `content/en/` in English only.
 
 ### What to test
 
@@ -108,7 +108,7 @@ Use the keyboard only for the scenarios that happen on the site, to check focus 
 ### Languages
 
 1. On the homepage, switch to French with the language selector. The French homepage should show, with the interface in French.
-2. Go to a page that isn’t translated. In production, change `/en/` to `/fr/` in the URL of a page that only exists in English. Locally, go to `/fr/test404/how-to/add-a-user/`. The “page not found” page should link to the English page.
+2. Go to a page that isn’t translated. In production, change `/en/` to `/fr/` in the URL of a page that only exists in English. Locally, go to `/fr/test404/how-to-guides/manage-users-and-roles/`. The “page not found” page should link to the English page.
 3. Check a right-to-left layout. Go to an Arabic page, like the homepage at `/ar/`. Check for overlaps and clipped text. Check that the Wagtail logo keeps its orientation. If an Arabic page has directional artwork such as the tutorial icon, check that it follows the reading direction.
 
 ### Content editing and moderation
@@ -136,11 +136,11 @@ Replace the address with the one of the site you are testing.
 ```sh
 # Markdown for a page, from its own URL. Expect `Content-Type: text/markdown`,
 # `Vary: Accept`, `Cache-Control: private`, and a canonical `Link` to the HTML URL.
-curl -s -D - -o /dev/null -H 'Accept: text/markdown' http://localhost:8000/en/how-to/
+curl -s -D - -o /dev/null -H 'Accept: text/markdown' http://localhost:8000/en/how-to-guides/
 # Markdown for a page, from its Markdown URL. Expect the same canonical `Link`.
-curl -s -D - -o /dev/null http://localhost:8000/en/how-to/markdown/
+curl -s -D - -o /dev/null http://localhost:8000/en/how-to-guides/markdown/
 # The same page as HTML, for browsers and clients with no preference.
-curl -s -D - -o /dev/null -H 'Accept: */*' http://localhost:8000/en/how-to/
+curl -s -D - -o /dev/null -H 'Accept: */*' http://localhost:8000/en/how-to-guides/
 # English index, also available at /en/llms.txt.
 curl -s http://localhost:8000/llms.txt
 # French index. Expect links to French Markdown pages.
@@ -162,10 +162,10 @@ See [MCP server](mcp.md#development) to test the MCP server with a client.
 URLs from the former per-version copies of the content redirect to the current pages:
 
 ```sh
-# Expect a redirect to /en/how-to/?target_version=7.4.x
-curl -s -o /dev/null -w '%{redirect_url}\n' http://localhost:8000/en-7.4.x/how-to/
-# Expect a redirect to /en/how-to/
-curl -s -o /dev/null -w '%{redirect_url}\n' http://localhost:8000/en/latest/how-to/
+# Expect a redirect to /en/how-to-guides/?target_version=7.4.x
+curl -s -o /dev/null -w '%{redirect_url}\n' http://localhost:8000/en-7.4.x/how-to-guides/
+# Expect a redirect to /en/how-to-guides/
+curl -s -o /dev/null -w '%{redirect_url}\n' http://localhost:8000/en/latest/how-to-guides/
 ```
 
 ### Error pages

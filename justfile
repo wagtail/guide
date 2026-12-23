@@ -11,8 +11,8 @@ help:
     just --list --list-prefix 'just '
 
 # Build the test fixtures.
-buildfixtures:
-    uv run python manage.py buildfixtures
+buildfixtures *args:
+    uv run python manage.py buildfixtures "$@"
 
 # Run all tests.
 test: test-backend test-frontend

@@ -25,9 +25,11 @@ just buildfixtures
 
 - `just backend` installs the Python dependencies, creates the database and the cache table, and prompts you to create a superuser.
 - `just frontend` installs the Node dependencies and builds the static files.
-- `just buildfixtures` creates sample content: a homepage in English, French, Portuguese (Brazil) and Arabic, and four sections of English pages. It also creates an `admin` user with the password `changeme`, if there isn’t one.
+- `just buildfixtures` builds the English page tree from the [synced Markdown](../../content/README.md) in `content/en/`, in the order listed in `llms.txt`. It adds sample homepages in French, Portuguese (Brazil) and Arabic. It also creates an `admin` user with the password `changeme`, if there isn’t one.
 
 `just buildfixtures` deletes all existing pages, images, documents and collections first. Don’t run it on a database you want to keep.
+
+The command downloads images from `guide-media.wagtail.org` and imports them into Wagtail. It reuses downloads from `media/fixture-downloads/` on subsequent runs. Delete that directory to refresh the images. Unavailable images appear as alt text. For an offline build, use `just buildfixtures --skip-images`, as the browser tests do.
 
 ## Run the site
 

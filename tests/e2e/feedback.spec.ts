@@ -5,7 +5,7 @@ import type {
   FeedbackResponse,
 } from '../../apps/frontend/static_src/js/api-types';
 
-const contentPage = '/en/tutorial/getting-started/';
+const contentPage = '/en/getting-started/overview/';
 
 test('feedback popovers support hover and keyboard focus and dismissal', async ({
   page,

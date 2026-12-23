@@ -7,7 +7,7 @@ test('homepage loads with title and sections', async ({ page }) => {
     page.getByRole('heading', { name: /Wagtail User Guide/i }),
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: /Tutorial/i }).first(),
+    page.getByRole('link', { name: /Getting started/i }).first(),
   ).toBeVisible();
 });
 
@@ -31,21 +31,21 @@ test('skip link is a direct body child and bypasses navigation', async ({
   await expect(page.getByRole('main').getByRole('link').first()).toBeFocused();
 });
 
-test('tutorial section page loads', async ({ page }) => {
-  const response = await page.goto('/en/tutorial/');
+test('getting started section page loads', async ({ page }) => {
+  const response = await page.goto('/en/getting-started/');
   expect(response?.status()).toBe(200);
   await expect(
-    page.getByRole('heading', { name: /Tutorial/i }).first(),
+    page.getByRole('heading', { name: /Getting started/i }).first(),
   ).toBeVisible();
 });
 
-test('tutorial subpage loads', async ({ page }) => {
-  const response = await page.goto('/en/tutorial/getting-started/');
+test('overview page loads', async ({ page }) => {
+  const response = await page.goto('/en/getting-started/overview/');
   expect(response?.status()).toBe(200);
 });
 
 test('how-to subpage loads', async ({ page }) => {
-  const response = await page.goto('/en/how-to/add-a-user/');
+  const response = await page.goto('/en/how-to-guides/manage-users-and-roles/');
   expect(response?.status()).toBe(200);
 });
 
