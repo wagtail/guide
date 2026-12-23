@@ -1,18 +1,15 @@
-<nav class="nav-buttons">
+{% load i18n %}
+<nav class="nav-buttons" aria-label="{% trans 'Previous and next pages' %}">
     {% if previous_url %}
         <a href="{{ previous_url }}" class="nav-buttons__link" rel="prev">
             {% include "core/svg/arrow.svg" %}
-            <div class="nav-buttons__label" dir="auto">
-                {{ previous }}
-            </div>
+            <span class="nav-buttons__label" dir="auto">{{ previous }}</span>
         </a>
     {% endif %}
     {% if next_url %}
         <a href="{{ next_url }}" class="nav-buttons__link" rel="next">
-            <div class="nav-buttons__label" dir="auto">
-                {{ next }}
-            </div>
+            <span class="nav-buttons__label" dir="auto">{{ next }}</span>
             {% include "core/svg/arrow.svg" %}
         </a>
     {% endif %}
-    </nav>
+</nav>

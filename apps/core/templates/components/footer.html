@@ -1,4 +1,4 @@
-{% load wagtailcore_tags %}
+{% load wagtailcore_tags i18n %}
 
 <div class="footer">
     <div class="footer__container">
@@ -20,6 +20,66 @@
                 </div>
             </a>
           {% endfor %}
+        </div>
+        <div class="footer__resources">
+            <div>
+                <h2>Wagtail</h2>
+                <ul role="list">
+                    <li><a href="https://wagtail.org/">wagtail.org</a></li>
+                    <li><a href="https://wagtail.org/about-wagtail/">{% trans "About" %}</a></li>
+                    <li><a href="https://wagtail.org/ai/">{% trans "Wagtail and AI" %}</a></li>
+                    <li><a href="https://wagtail.org/wagtail-localize/">Wagtail Localize</a></li>
+                    <li><a href="https://wagtail.org/headless/">Headless Wagtail</a></li>
+                    <li><a href="https://wagtail.org/accessibility/">{% trans "Accessibility" %}</a></li>
+                    <li><a href="https://wagtail.org/sustainability/">{% trans "Sustainability" %}</a></li>
+                    <li><a href="https://wagtail.org/security/">{% trans "Security" %}</a></li>
+                    <li><a href="https://wagtail.org/showcase/">{% trans "Showcase" %}</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>{% trans "Resources" %}</h2>
+                <ul role="list">
+                    <li><a href="https://learnwagtail.com/">Learn Wagtail</a></li>
+                    <li><a href="https://docs.wagtail.org/">{% trans "Developer docs" %}</a></li>
+                    <li><a href="https://docs.wagtail.org/en/stable/getting_started/the_zen_of_wagtail.html" lang="en">The Zen of Wagtail</a></li>
+                    <li><a href="https://wagtail.org/packages/">{% trans "Packages" %}</a></li>
+                    <li><a href="https://docs.wagtail.org/en/stable/advanced_topics/api/index.html">Wagtail API</a></li>
+                    <li><a href="https://docs.wagtail.org/en/stable/topics/streamfield.html">StreamField</a></li>
+                    <li><a href="https://docs.wagtail.org/en/stable/getting_started/integrating_into_django.html">Wagtail + Django</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>{% trans "Community" %}</h2>
+                <ul role="list">
+                    <li><a href="https://wagtail.org/blog/">{% trans "Blog" %}</a></li>
+                    <li><a href="https://wagtail.org/get-help/">{% trans "Get help" %}</a></li>
+                    <li><a href="https://wagtail.org/faqs/">FAQ</a></li>
+                    <li><a href="https://wagtail.org/newsletter/" lang="en">This Week in Wagtail</a></li>
+                    <li><a href="https://wagtail.org/events/">{% trans "Events" %}</a></li>
+                    <li><a href="https://wagtail.org/slack">Slack</a></li>
+                    <li><a href="https://madewithwagtail.org/">Made with Wagtail</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>{% trans "Contributing" %}</h2>
+                <ul role="list">
+                    <li><a href="https://docs.wagtail.org/en/stable/contributing/index.html">{% trans "Get involved" %}</a></li>
+                    <li><a href="https://wagtail.org/roadmap/">{% trans "Roadmap" %}</a></li>
+                    <li><a href="https://github.com/wagtail/wagtail">Wagtail GitHub</a></li>
+                    <li><a href="https://github.com/wagtail/guide">{% trans "Guide on GitHub" %}</a></li>
+                    <li><a href="https://github.com/wagtail/guide/issues">{% trans "Issues" %}</a></li>
+                    <li><a href="https://wagtail.org/sponsor/">{% trans "Sponsor Wagtail" %}</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>{% trans "Socials" %}</h2>
+                <ul role="list">
+                    <li><a href="https://bsky.app/profile/wagtail.org">Bluesky</a></li>
+                    <li><a href="https://fosstodon.org/@wagtail">Mastodon</a></li>
+                    <li><a href="https://www.linkedin.com/company/wagtail-cms/">LinkedIn</a></li>
+                    <li><a href="https://www.youtube.com/channel/UCXsuEmvisPzuJPaIdpVM0yg">YouTube</a></li>
+                </ul>
+            </div>
         </div>
         <div class="footer__legal">
             {{ footer.copyright_text|richtext }}

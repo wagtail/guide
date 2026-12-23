@@ -1,55 +1,75 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: is\n"
+"Language: is\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n % 10 != 1 || n % 100 == 11);\n"
 
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "Sláðu inn útgáfu á forminu x.y, t.d. 7.4 eða 8.10."
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Útgáfa Wagtail á forminu x.y, t.d. 7.4 eða 8.10."
+
+msgid "Added"
+msgstr "Bætt við"
+
+msgid "Changed"
+msgstr "Breytt"
+
+msgid "Removed"
+msgstr "Fjarlægt"
+
+msgid "Text (annotated)"
+msgstr "Texti með skýringum"
+
 msgid "Tutorial"
-msgstr ""
+msgstr "Kennsluefni"
 
 msgid "How-to"
-msgstr ""
+msgstr "Leiðbeiningar"
 
 msgid "Reference"
-msgstr ""
+msgstr "Uppflettirit"
 
 msgid "Explanation"
-msgstr ""
+msgstr "Skýring"
 
 msgid "Section"
-msgstr ""
+msgstr "Kafli"
 
 msgid "Title"
-msgstr ""
+msgstr "Titill"
 
 msgid "Text"
-msgstr ""
+msgstr "Texti"
 
 msgid "Page"
-msgstr ""
+msgstr "Síða"
 
 msgid "Section grid"
-msgstr ""
+msgstr "Kaflayfirlit"
 
 msgid "Warning"
 msgstr "Viðvörun"
 
 msgid "Note"
 msgstr "Athugasemd"
+
+msgid "Internal links"
+msgstr "Innri tenglar"
+
+msgid "Linking pages"
+msgstr "Síður sem tengja hingað"
 
 msgid "Related pages"
 msgstr "Tengdar síður"
@@ -60,68 +80,140 @@ msgstr "Síða fannst ekki"
 msgid "Sorry, this page could not be found."
 msgstr "Því miður fannst ekkert á þessari vefslóð."
 
+msgid "Try:"
+msgstr "Prófaðu þetta:"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Fuglamerki Wagtail á blágrænum grunni"
+
+msgid "Link to section"
+msgstr "Tengill á kafla"
+
+msgid "Content copy tools"
+msgstr "Verkfæri til að afrita efni"
+
+msgid "Copied!"
+msgstr "Afritað!"
+
+msgid "Copy page"
+msgstr "Afrita síðu"
+
+msgid "Toggle options"
+msgstr "Sýna eða fela valkosti"
+
+msgid "Copy Markdown link"
+msgstr "Afrita Markdown-tengil"
+
+msgid "View page Markdown"
+msgstr "Skoða síðu sem Markdown"
+
+msgid "View llms.txt"
+msgstr "Skoða llms.txt"
+
+msgid "Copy prompt"
+msgstr "Afrita fyrirmæli"
+
 msgid "Was this page helpful?"
 msgstr "Hjálpaði þessi síða þér?"
 
-msgid "This page was helpful"
-msgstr "Þessi síða hjálpaði mér"
+msgid "Yes"
+msgstr "Já"
 
-msgid "Happy"
-msgstr "Glaður broskall"
-
-msgid "This page could be improved"
-msgstr "Það er hægt að bæta úr þessari síðu"
-
-msgid "Unhappy"
-msgstr "Leiður broskall"
-
-msgid "Help us improve by telling what you missed"
-msgstr "Hjálpaðu okkur að bæta úr efninu með því að segja okkur hvað vantar"
+msgid "No"
+msgstr "Nei"
 
 msgid "Your feedback"
 msgstr "Þitt álit"
 
+msgid "Thanks for your feedback!"
+msgstr "Takk fyrir að gefa þitt álit!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "Hjálpaðu okkur að bæta síðuna með athugasemd hér að neðan."
+
 msgid "Submit"
 msgstr "Senda"
 
-msgid "User guide"
+msgid "About"
+msgstr "Um Wagtail"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail og gervigreind"
+
+msgid "Accessibility"
+msgstr "Aðgengi"
+
+msgid "Sustainability"
+msgstr "Sjálfbærni"
+
+msgid "Security"
+msgstr "Öryggi"
+
+msgid "Showcase"
+msgstr "Dæmi um vefi"
+
+msgid "Resources"
+msgstr "Efni"
+
+msgid "Developer docs"
+msgstr "Gögn fyrir forritara"
+
+msgid "Packages"
+msgstr "Pakkar"
+
+msgid "Community"
+msgstr "Samfélag"
+
+msgid "Blog"
+msgstr "Blogg"
+
+msgid "Get help"
+msgstr "Fá aðstoð"
+
+msgid "Events"
+msgstr "Viðburðir"
+
+msgid "Contributing"
+msgstr "Leggðu þitt af mörkum"
+
+msgid "Get involved"
+msgstr "Taka þátt"
+
+msgid "Roadmap"
+msgstr "Þróunaráætlun"
+
+msgid "Guide on GitHub"
+msgstr "Handbók á GitHub"
+
+msgid "Issues"
+msgstr "Vandamál"
+
+msgid "Sponsor Wagtail"
+msgstr "Styrkja Wagtail"
+
+msgid "Socials"
+msgstr "Samfélagsmiðlar"
+
+msgid "user guide"
 msgstr "Handbókin"
 
-msgid "Toggle the search form"
-msgstr "Sýna leitarform"
-
-msgid "Mobile menu toggle"
-msgstr "Kveikja á valmynd fyrir snjalltæki"
+msgid "dev docs"
+msgstr "Gögn fyrir forritara"
 
 msgid "Search"
 msgstr "Leita"
 
-msgid "Skip to main content"
-msgstr "Fara beint í meginmál"
+msgid "Mobile menu toggle"
+msgstr "Kveikja á valmynd fyrir snjalltæki"
 
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr "JavaScript er nauðsynlegt til þess að skipta á milli dökku og ljósu þemanna."
+msgid "Language"
+msgstr "Tungumál"
 
-msgid "Dark"
-msgstr "Dökkt"
+msgid "Home"
+msgstr "Heim"
 
-msgid "Toggle between dark and light theme"
-msgstr "Skipta á milli dökku og ljósu þemanna"
-
-msgid "Light mode"
-msgstr "Ljóst þema"
-
-msgid "Dark mode"
-msgstr "Dökkt þema"
-
-msgid "Light"
-msgstr "Ljóst"
-
-msgid "On this page"
-msgstr "Á þessari síðu"
-
-msgid "image"
-msgstr ""
+msgid "Previous and next pages"
+msgstr "Fyrri og næsta síða"
 
 msgid "Previous"
 msgstr "Fyrri"
@@ -129,15 +221,87 @@ msgstr "Fyrri"
 msgid "Next"
 msgstr "Næsta"
 
-msgid "No results found"
-msgstr "Engar síður fundust"
+msgid "Main menu"
+msgstr "Aðalvalmynd"
 
-msgid "Home"
-msgstr "Heim"
+msgid "Filter pages"
+msgstr "Sía síður"
 
-msgid "Thanks for your feedback!"
-msgstr "Takk fyrir að gefa þitt álit!"
+msgid "No matching pages"
+msgstr "Engar síður passa"
+
+msgid "Close search"
+msgstr "Loka leit"
 
 #, python-format
 msgid "Search results (%(count)s)"
 msgstr "Leitarniðurstöður (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "Fara beint í meginmál"
+
+msgid "Dark"
+msgstr "Dökkt"
+
+msgid "Dark mode"
+msgstr "Dökkt þema"
+
+msgid "Light"
+msgstr "Ljóst"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "Velkomin í vefumsjónarkerfi handbókarinnar!"
+
+msgid "Breadcrumb"
+msgstr "Staðsetning á vefnum"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "Síðast uppfært %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Skoða Markdown"
+
+msgid "On this page"
+msgstr "Á þessari síðu"
+
+msgid "Edit this page"
+msgstr "Breyta þessari síðu"
+
+msgid "Report an issue"
+msgstr "Tilkynna vandamál"
+
+msgid "In this section"
+msgstr "Í þessum kafla"
+
+msgid "LLM Translator"
+msgstr "LLM-þýðandi"
+
+msgid "image"
+msgstr "mynd"
+
+msgid "test"
+msgstr "próf"
+
+msgid "No results found"
+msgstr "Engar síður fundust"
+
+#~ msgid "Happy"
+#~ msgstr "Glaður broskall"
+
+#~ msgid "Unhappy"
+#~ msgstr "Leiður broskall"
+
+#~ msgid "Toggle between dark and light theme"
+#~ msgstr "Skipta á milli dökku og ljósu þemanna"
+
+#~ msgid "Light mode"
+#~ msgstr "Ljóst þema"
+
+#~ msgid "Toggle the search form"
+#~ msgstr "Sýna leitarform"
+
+#~ msgid "JavaScript is required to toggle light/dark mode."
+#~ msgstr ""
+#~ "JavaScript er nauðsynlegt til þess að skipta á milli dökku og ljósu "
+#~ "þemanna."

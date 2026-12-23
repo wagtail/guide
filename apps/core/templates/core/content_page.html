@@ -3,47 +3,74 @@
 {% load wagtailcore_tags core_tags i18n %}
 
 {% block content %}
-    <h1 class="heading heading--one" dir="auto">{{ page.title }}</h1>
-
-    {% if page.table_of_contents %}
-        <div class="toc">
-            <h2 class="toc__heading">{% trans 'On this page' %}</h2>
-            <div class="toc__content">
-                {{ page.table_of_contents|richtext }}
+    <div class="article">
+        <nav class="breadcrumbs" aria-label="{% trans 'Breadcrumb' %}" data-markdown-ignore>
+            {% for ancestor in page.breadcrumb_ancestors %}
+                <a href="{% pageurl ancestor %}">{% if ancestor.depth == 2 %}{% trans "Home" %}{% else %}{{ ancestor.title }}{% endif %}</a> /
+            {% endfor %}
+            {{ page.title }}
+        </nav>
+        <div class="article__sidebar" tabindex="-1" data-markdown-ignore>
+            {% if page.table_of_contents %}
+                <nav class="outline" aria-label="{% trans 'On this page' %}">
+                    <details open>
+                        <summary>{% trans 'On this page' %}</summary>
+                        <div class="outline__links">
+                            {% include "components/svg/outline-rail.svg" %}
+                            {{ page.table_of_contents|richtext }}
+                        </div>
+                    </details>
+                </nav>
+            {% endif %}
+            <div class="contribute">
+                {% include '../components/feedback.html' %}
+                {% edit_url page as edit %}
+                {% if edit %}
+                    <a href="{{ edit }}">
+                        {% include "components/svg/edit.svg" %}
+                        {% trans "Edit this page" %}
+                    </a>
+                {% endif %}
+                <a href="https://github.com/wagtail/guide/issues/new?body={{ page.full_url|urlencode:'' }}">
+                    {% include "components/svg/issue.svg" %}
+                    {% trans "Report an issue" %}
+                </a>
             </div>
         </div>
-    {% endif %}
-
-    <div class="streamfield">
-        {% for block in page.body %}
-            {% include_block block %}
-        {% endfor %}
-    </div>
-
-    {% with children=page.get_children.live %}
-        {% if children %}
-            <div class="toc">
-                <h2 class="toc__heading">{% trans 'In this section' %}</h2>
-                <div class="toc__content">
-                    <ul>
-                        {% for child in children %}
-                            <li>
-                                <a href="{% pageurl child %}" dir="auto">{{ child.title }}</a>
-                            </li>
-                        {% endfor %}
-                    </ul>
-                </div>
+        <div class="page-tools">
+            <h1 class="heading heading--one" dir="auto">{{ page.title }}</h1>
+            {% include "components/copy_button.html" %}
+        </div>
+        <div class="article__body">
+            <div class="streamfield">
+                {% for block in page.body %}
+                    {% include_block block %}
+                {% endfor %}
             </div>
-        {% endif %}
-    {% endwith %}
 
+            {% with children=page.get_children.live %}
+                {% if children %}
+                    <div class="toc">
+                        <h2 class="toc__heading">{% trans 'In this section' %}</h2>
+                        <div class="toc__content">
+                            <ul>
+                                {% for child in children %}
+                                    <li>
+                                        <a href="{% pageurl child %}" dir="auto">{{ child.title }}</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endwith %}
 
-    <p dir="auto" class="byline">
-        <em>{% blocktrans with last_updated=page.last_published_at|date:"F j, Y" trimmed %}Last updated: {{ last_updated }}{% endblocktrans %}</em>
-    </p>
+            {% include '../components/related_pages.html' %}
 
-    {% include '../components/related_pages.html' %}
-
-    {% include '../components/nav_buttons.html' %}
-    {% include '../components/feedback.html' %}
+            {% if page.last_published_at or page.first_published_at %}
+                <p class="byline" data-markdown-ignore>{% blocktrans with last_updated=page.last_published_at|default:page.first_published_at|date:"DATE_FORMAT" trimmed %}Last updated: {{ last_updated }}{% endblocktrans %}</p>
+            {% endif %}
+            {% include '../components/nav_buttons.html' %}
+        </div>
+    </div>
 {% endblock %}

@@ -11,7 +11,7 @@ const paths = [
   '/en/concepts/pages/',
   '/en/reference/',
   '/en/reference/account-settings/',
-  '/en/search/?q=page',
+  '/en/search/?query=page',
   '/en/test404/some-english-only-page/',
   '/fr/',
   '/ar/',

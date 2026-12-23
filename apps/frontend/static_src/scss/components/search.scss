@@ -1,48 +1,47 @@
 @use '../variables' as *;
 
 .search {
-  $search-medium-breakpoint: 576px;
-  $search-wide-breakpoint: 992px;
-
-  --search-margin: 0.5rem;
+  --search-top: calc(var(--bar) + 0.375rem);
   position: fixed;
-  inset-block: 0 auto;
+  inset-block: var(--search-top) auto;
   inset-inline: 0;
   box-sizing: border-box;
-  width: calc(100% - 2 * var(--search-margin));
-  max-height: calc(100dvh - 2 * var(--search-margin));
-  margin: var(--search-margin) auto;
+  width: min(36rem, 100% - 1rem);
+  max-height: calc(100dvh - var(--search-top) - 0.5rem);
+  margin: 0 auto;
   padding: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  background-color: light-dark($color--white, $color--off-black);
-  color: light-dark($color--off-black, $color--light-grey);
-  border-radius: $border-radius--lg;
-  border: 1px solid light-dark($color--light-grey, $color--grey);
+  background: var(--surface);
+  color: inherit;
+  border-radius: 0.875rem;
+  border: 1px solid var(--line);
+  box-shadow: 0 1rem 3rem rgba($color--black, 0.2);
 
-  @media (min-width: $search-medium-breakpoint) {
-    --search-margin: 1.75rem;
-    width: 500px;
-  }
+  @supports (position-anchor: --guide-search) {
+    position-anchor: --guide-search;
+    inset-block-start: calc(anchor(bottom) + 0.5rem);
 
-  @media (min-width: $search-wide-breakpoint) {
-    width: 800px;
+    @media (--large) {
+      margin: 0;
+      inset-inline: auto anchor(end);
+    }
   }
 
   &::backdrop {
-    background-color: rgba($color--black, 0.5);
+    background-color: rgba($color--black, 0.24);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     &[open] {
-      animation: search-open 0.3s ease-out;
+      animation: search-open 160ms ease-out;
     }
   }
 
   &__container {
     display: flex;
     flex-direction: row;
-    padding: 1rem;
+    padding: 0.625rem;
     position: relative;
   }
 
@@ -50,7 +49,7 @@
     content: '';
     display: block;
     position: absolute;
-    inset-inline-end: ($gutter * 1.6);
+    inset-inline-end: 5rem;
     inset-block-start: 50%;
     transform: translateY(-50%);
     width: 21px;
@@ -62,13 +61,41 @@
     pointer-events: none;
   }
 
+  &__close {
+    align-self: center;
+    flex: none;
+    margin-inline-start: 0.75rem;
+    border-radius: 50%;
+    width: $tap-target-size;
+    height: $tap-target-size;
+    border: 0;
+    color: var(--muted);
+    background: var(--tint);
+    font-size: 1.75rem;
+    cursor: pointer;
+
+    &:is(:hover, :focus-visible) {
+      background: var(--highlight);
+      color: var(--accent);
+    }
+  }
+
   &__input {
-    font-size: var(--font-size-m);
+    min-width: 0;
+    font-size: 1rem;
     line-height: $base-line-height;
-    border: 1px solid $color--black;
+    color: inherit;
+    background: var(--tint);
+    border: 1px solid var(--line);
     width: 100%;
-    padding: $gutter;
-    border-radius: $border-radius--m;
+    padding-block: 0.5rem;
+    padding-inline: 0.875rem 2.75rem;
+    border-radius: 0.5rem;
+
+    &::placeholder {
+      color: var(--muted);
+      opacity: 1;
+    }
   }
 }
 
@@ -81,7 +108,7 @@
 @keyframes search-open {
   from {
     opacity: 0;
-    transform: translateY(-50px);
+    transform: translateY(-0.25rem);
   }
 }
 

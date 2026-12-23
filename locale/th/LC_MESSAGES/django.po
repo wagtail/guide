@@ -1,140 +1,284 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: th\n"
+"Language: th\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "กรอกฉบับในรูปแบบ x.y เช่น 7.4 หรือ 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · กรอกฉบับในรูปแบบ x.y เช่น 7.4 หรือ 8.10"
+
+msgid "Added"
+msgstr "รวม"
+
+msgid "Changed"
+msgstr "เปลี่ยนแปลง"
+
+msgid "Removed"
+msgstr "ยกออก"
+
+msgid "Text (annotated)"
+msgstr "ข้อความ (บันทึก)"
+
 msgid "Tutorial"
-msgstr ""
+msgstr "คู่มือ"
 
 msgid "How-to"
-msgstr ""
+msgstr "วิธีการ"
 
 msgid "Reference"
-msgstr ""
+msgstr "หลักฐาน"
 
 msgid "Explanation"
-msgstr ""
+msgstr "คําอธิบาย"
 
 msgid "Section"
-msgstr ""
+msgstr "ภาค"
 
 msgid "Title"
-msgstr ""
+msgstr "หัวข้อ,หัวเรื่อง"
 
 msgid "Text"
-msgstr ""
+msgstr "ข้อความ"
 
 msgid "Page"
-msgstr ""
+msgstr "หน้า"
 
 msgid "Section grid"
-msgstr ""
+msgstr "กรดส่วน"
 
 msgid "Warning"
-msgstr ""
+msgstr "การ เตือน"
 
 msgid "Note"
-msgstr ""
+msgstr "หมายเหตุ"
+
+msgid "Internal links"
+msgstr "การเชื่อมต่อภายใน"
+
+msgid "Linking pages"
+msgstr "หน้าเชื่อมโยง"
 
 msgid "Page not found"
-msgstr ""
+msgstr "ไม่พบหน้านี้"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "ขอโทษนะ แผ่นนี้ไม่ได้เจอ"
+
+msgid "Try:"
+msgstr "ลองดูสิ"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · รูปสัญลักษณ์นกกระปุกบนพื้นหลัง"
+
+msgid "Link to section"
+msgstr "ลิงค์ไปยังส่วน"
+
+msgid "Content copy tools"
+msgstr "เครื่องมือสําเนาเนื้อหา"
+
+msgid "Copied!"
+msgstr "สําเนาแล้ว"
+
+msgid "Copy page"
+msgstr "คัดลอกหน้า"
+
+msgid "Toggle options"
+msgstr "แสดงหรือซ่อนตัวเลือก"
+
+msgid "Copy Markdown link"
+msgstr "สําเนา Link Markdown"
+
+msgid "View page Markdown"
+msgstr "หน้าดู Markdown"
+
+msgid "View llms.txt"
+msgstr "ดู llms.txt"
+
+msgid "Copy prompt"
+msgstr "สําเนาคําแนะนํา"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "หน้านี้ช่วยมั้ย?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "ใช่"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "ไม่ใช่"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "ความคิดเห็นของคุณ"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "ขอบคุณสําหรับความคิดเห็นของคุณ!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "ช่วยเราปรับปรุงด้วยการทิ้งความคิดเห็นด้านล่าง"
+
+msgid "Submit"
+msgstr "ส่ง"
+
+msgid "About"
+msgstr "เกี่ยวกับ"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail และ AI"
+
+msgid "Accessibility"
+msgstr "การเข้าถึงสำหรับทุกคน"
+
+msgid "Sustainability"
+msgstr "ความยั่งยืน"
+
+msgid "Security"
+msgstr "ความปลอดภัย"
+
+msgid "Showcase"
+msgstr "ตัวอย่างเว็บไซต์"
+
+msgid "Resources"
+msgstr "แหล่งทุน"
+
+msgid "Developer docs"
+msgstr "เอกสารสําหรับผู้พัฒนา"
+
+msgid "Packages"
+msgstr "แพ็คเกจโปรแกรม"
+
+msgid "Community"
+msgstr "สังคม"
+
+msgid "Blog"
+msgstr "บล็อก"
+
+msgid "Get help"
+msgstr "ขอความช่วยเหลือ"
+
+msgid "Events"
+msgstr "กิจกรรม"
+
+msgid "Contributing"
+msgstr "การมีส่วนร่วม"
+
+msgid "Get involved"
+msgstr "ลงมือ"
+
+msgid "Roadmap"
+msgstr "แผนที่ทาง"
+
+msgid "Guide on GitHub"
+msgstr "คู่มือใน GitHub"
+
+msgid "Issues"
+msgstr "ปัญหาที่เปิด"
+
+msgid "Sponsor Wagtail"
+msgstr "สนับสนุน Wagtail"
+
+msgid "Socials"
+msgstr "โซเชียลมีเดีย"
+
+msgid "user guide"
+msgstr "คู่มือผู้ใช้"
+
+msgid "dev docs"
+msgstr "เอกสารสําหรับผู้พัฒนา"
+
+msgid "Search"
+msgstr "ค้นหา"
+
+msgid "Mobile menu toggle"
+msgstr "แสดงหรือซ่อนเมนู"
+
+msgid "Language"
+msgstr "ภาษา"
+
+msgid "Home"
+msgstr "หน้าหลักของเว็บไซด์"
+
+msgid "Previous and next pages"
+msgstr "หน้าก่อนหน้าและหน้า"
+
+msgid "Previous"
+msgstr "หน้าก่อนหน้านี้"
+
+msgid "Next"
+msgstr "ถัดไป"
+
+msgid "Main menu"
+msgstr "เมนูหลัก"
+
+msgid "Filter pages"
+msgstr "กรองหน้า"
+
+msgid "No matching pages"
+msgstr "ไม่มีหน้าที่ตรงกัน"
+
+msgid "Close search"
+msgstr "ปิดการค้นหา"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "ผลการค้นหา (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "ไปยังเนื้อหาหลัก"
+
+msgid "Dark"
+msgstr "หัวข้อมืด"
+
+msgid "Dark mode"
+msgstr "รูปแบบมืด"
+
+msgid "Light"
+msgstr "ธีมแสง"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "ยินดีต้อนรับสู่ CMS ผู้อํานวยการ"
+
+msgid "Breadcrumb"
+msgstr "เส้นทางการเดินเรือ"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "ปรับปรุงล่าสุด: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "ดู Markdown"
+
+msgid "On this page"
+msgstr "บนหน้านี้"
+
+msgid "Edit this page"
+msgstr "แก้ไขหน้านี้"
+
+msgid "Report an issue"
+msgstr "รายงานปัญหา"
+
+msgid "In this section"
+msgstr "ในส่วนนี้"
+
+msgid "LLM Translator"
+msgstr "นักแปล LLM"
+
+msgid "image"
+msgstr "รูปภาพ"
+
+msgid "test"
+msgstr "การทดสอบ"
+
+msgid "No results found"
+msgstr "ไม่พบผล"

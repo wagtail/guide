@@ -2,19 +2,34 @@
 
 <div class="language-selector">
     <div class="language-selector__container">
-        {% if page %}
+        {% if translations or homes %}
         <button class="language-selector__toggle dropdown-toggle" type="button" popovertarget="language-options{% if mobile %}-mobile{% endif %}">
             {% get_current_language as LANGUAGE_CODE %}
-            {% get_language_info for LANGUAGE_CODE as lang %}
-            <span class="language-selector__label" dir="auto">{{ lang.name_translated }}</span>
+            {% get_language_info for LANGUAGE_CODE as current_lang %}
+            {% include "components/svg/globe.svg" %}
+            <span class="u-sr-only">{% trans "Language" %}</span>
+            <span class="language-selector__label" dir="auto">{{ current_lang.name_local }}</span>
         </button>
         {% spaceless %}
             <ul class="language-selector__dropdown dropdown-menu" id="language-options{% if mobile %}-mobile{% endif %}" popover>
+                <li class="language-selector__current" aria-current="true">
+                    <bdi lang="{{ LANGUAGE_CODE }}">{{ current_lang.name_local }}</bdi>
+                    {% include "components/svg/check.svg" %}
+                </li>
             {% for translation in translations %}
                 {% get_language_info for translation.locale.language_code as lang %}
                 <li>
-                    <a href="{% pageurl translation %}" rel="alternate" hreflang="{{ translation.locale.language_code }}" class="language-selector__dropdown-item dropdown-item" dir="auto">
-                        {{ lang.name_local }}
+                    <a href="{% pageurl translation %}" rel="alternate" lang="{{ translation.locale.language_code }}" hreflang="{{ translation.locale.language_code }}" class="language-selector__dropdown-item dropdown-item">
+                        <bdi>{{ lang.name_local }}</bdi>
+                    </a>
+                </li>
+            {% endfor %}
+            {% for home in homes %}
+                {% get_language_info for home.locale.language_code as lang %}
+                <li>
+                    <a href="{% pageurl home %}" hreflang="{{ home.locale.language_code }}" class="language-selector__dropdown-item dropdown-item">
+                        <bdi lang="{{ home.locale.language_code }}">{{ lang.name_local }}</bdi>
+                        <small>{% trans "Home" %}</small>
                     </a>
                 </li>
             {% endfor %}

@@ -1,65 +1,114 @@
 @use '../variables' as *;
 
 .primary-nav {
+  --nav-padding: 1.125rem;
   display: none;
-  position: absolute;
-  z-index: 5;
-  background-color: light-dark($color--page-bg, $color--off-black);
-  padding: ($gutter * 6) $gutter ($gutter * 2);
-  top: 0;
-  inset-inline: -10px (-$gutter); // ensure vertical reading line is aligned
-  max-height: 100vh;
-  height: 100vh;
-  overflow-x: scroll;
-  width: calc(100% - 10px); // compensate for reading line adjustment
-
-  @media (--medium) {
-    inset-inline-end: -($gutter * 3);
-    padding: ($gutter * 6) ($gutter * 3) ($gutter * 2);
-  }
-
-  @media (--large) {
-    display: block;
-    padding: 0;
-    padding-inline-end: $gutter;
-    background-color: transparent;
-    overflow: visible auto;
-    position: relative;
-    inset-inline-start: -10px;
-    max-height: 80vh;
-    width: calc(100% - 10px);
-  }
+  position: fixed;
+  inset: var(--bar) 0 0;
+  z-index: 2;
+  background: var(--surface);
+  overflow: auto;
+  padding: 1.5rem var(--nav-padding);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  scrollbar-width: thin;
 
   &.is-visible {
     display: block;
   }
-}
 
-.primary-nav__tools {
-  margin-top: ($gutter * 2);
-  margin-bottom: ($gutter * 2);
-  padding-bottom: $gutter;
-  border-bottom: 1px solid
-    light-dark(rgba($color--off-black, 0.1), rgba($color--white, 0.1));
-
-  @media (--large) {
-    display: none;
+  &__tools {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
   }
 
-  .theme-toggle {
-    margin-inline-end: 0;
-  }
+  &__filter {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    margin-bottom: 1.25rem;
+    color: var(--muted);
+    background: var(--surface);
 
-  .copy-button {
-    margin-top: $gutter;
-    margin-inline-end: 0;
+    input {
+      flex: 1;
+      min-width: 0;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      height: 2.25rem;
+    }
 
-    .copy-button__toggle {
-      height: auto;
+    input::placeholder {
+      color: inherit;
     }
   }
 
-  .language-selector {
-    margin-top: $gutter;
+  @media (--large) {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    align-self: start;
+    inset: calc(var(--bar) + 1px) auto auto;
+    height: calc(100dvh - var(--bar) - 1px);
+    box-sizing: border-box;
+    background: var(--tint);
+    border-inline-end: 1px solid var(--line);
+
+    > .navigation {
+      overflow-y: auto;
+      scrollbar-width: thin;
+      padding: 5px var(--nav-padding);
+      margin: -5px calc(-1 * var(--nav-padding));
+      scroll-padding: 5px;
+    }
+
+    &__tools {
+      display: none;
+    }
+  }
+}
+
+.no-js .primary-nav__filter {
+  display: none;
+}
+
+.primary-nav__filter {
+  cursor: text;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+
+  &:focus-within {
+    color: var(--accent);
+    border-color: var(--accent);
+
+    &:has(:focus-visible) {
+      border-color: transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      box-shadow 160ms,
+      border-color 160ms,
+      color 160ms;
+  }
+
+  &:focus-within kbd,
+  input:not(:placeholder-shown) + kbd {
+    display: none;
+  }
+
+  @media (hover: none) {
+    kbd {
+      display: none;
+    }
   }
 }

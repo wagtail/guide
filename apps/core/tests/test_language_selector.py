@@ -13,7 +13,7 @@ from apps.core.factories import ContentPageFactory, HomePageFactory, LocaleFacto
 
 def language_selector_cache_key(page, language_code="en"):
     return make_template_fragment_key(
-        "page_language_selector_v2", [language_code, page.pk]
+        "page_language_selector_v4", [language_code, page.pk]
     )
 
 
@@ -91,7 +91,10 @@ class TestLanguageSelector(TestCase):
                 links = soup.select(f"#{menu_id} a")
                 self.assertEqual(
                     [(link["hreflang"], link["href"]) for link in links],
-                    [("nl", nl_page.url)],
+                    [
+                        ("nl", nl_page.url),
+                        ("ar", self.home.get_translation(ar_page.locale).url),
+                    ],
                 )
 
     def test_without_page_renders_no_dropdown(self):
@@ -109,6 +112,21 @@ class TestLanguageSelectorCache(TestCase):
     @property
     def cache_key(self):
         return language_selector_cache_key(self.page)
+
+    def test_language_fallback_tracks_home_publication(self):
+        self.client.get(self.url)
+        translated = self.home.copy_for_translation(LocaleFactory(language_code="fr"))
+        translated.save_revision().publish()
+        response = self.client.get(self.url)
+        soup = BeautifulSoup(response.content, "html.parser")
+        for menu in ("language-options", "language-options-mobile"):
+            link = soup.select_one(f'#{menu} a[hreflang="fr"]')
+            self.assertEqual(link["href"], translated.url)
+            self.assertIn("Home", link.get_text())
+            self.assertFalse(link.has_attr("rel"))
+        translated.refresh_from_db()
+        translated.unpublish()
+        self.assertNotContains(self.client.get(self.url), 'hreflang="fr"')
 
     def test_selector_populates_cache(self):
         self.assertIsNone(cache.get(self.cache_key))

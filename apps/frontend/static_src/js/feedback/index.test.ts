@@ -23,10 +23,8 @@ describe('handleFeedback', () => {
         <input type="hidden" name="csrfmiddlewaretoken" value="test-csrf-token">
         <div data-feedback-container>
           <h2>Was this page helpful?</h2>
-          <button data-feedback-tooltip-target popovertarget="feedback-happy-tooltip" popovertargetaction="show" aria-describedby="feedback-happy-tooltip" data-happy-button aria-label="Happy"></button>
-          <div id="feedback-happy-tooltip" popover="auto" role="tooltip">This page was helpful</div>
-          <button data-feedback-tooltip-target popovertarget="feedback-unhappy-tooltip" popovertargetaction="show" aria-describedby="feedback-unhappy-tooltip" data-unhappy-button aria-label="Unhappy"></button>
-          <div id="feedback-unhappy-tooltip" popover="auto" role="tooltip">This page could be improved</div>
+          <button data-happy-button>Yes</button>
+          <button data-unhappy-button>No</button>
         </div>
         <div role="status" tabindex="-1" data-feedback-status data-feedback-confirmation="Thanks for your feedback!"></div>
         <div data-additional-feedback-container>
@@ -36,11 +34,6 @@ describe('handleFeedback', () => {
         </div>
       </div>
     `;
-    for (const popover of document.querySelectorAll<HTMLElement>('[popover]')) {
-      popover.showPopover = vi.fn();
-      popover.hidePopover = vi.fn();
-    }
-
     handleFeedback();
   });
 

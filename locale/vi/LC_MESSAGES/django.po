@@ -1,140 +1,285 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: vi\n"
+"Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-msgid "Tutorial"
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "Nhập một phiên bản theo định dạng x.y, ví dụ như 7.4 hoặc 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
 msgstr ""
+"Wagtail · Nhập một phiên bản theo định dạng x.y, ví dụ như 7.4 hoặc 8.10"
+
+msgid "Added"
+msgstr "Thêm thêm"
+
+msgid "Changed"
+msgstr "Thay đổi"
+
+msgid "Removed"
+msgstr "Tháo bỏ"
+
+msgid "Text (annotated)"
+msgstr "Văn bản (được ghi chú)"
+
+msgid "Tutorial"
+msgstr "Chương trình hướng dẫn"
 
 msgid "How-to"
-msgstr ""
+msgstr "Làm thế nào?"
 
 msgid "Reference"
-msgstr ""
+msgstr "Đề xuất"
 
 msgid "Explanation"
-msgstr ""
+msgstr "Giải thích"
 
 msgid "Section"
-msgstr ""
+msgstr "Phần"
 
 msgid "Title"
-msgstr ""
+msgstr "Tiêu đề"
 
 msgid "Text"
-msgstr ""
+msgstr "Đoạn văn"
 
 msgid "Page"
-msgstr ""
+msgstr "Trang"
 
 msgid "Section grid"
-msgstr ""
+msgstr "Đường lưới phân đoạn"
 
 msgid "Warning"
-msgstr ""
+msgstr "Lời cảnh báo"
 
 msgid "Note"
-msgstr ""
+msgstr "Lưu ý"
+
+msgid "Internal links"
+msgstr "Các liên kết nội bộ"
+
+msgid "Linking pages"
+msgstr "Các trang liên kết"
 
 msgid "Page not found"
-msgstr ""
+msgstr "Không tìm thấy trang nào"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "Xin lỗi, trang này không thể tìm thấy"
+
+msgid "Try:"
+msgstr "Hãy thử:"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · Logo của con chim cỏ trên nền cỏ"
+
+msgid "Link to section"
+msgstr "Liên kết đến phần"
+
+msgid "Content copy tools"
+msgstr "Các công cụ sao chép nội dung"
+
+msgid "Copied!"
+msgstr "Được sao chép!"
+
+msgid "Copy page"
+msgstr "Sao chép trang"
+
+msgid "Toggle options"
+msgstr "Cho thấy hoặc ẩn tùy chọn"
+
+msgid "Copy Markdown link"
+msgstr "Copy Markdown liên kết"
+
+msgid "View page Markdown"
+msgstr "Trang xem Markdown"
+
+msgid "View llms.txt"
+msgstr "Xem llms.txt"
+
+msgid "Copy prompt"
+msgstr "Sao chép hướng dẫn"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "Trang này có hữu ích không?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "Có"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "Không"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "Những phản hồi của bạn"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "Cảm ơn phản hồi của anh!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "Giúp chúng tôi cải thiện bằng cách để lại một bình luận dưới đây"
+
+msgid "Submit"
+msgstr "Gửi"
+
+msgid "About"
+msgstr "Giới thiệu"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail và AI"
+
+msgid "Accessibility"
+msgstr "Khả năng tiếp cận"
+
+msgid "Sustainability"
+msgstr "Phát triển bền vững"
+
+msgid "Security"
+msgstr "Bảo mật"
+
+msgid "Showcase"
+msgstr "Trang web tiêu biểu"
+
+msgid "Resources"
+msgstr "Tài nguyên"
+
+msgid "Developer docs"
+msgstr "Tài liệu cho các nhà phát triển"
+
+msgid "Packages"
+msgstr "Các gói phần mềm"
+
+msgid "Community"
+msgstr "Cộng đồng"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Get help"
+msgstr "Nhận trợ giúp"
+
+msgid "Events"
+msgstr "Sự kiện"
+
+msgid "Contributing"
+msgstr "Đóng góp"
+
+msgid "Get involved"
+msgstr "Hãy tham gia"
+
+msgid "Roadmap"
+msgstr "Bản đồ đường"
+
+msgid "Guide on GitHub"
+msgstr "Hướng dẫn trên GitHub"
+
+msgid "Issues"
+msgstr "Các vấn đề mở"
+
+msgid "Sponsor Wagtail"
+msgstr "Tài trợ cho Wagtail"
+
+msgid "Socials"
+msgstr "Mạng xã hội"
+
+msgid "user guide"
+msgstr "Hướng dẫn người dùng"
+
+msgid "dev docs"
+msgstr "Tài liệu cho các nhà phát triển"
+
+msgid "Search"
+msgstr "Tìm kiếm"
+
+msgid "Mobile menu toggle"
+msgstr "Hiển thị hoặc ẩn menu"
+
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgid "Home"
+msgstr "Trang Chủ"
+
+msgid "Previous and next pages"
+msgstr "Trang trước và sau"
+
+msgid "Previous"
+msgstr "Trước đây"
+
+msgid "Next"
+msgstr "Tiếp theo"
+
+msgid "Main menu"
+msgstr "Trình đơn chính"
+
+msgid "Filter pages"
+msgstr "Lọc trang"
+
+msgid "No matching pages"
+msgstr "Không có trang phù hợp"
+
+msgid "Close search"
+msgstr "Đóng tìm kiếm"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "Kết quả tìm kiếm (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "Đi đến nội dung chính"
+
+msgid "Dark"
+msgstr "Chủ đề tối"
+
+msgid "Dark mode"
+msgstr "Chế độ tối"
+
+msgid "Light"
+msgstr "Chủ đề ánh sáng"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "Chào mừng đến với hướng dẫn biên tập CMS!"
+
+msgid "Breadcrumb"
+msgstr "Hành trình điều hướng"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "Được cập nhật cuối cùng: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Xem Markdown"
+
+msgid "On this page"
+msgstr "Trên trang này"
+
+msgid "Edit this page"
+msgstr "chỉnh sửa trang này"
+
+msgid "Report an issue"
+msgstr "Báo cáo một vấn đề"
+
+msgid "In this section"
+msgstr "Trong phần này"
+
+msgid "LLM Translator"
+msgstr "LLM · Chuyên gia dịch thuật"
+
+msgid "image"
+msgstr "hình ảnh"
+
+msgid "test"
+msgstr "thử nghiệm"
+
+msgid "No results found"
+msgstr "Không có kết quả được tìm thấy"

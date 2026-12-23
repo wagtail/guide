@@ -3,11 +3,15 @@
 
 {% block content %}
 
-    <h1 class="heading heading--display" dir="auto">{{ page.title }}</h1>
-
-    <div class="introduction">
-        {{ page.introduction|richtext }}
+    <div class="page-tools page-tools--home">
+        <h1 class="heading heading--display" dir="auto">{{ page.title }}</h1>
+        {% include "components/copy_button.html" %}
     </div>
+    {% if page.introduction %}
+        <div class="introduction">
+            {{ page.introduction|richtext }}
+        </div>
+    {% endif %}
 
     {# Simple events promotion, comment out or add back on as needed. #}
     {# <p class="introduction"><em>👉️ Want to learn more about Wagtail’s future?</em><br> Check out <a href="https://wagtail.org/wagtail-space-2025/">Wagtail Space 2025</a> 🚀 - free, online, October 8th - 10th.</p> #}

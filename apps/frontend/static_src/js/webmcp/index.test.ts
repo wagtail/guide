@@ -30,7 +30,7 @@ const searchJsonUrl = '/fr/search_json/';
 
 beforeEach(() => {
   registeredTools.length = 0;
-  document.body.innerHTML = `<input type="hidden" name="csrfmiddlewaretoken" value="${csrfToken}">`;
+  document.body.innerHTML = `<input data-feedback-container type="hidden" name="csrfmiddlewaretoken" value="${csrfToken}">`;
 });
 
 afterEach(() => {
@@ -46,6 +46,15 @@ describe('initWebMcp', () => {
     await initWebMcp(searchJsonUrl);
     expect(debug).toHaveBeenCalledOnce();
     expect(registeredTools).toHaveLength(0);
+  });
+
+  it('omits feedback when the page has no feedback form', async () => {
+    document.body.innerHTML = '';
+    document.modelContext = createModelContext();
+    await initWebMcp(searchJsonUrl);
+    expect(registeredTools.map((tool) => tool.name)).not.toContain(
+      'submit_page_feedback',
+    );
   });
 
   it('registers both tools with name, schema, execute and signal', async () => {
@@ -324,6 +333,24 @@ describe('initWebMcp', () => {
     expect(await markdown.execute({})).toBe(
       'Markdown fetch failed: network down',
     );
+  });
+
+  it('fetch_llms_index follows the localized index on translated pages', async () => {
+    document.modelContext = createModelContext();
+    const index = document.createElement('link');
+    index.rel = 'index';
+    index.type = 'text/markdown';
+    index.href = '/fr/llms.txt';
+    document.head.appendChild(index);
+    const fetchMock = vi.fn(async () => new Response('Guide français'));
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      await initWebMcp(searchJsonUrl);
+      await getTool('fetch_llms_index').execute({});
+      expect(fetchMock).toHaveBeenCalledWith(index.href);
+    } finally {
+      index.remove();
+    }
   });
 
   it('fetch_llms_index fetches llms.txt at the site root', async () => {

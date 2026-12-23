@@ -1,140 +1,288 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: az\n"
+"Language: az\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Tutorial"
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
 msgstr ""
+"X.y formatında bir versiya daxil edin, məsələn 7.4 və ya 8.10 (x.y, 7.4, "
+"8.10)"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr ""
+"Wagtail · X.y formatında bir versiya daxil edin, məsələn 7.4 və ya 8.10 "
+"(x.y, 7.4, 8.10)"
+
+msgid "Added"
+msgstr "Əlavə edildi"
+
+msgid "Changed"
+msgstr "Dəyişdirilmişdir"
+
+msgid "Removed"
+msgstr "çıxarılmışdır"
+
+msgid "Text (annotated)"
+msgstr "Mətn (əlavə edilmişdir)"
+
+msgid "Tutorial"
+msgstr "Təlimat"
 
 msgid "How-to"
-msgstr ""
+msgstr "Necə?"
 
 msgid "Reference"
-msgstr ""
+msgstr "Referensiya"
 
 msgid "Explanation"
-msgstr ""
+msgstr "Açıqlama"
 
 msgid "Section"
-msgstr ""
+msgstr "Bölmə"
 
 msgid "Title"
-msgstr ""
+msgstr "Başlıq"
 
 msgid "Text"
-msgstr ""
+msgstr "Mətn"
 
 msgid "Page"
-msgstr ""
+msgstr "Səhifə"
 
 msgid "Section grid"
-msgstr ""
+msgstr "Bölmə şəbəkəsi"
 
 msgid "Warning"
-msgstr ""
+msgstr "Xəbərdarlıq"
 
 msgid "Note"
-msgstr ""
+msgstr "Qeyd"
+
+msgid "Internal links"
+msgstr "Daxili əlaqələr"
+
+msgid "Linking pages"
+msgstr "Bağlantı səhifələri"
 
 msgid "Page not found"
-msgstr ""
+msgstr "Səhifə tapılmadı"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "Bağışlayın, bu səhifə tapılmadı"
+
+msgid "Try:"
+msgstr "Dərs edin:"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · Çimərlik arxasında vagtail quş logosu"
+
+msgid "Link to section"
+msgstr "Bölməyə bağlantı"
+
+msgid "Content copy tools"
+msgstr "Məzmun nüsxəsi vasitələri"
+
+msgid "Copied!"
+msgstr "Nüsxələndirilmiş!"
+
+msgid "Copy page"
+msgstr "Səhifəni kopyala"
+
+msgid "Toggle options"
+msgstr "Göstərmə və ya gizlətmə seçimləri"
+
+msgid "Copy Markdown link"
+msgstr "Nüsxə Markdown link"
+
+msgid "View page Markdown"
+msgstr "Görünüş səhifəsi Markdown"
+
+msgid "View llms.txt"
+msgstr "llms.txt görüntüsü"
+
+msgid "Copy prompt"
+msgstr "Təlimatları kopyalayın"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "Bu səhifə faydalı olubmu?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "Hə"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "Yox"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "Sizin rəyləriniz"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "Qaydalarınız üçün təşəkkür edirəm!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "Aşağıda şərh buraxaraq inkişaf etməyə kömək edin"
+
+msgid "Submit"
+msgstr "Göndər"
+
+msgid "About"
+msgstr "Haqqında"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail və süni intellekt"
+
+msgid "Accessibility"
+msgstr "Əlçatanlıq"
+
+msgid "Sustainability"
+msgstr "Dayanıqlılıq"
+
+msgid "Security"
+msgstr "Təhlükəsizlik"
+
+msgid "Showcase"
+msgstr "Nümunələr"
+
+msgid "Resources"
+msgstr "Sərvətlər"
+
+msgid "Developer docs"
+msgstr "İnkişafçılar üçün sənədlər"
+
+msgid "Packages"
+msgstr "Proqram paketləri"
+
+msgid "Community"
+msgstr "İttifaq"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Get help"
+msgstr "Yardım alın"
+
+msgid "Events"
+msgstr "Tədbirlər"
+
+msgid "Contributing"
+msgstr "Töhfə vermək"
+
+msgid "Get involved"
+msgstr "Daxil ol"
+
+msgid "Roadmap"
+msgstr "Yol xəritəsi"
+
+msgid "Guide on GitHub"
+msgstr "GitHub-da təlimat"
+
+msgid "Issues"
+msgstr "Açıq məsələlər"
+
+msgid "Sponsor Wagtail"
+msgstr "Wagtail-ə sponsor olun"
+
+msgid "Socials"
+msgstr "Sosial şəbəkələr"
+
+msgid "user guide"
+msgstr "İstifadəçi təlimatı"
+
+msgid "dev docs"
+msgstr "İnkişafçılar üçün sənədlər"
+
+msgid "Search"
+msgstr "Axtar"
+
+msgid "Mobile menu toggle"
+msgstr "Menüyü göstər və ya gizlədir"
+
+msgid "Language"
+msgstr "Dil"
+
+msgid "Home"
+msgstr "Ana səhifə"
+
+msgid "Previous and next pages"
+msgstr "Əvvəlki və növbəti səhifələr"
+
+msgid "Previous"
+msgstr "Əvvəlki"
+
+msgid "Next"
+msgstr "Növbəti"
+
+msgid "Main menu"
+msgstr "Əsas menyu"
+
+msgid "Filter pages"
+msgstr "Səhifələri süzgəcdən keçir"
+
+msgid "No matching pages"
+msgstr "Müqayisəli səhifə yoxdur"
+
+msgid "Close search"
+msgstr "Axtarışı bağla"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "Axtarış nəticələri (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "Əsas məzmuna keç"
+
+msgid "Dark"
+msgstr "Qaranlıq mövzu"
+
+msgid "Dark mode"
+msgstr "Qaranlıq rejim"
+
+msgid "Light"
+msgstr "Yüngül mövzu"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "CMS redaktoru təlimatına xoş gəlmisiniz!"
+
+msgid "Breadcrumb"
+msgstr "Naviqasiya yolu"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "Son yenilənmiş: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Markdown görüntüsü"
+
+msgid "On this page"
+msgstr "Bu səhifədə"
+
+msgid "Edit this page"
+msgstr "Bu səhifəni redaktə edin"
+
+msgid "Report an issue"
+msgstr "Məlumat verin"
+
+msgid "In this section"
+msgstr "Bu hissədə"
+
+msgid "LLM Translator"
+msgstr "LLM tərcüməçisi"
+
+msgid "image"
+msgstr "şəkil"
+
+msgid "test"
+msgstr "sınaq"
+
+msgid "No results found"
+msgstr "Heç bir nəticə tapılmadı"

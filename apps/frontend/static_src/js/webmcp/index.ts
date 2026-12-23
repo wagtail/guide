@@ -63,9 +63,18 @@ export const initWebMcp = async (searchJsonUrl: string) => {
 
   const requestOptions = { signal: controller.signal };
 
+  const register = (tool: WebMcpTool) => {
+    if (
+      tool.name === 'submit_page_feedback' &&
+      !document.querySelector('[data-feedback-container]')
+    )
+      return;
+    return modelContext.registerTool(tool);
+  };
+
   try {
     await Promise.all([
-      modelContext.registerTool({
+      register({
         name: 'search_docs',
         description:
           'Search the Wagtail documentation. Returns a list of matching pages with title, description, URL and parent section.',
@@ -98,7 +107,7 @@ export const initWebMcp = async (searchJsonUrl: string) => {
         },
         ...requestOptions,
       }),
-      modelContext.registerTool({
+      register({
         name: 'submit_page_feedback',
         description:
           'Submit feedback about the current documentation page. Use after reading a page, or when the user says a page was helpful/unhelpful.',
@@ -159,7 +168,7 @@ export const initWebMcp = async (searchJsonUrl: string) => {
         },
         ...requestOptions,
       }),
-      modelContext.registerTool({
+      register({
         name: 'fetch_page_markdown',
         description:
           "Fetch the current page's content as Markdown, a cleaner representation for LLM consumption than the HTML. Only works when the current page has a Markdown representation.",
@@ -192,7 +201,7 @@ export const initWebMcp = async (searchJsonUrl: string) => {
         },
         ...requestOptions,
       }),
-      modelContext.registerTool({
+      register({
         name: 'fetch_llms_index',
         description:
           "Fetch the site's llms.txt index, listing all documentation pages with their URLs and descriptions.",
@@ -202,7 +211,10 @@ export const initWebMcp = async (searchJsonUrl: string) => {
           properties: {},
         },
         execute: async () => {
-          const url = `${window.location.origin}/llms.txt`;
+          const url =
+            document.querySelector<HTMLLinkElement>(
+              'link[rel="index"][type="text/markdown"]',
+            )?.href ?? `${window.location.origin}/llms.txt`;
 
           try {
             const response = await fetch(url);

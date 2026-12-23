@@ -1,140 +1,284 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: ko\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "x.y 형식의 버전을 입력하십시오. 예를 들어 7.4 또는 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · x.y 형식의 버전을 입력하십시오. 예를 들어 7.4 또는 8.10"
+
+msgid "Added"
+msgstr "추가"
+
+msgid "Changed"
+msgstr "변경"
+
+msgid "Removed"
+msgstr "제거"
+
+msgid "Text (annotated)"
+msgstr "본문 (注释)"
+
 msgid "Tutorial"
-msgstr ""
+msgstr "설명서"
 
 msgid "How-to"
-msgstr ""
+msgstr "어떻게"
 
 msgid "Reference"
-msgstr ""
+msgstr "참조"
 
 msgid "Explanation"
-msgstr ""
+msgstr "설명"
 
 msgid "Section"
-msgstr ""
+msgstr "부문"
 
 msgid "Title"
-msgstr ""
+msgstr "제목"
 
 msgid "Text"
-msgstr ""
+msgstr "텍스트"
 
 msgid "Page"
-msgstr ""
+msgstr "페이지"
 
 msgid "Section grid"
-msgstr ""
+msgstr "섹션 격자"
 
 msgid "Warning"
-msgstr ""
+msgstr "경고"
 
 msgid "Note"
-msgstr ""
+msgstr "참고"
+
+msgid "Internal links"
+msgstr "내부 링크"
+
+msgid "Linking pages"
+msgstr "링크 페이지"
 
 msgid "Page not found"
-msgstr ""
+msgstr "페이지를 찾을 수 없습니다"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "죄송합니다. 이 페이지는 찾을 수 없었습니다"
+
+msgid "Try:"
+msgstr "시도해 보세요"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · 티얼 배경에 있는 와그테일 새 로고"
+
+msgid "Link to section"
+msgstr "섹션의 링크"
+
+msgid "Content copy tools"
+msgstr "콘텐츠 복사 도구"
+
+msgid "Copied!"
+msgstr "복사!"
+
+msgid "Copy page"
+msgstr "페이지 복사"
+
+msgid "Toggle options"
+msgstr "표시 또는 숨기 옵션"
+
+msgid "Copy Markdown link"
+msgstr "링크를 복사 (Markdown)"
+
+msgid "View page Markdown"
+msgstr "페이지를 보기 (Markdown)"
+
+msgid "View llms.txt"
+msgstr "llms.txt을 보기"
+
+msgid "Copy prompt"
+msgstr "명령어 복사"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "이 페이지가 도움이 되었나요?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "예"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "아니오"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "여러분의 피드백"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "피드백을 주셔서 감사합니다!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "아래에서 댓글을 남겨서 개선할 수 있도록 도와주세요"
+
+msgid "Submit"
+msgstr "제출"
+
+msgid "About"
+msgstr "Wagtail 소개"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail과 AI"
+
+msgid "Accessibility"
+msgstr "접근성"
+
+msgid "Sustainability"
+msgstr "지속 가능성"
+
+msgid "Security"
+msgstr "보안"
+
+msgid "Showcase"
+msgstr "사례 모음"
+
+msgid "Resources"
+msgstr "자원"
+
+msgid "Developer docs"
+msgstr "개발자를 위한 문서"
+
+msgid "Packages"
+msgstr "소프트웨어 패키지"
+
+msgid "Community"
+msgstr "지역사회"
+
+msgid "Blog"
+msgstr "블로그"
+
+msgid "Get help"
+msgstr "도움 받기"
+
+msgid "Events"
+msgstr "행사"
+
+msgid "Contributing"
+msgstr "기여하기"
+
+msgid "Get involved"
+msgstr "참여해"
+
+msgid "Roadmap"
+msgstr "로드맵"
+
+msgid "Guide on GitHub"
+msgstr "GitHub의 가이드"
+
+msgid "Issues"
+msgstr "공개된 문제"
+
+msgid "Sponsor Wagtail"
+msgstr "Wagtail 후원하기"
+
+msgid "Socials"
+msgstr "소셜 미디어"
+
+msgid "user guide"
+msgstr "사용자 가이드"
+
+msgid "dev docs"
+msgstr "개발자를 위한 문서"
+
+msgid "Search"
+msgstr "검색"
+
+msgid "Mobile menu toggle"
+msgstr "메뉴를 표시하거나 숨기기"
+
+msgid "Language"
+msgstr "언어"
+
+msgid "Home"
+msgstr "홈"
+
+msgid "Previous and next pages"
+msgstr "이전 페이지 및 다음 페이지"
+
+msgid "Previous"
+msgstr "이전"
+
+msgid "Next"
+msgstr "다음"
+
+msgid "Main menu"
+msgstr "주 메뉴"
+
+msgid "Filter pages"
+msgstr "페이지 필터링"
+
+msgid "No matching pages"
+msgstr "일치하는 페이지가 없습니다"
+
+msgid "Close search"
+msgstr "검색 닫기"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "검색 결과 (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "메인 컨텐츠로 이동"
+
+msgid "Dark"
+msgstr "어두운 테마"
+
+msgid "Dark mode"
+msgstr "어두운 모드"
+
+msgid "Light"
+msgstr "가벼운 테마"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "편집자 가이드 CMS에 오신 것을 환영합니다!"
+
+msgid "Breadcrumb"
+msgstr "브레드크럼"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "마지막 업데이트: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "뷰 Markdown"
+
+msgid "On this page"
+msgstr "이 페이지에서"
+
+msgid "Edit this page"
+msgstr "페이지 변경"
+
+msgid "Report an issue"
+msgstr "문제 보고"
+
+msgid "In this section"
+msgstr "이 부분에서"
+
+msgid "LLM Translator"
+msgstr "LLM 번역가"
+
+msgid "image"
+msgstr "이미지"
+
+msgid "test"
+msgstr "시험"
+
+msgid "No results found"
+msgstr "결과는 발견되지 않았다"

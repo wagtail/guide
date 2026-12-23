@@ -7,7 +7,7 @@
 
   &__container {
     display: flex;
-    text-decoration: none;
+    position: relative;
     flex-direction: column;
 
     @media (--large) {
@@ -15,9 +15,9 @@
     }
 
     &:hover,
-    &:focus {
+    &:focus-within {
       #{$root}__heading {
-        color: $color--primary;
+        color: var(--accent);
       }
 
       .svg-icon__animated-path {
@@ -71,9 +71,78 @@
     transition: color $transition;
   }
 
+  &__heading a {
+    color: inherit;
+    text-decoration: none;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+  }
+
   &__description {
     font-size: var(--font-size-xs);
     color: light-dark($color--grey, $color--light-grey);
     margin: 0;
+  }
+}
+
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1.25rem;
+
+  .section {
+    margin: 0;
+  }
+
+  .section__container {
+    padding: 1.5rem;
+    height: 100%;
+    box-sizing: border-box;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+
+    &::after {
+      pointer-events: none;
+      content: '→' / '';
+      position: absolute;
+      inset-inline-end: 1.5rem;
+      color: var(--accent);
+      font-size: 1.5rem;
+      transform: scaleX(var(--w-direction-factor));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &::after {
+        transition: translate 160ms ease-out;
+      }
+
+      &:is(:hover, :focus-within)::after {
+        translate: calc(0.3rem * var(--w-direction-factor));
+      }
+    }
+
+    &:is(:hover, :focus-within) {
+      background: var(--tint);
+      border-color: var(--accent);
+    }
+  }
+
+  .section__icon {
+    transform: scale(0.68);
+    transform-origin: top center;
+    margin-inline-start: -1rem;
+    flex-basis: 5rem;
+    height: 5rem;
+  }
+
+  .section__description {
+    font-size: 1rem;
   }
 }
