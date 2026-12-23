@@ -82,16 +82,3 @@ class TestLocalizedNavigation(TestCase):
             response, 'href="/ar/about/" class="nav-buttons__link" rel="prev"'
         )
         self.assertNotContains(response, 'rel="next"')
-
-    def test_neighbors_follow_the_site_root_when_a_translation_is_in_draft(self):
-        home = HomePageFactory(locale=LocaleFactory(language_code="en"))
-        home.copy_for_translation(LocaleFactory(language_code="ar"))
-        ContentPageFactory(parent=home, slug="first")
-        next_page = ContentPageFactory(parent=home, slug="second")
-
-        response = self.client.get("/ar/first/")
-
-        self.assertEqual(response.context["next"].pk, next_page.pk)
-        self.assertContains(
-            response, 'href="/en/second/" class="nav-buttons__link" rel="next"'
-        )
