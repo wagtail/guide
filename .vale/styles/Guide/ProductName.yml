@@ -1,0 +1,14 @@
+extends: existence
+message: "Spell the CMS name 'Wagtail' in prose."
+level: error
+tokens:
+  - WagTail
+  - Wag[Tt]ailCMS
+  - Wag [Tt]ail
+tests:
+  - name: incorrect casing
+    input: Sign in to WagTail.
+    contains: Guide.ProductName
+  - name: code samples
+    input: 'Use Wagtail. Keep `WagTail` literally in the example.'
+    want: ''

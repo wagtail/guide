@@ -53,14 +53,16 @@ Try [Manage pages](http://127.0.0.1:8016/en/how-to-guides/manage-pages/) for a n
 
 Run `just` to list all recipes. The ones you will use most:
 
-| Command             | Purpose                                                   |
-| ------------------- | --------------------------------------------------------- |
-| `just run`          | Run the development server.                               |
-| `just test`         | Run the backend (Django) and frontend (Vitest) tests.     |
-| `just lint`         | Lint the project with Ruff, Oxlint, Oxfmt and Stylelint.  |
-| `just e2e`          | Run the end-to-end and accessibility tests.               |
-| `just format`       | Format the project files, including Markdown.             |
-| `just translations` | Generate and compile the interface’s translation strings. |
+| Command             | Purpose                                                                                      |
+| ------------------- | -------------------------------------------------------------------------------------------- |
+| `just run`          | Run the development server.                                                                  |
+| `just test`         | Run the backend (Django) and frontend (Vitest) tests.                                        |
+| `just vale`         | Run optional [Vale checks](../content/quality.md#fast-checks-with-vale) on English Markdown. |
+| `just vale-test`    | Run the examples for the guide’s Vale rules.                                                 |
+| `just lint`         | Lint the project with Ruff, Oxlint, Oxfmt and Stylelint.                                     |
+| `just e2e`          | Run the end-to-end and accessibility tests.                                                  |
+| `just format`       | Format the project files, including Markdown.                                                |
+| `just translations` | Generate and compile the interface’s translation strings.                                    |
 
 See [Testing and QA](testing.md) for more on tests.
 

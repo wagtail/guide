@@ -1,0 +1,16 @@
+extends: existence
+message: "Replace '%s' with a description of the link destination."
+level: warning
+scope: link
+ignorecase: true
+tokens:
+  - click here
+  - learn more
+  - read more
+tests:
+  - name: vague label
+    input: '[Click here](https://guide.wagtail.org/)'
+    contains: Guide.LinkText
+  - name: descriptive label
+    input: 'Learn more about [page status](https://guide.wagtail.org/en/concepts/page-status/).'
+    want: ''

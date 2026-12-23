@@ -1,0 +1,27 @@
+extends: capitalization
+message: "Check sentence case in '%s'. Keep interface labels and names intact."
+level: warning
+scope: heading
+match: $sentence
+exceptions:
+  - Wagtail
+  - Dashboard
+  - Sidebar
+  - Explorer
+  - Admin
+  - API
+  - CMS
+  - URL
+  - StreamField
+  - Draft
+  - Snippets
+tests:
+  - name: title case
+    input: '## Manage Page History'
+    contains: Guide.Headings
+  - name: product names
+    input: '## Get started with Wagtail'
+    want: ''
+  - name: status label
+    input: '## Live + Draft'
+    want: ''

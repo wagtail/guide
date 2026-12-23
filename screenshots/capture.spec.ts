@@ -9,6 +9,7 @@ import editor from './scenarios/editor';
 import dashboard from './scenarios/dashboard';
 import settings from './scenarios/settings';
 import library from './scenarios/library';
+import moderation from './scenarios/moderation';
 
 const scenarios: Scenario[] = [
   ...pages,
@@ -19,6 +20,7 @@ const scenarios: Scenario[] = [
   ...editor,
   ...library,
   ...settings,
+  ...moderation,
 ];
 
 // Keep dashboard notices and avatars independent of external services.
@@ -32,23 +34,23 @@ async function useLocalAssets(page: Page) {
   });
 }
 
-let cookies: Cookie[];
-
-test.beforeAll(async ({ browser, baseURL }) => {
-  const login = await browser.newPage({ baseURL });
-  await useLocalAssets(login);
-  await login.goto('/admin/login/');
-  await login.locator('[name=username]').fill('admin');
-  await login.locator('[name=password]').fill('changeme');
-  await login.locator('[type=submit]').click();
-  await expect(login).toHaveURL('/admin/');
-  // Share only the login. Each shot starts with a fresh browser context.
-  cookies = await login.context().cookies();
-  await login.close();
-});
+// Reuse each demo account's login across otherwise independent contexts.
+const logins = new Map<string, Cookie[]>();
 
 async function prepare(page: Page, shot: Scenario) {
   await useLocalAssets(page);
+  const user = shot.user ?? 'admin';
+  const cookies = logins.get(user);
+  if (cookies) {
+    await page.context().addCookies(cookies);
+  } else {
+    await page.goto('/admin/login/');
+    await page.locator('[name=username]').fill(user);
+    await page.locator('[name=password]').fill('changeme');
+    await page.locator('[type=submit]').click();
+    await expect(page).toHaveURL('/admin/');
+    logins.set(user, await page.context().cookies());
+  }
   if (Array.isArray(shot.frame)) {
     const [width, height] = shot.frame;
     await page.setViewportSize({ width, height });
@@ -97,7 +99,6 @@ for (const shot of scenarios) {
   ids.add(id);
 
   test(`${id} — ${label}`, async ({ page }, testInfo) => {
-    await page.context().addCookies(cookies);
     await prepare(page, shot);
     const filename = `${id}.png`;
     const options = {

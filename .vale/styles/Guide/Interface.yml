@@ -1,0 +1,15 @@
+extends: substitution
+message: "Use '%s' for the Wagtail interface term '%s'."
+level: warning
+swap:
+  admin interface: Admin interface
+  explorer page: Explorer page
+  sidebar: Sidebar
+  dashboard: Dashboard
+tests:
+  - name: capitalization
+    input: Open the sidebar.
+    contains: Sidebar
+  - name: canonical terms
+    input: Open the Dashboard from the Sidebar.
+    want: ''

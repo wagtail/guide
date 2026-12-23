@@ -40,7 +40,9 @@ Use a brief congratulatory line at the end of a complete multi-step procedure wh
 
 ## Target audience
 
-The guide is written for **CMS users**: content editors, moderators, and administrators. People who use Wagtail but do not write code for it.
+We write for **CMS users**: [authors and editors, reviewers and moderators, and administrators](audiences.md). People who use Wagtail but do not write code for it.
+
+Where relevant, describe the access a task requires. For example, “If you can publish this page” is more precise than “If you are a moderator”. Sites can change group names and permissions.
 
 - We do not assume technical knowledge. When a feature depends on developer configuration, we say so explicitly: "developers can configure available page types when building the site."
 - When a feature may look different due to site customization, we flag it: "It's also possible that features in the **Reports** section of your Admin interface are different from the default features. This is because Wagtail is highly customizable. If this is the case, contact your web developer for more information."
@@ -54,13 +56,20 @@ The site uses a very simple structure where all pages are of the same type, thou
 
 All pages start with an opening paragraph, followed with sections of content. Sections and sub-sections consistently use heading levels, which are very useful for in-page navigation.
 
+### Task instructions
+
+- Start with the outcome and anything the reader needs before they begin. Use a numbered list when the order matters.
+- Give a starting point and the exact labels of the controls. Distinguish similar controls by location, such as **Actions** in the header and **More actions** at the bottom of the editor.
+- Give an alternative to dragging or hovering when one is available. Keep the steps usable without a screenshot.
+- End with a result the reader can check. Explain the next step if another person needs to act. For a common problem, describe what the reader sees and how to recover.
+
 ### Section index pages
 
 Top-level section pages (Concepts, How-to guides, Getting started, Releases, Reference) are concise navigation entry points. Keep them small with a short orientation paragraph. The pages will auto-generate links to all child pages within their section.
 
 ### Screenshots
 
-Screenshots are embedded inline with the relevant text. We use long, descriptive alt text that narrates the visual content of the image, for example:
+Screenshots are embedded inline with the relevant text. Describe the part of the image that helps the reader complete the task. Include the control label and enough context to locate it. Avoid repeating the surrounding instructions in full.
 
 Example alt text: "Breads page listing with expanded three dots Actions menu in the header showing seven different page actions. 'Add child page' is highlighted in red."
 
@@ -73,6 +82,8 @@ We use horizontal separators sparingly to separate major thematic breaks within 
 ## Links
 
 The guide is heavily cross-referenced with inline links. On first or prominent mention, key terms like "Admin interface", "Sidebar", and "Explorer page" link to their definition pages. Repeat links only when it improves scanning in longer sections.
+
+Use descriptive link text that makes sense out of context. Link the task name, such as “compare revisions”.
 
 We use external links more sparingly, with a strong preference for official Wagtail resources: the `wagtail.org` marketing site, or the `docs.wagtail.org` developer documentation.
 
@@ -117,6 +128,8 @@ In English prose and headings, capitalize proper names and language names such a
 
 ### Spelling
 
+Keep spelling consistent within a topic. Copy the spelling and capitalization of interface labels exactly, even when they differ from the surrounding prose.
+
 ### Canonical terms
 
 We use these specific terms consistently across the guide:
@@ -152,11 +165,13 @@ When something depends on developer configuration, we use phrases like:
 
 ### Customizability caveat
 
-We document Wagtail’s default configuration, with no customizations. When a feature may differ from the defaults, we use a recognizable pattern: "This is because Wagtail is highly customizable. If this is the case, contact your web developer for more information."
+Describe the default behavior first. Distinguish an optional feature, a permission and a site-specific example. Tell the reader what to check or whom to ask if a control is missing.
+
+For a label that includes a name chosen by the site, explain the pattern and give one example. “Select **Resubmit to** followed by the task name, such as **Resubmit to Moderators approval**.”
 
 ## Warnings, notes, and edge cases
 
-We occasionally format text as a "Note" or "Warning" as standalone paragraphs, directly after the relevant section.
+Use a standalone note after the relevant step. Put a warning before the action that creates the risk, while the reader can still change their mind.
 
 - **Note:** for supplementary information, caveats, or things the reader should keep in mind.
 - **Warning:** for destructive or irreversible actions, or information about security/data-loss risks.
@@ -166,6 +181,10 @@ Keep this special formatting to a minimum, when the noted information directly i
 - "It's also possible that…"
 - "Keep in mind that…"
 - "Note that…"
+
+## Review a task
+
+Run the [fast checks with Vale](quality.md#fast-checks-with-vale) on Markdown drafts. Check the steps on a site with the relevant permissions. Confirm labels, links, the outcome and any site-specific examples. Review the [coverage record](coverage.md) and [translation guidance](translations.md#keep-english-content-translatable) before publication. When using an AI draft, verify every proposed control, version and screenshot against the recorded source or the interface.
 
 ## Release notes guidance
 

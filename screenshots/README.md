@@ -12,7 +12,7 @@ These Playwright scenarios capture the English Wagtail admin on [Bakerydemo](htt
 
 ## Set up Bakerydemo
 
-Use a separate checkout of upstream Bakerydemo with the Wagtail release you want to document. Follow its local setup instructions, including `python manage.py migrate` and `python manage.py load_initial_data` on a fresh database. The scenarios use the default admin account (`admin` / `changeme`) and page IDs from the sample data.
+Use a separate checkout of upstream Bakerydemo with the Wagtail release you want to document. Follow its local setup instructions, including `python manage.py migrate` and `python manage.py load_initial_data` on a fresh database. The scenarios use the sample page IDs and the demo accounts `admin`, `editor` and `moderator`, each with the password `changeme`.
 
 The alias editor example needs an alias, which the stock fixtures don’t include. In the **disposable Bakerydemo checkout**, run this once after loading the fixtures. It creates a live alias of About under the homepage. The screenshot runner looks it up by its URL and never creates it itself.
 
@@ -22,6 +22,23 @@ from wagtail.models import Page
 home = Page.objects.get(pk=60)
 if not home.get_children().filter(slug='about-alias').exists():
     Page.objects.get(pk=76).specific.create_alias(parent=home, update_slug='about-alias')
+"
+```
+
+The moderation screenshots need a page with changes requested. On the same disposable site, use the default console email backend and run this once. It submits “Tracking Wild Yeast” for review and returns it to the editor with a comment. Keep “Southern Cornbread” awaiting review. The captures only open the menus and dialogs.
+
+```sh
+python manage.py shell -c "
+from django.contrib.auth import get_user_model
+from wagtail.models import Page
+users = get_user_model().objects
+page = Page.objects.get(pk=62, title='Tracking Wild Yeast')
+if not page.current_workflow_state:
+    state = page.get_workflow().start(page, users.get(username='editor'))
+    state.current_task_state.reject(
+        user=users.get(username='moderator'),
+        comment='Please explain what wild yeast is in the introduction.',
+    )
 "
 ```
 
@@ -70,6 +87,8 @@ Add an object to a feature file under [scenarios](scenarios/). Register new file
 ```
 
 The second entry gets the label `/admin/ → Click Pages` and the filename `dashboard-click-pages.png`. Changing the URL or action names changes the filename. Waits, selectors and framing have no effect on it. If two shots share a URL and actions, add a short `variant` such as `'Mobile'` to distinguish them. The suite checks for duplicate filenames before opening the browser.
+
+Set `user` to `'editor'` or `'moderator'` when the controls depend on the account. The default is `'admin'`. Use a distinct variant if two accounts visit the same URL with the same steps.
 
 ### Frame the image
 

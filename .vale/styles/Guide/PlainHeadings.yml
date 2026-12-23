@@ -1,0 +1,14 @@
+extends: existence
+message: 'Keep headings plain. Move links into the text and remove extra emphasis.'
+level: warning
+scope: raw
+nonword: true
+raw:
+  - '(?m)^#{1,6}[ \t]+[^\n]*(?:\*\*|__|\]\()'
+tests:
+  - name: bold heading
+    input: '## **Edit workflows**'
+    contains: Guide.PlainHeadings
+  - name: bold control
+    input: 'Select **Edit**.'
+    want: ''

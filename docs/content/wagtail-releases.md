@@ -16,6 +16,8 @@ The `write-release-notes` skill in [`.agents/skills`](../../.agents/skills/write
 
 ## 2. Annotate what changed
 
+Check the [feature inventory](coverage.md) against user-facing changes since the previous release, including refinements to controls, permissions, defaults and messages. Add missing tasks and flag affected instructions for review. Check the guide links supplied with feature work.
+
 Go through the guide’s content and update the pages that describe each new or changed feature. Link to them from the release page.
 
 Use the “Text (annotated)” block for anything version-specific: paragraphs, list items, and similar rich text. Set its _version_, like `8.1`, and its _change type_: _Added_, _Changed_ or _Removed_. The page shows a badge next to the content, like “Added in Wagtail 8.1”.

@@ -7,6 +7,7 @@ type Step = {
 
 export interface Scenario {
   url: string;
+  user?: 'admin' | 'editor' | 'moderator';
   variant?: string;
   frame?: string | [width: number, height: number, crop?: string];
   steps?: Step[];

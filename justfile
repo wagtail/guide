@@ -94,6 +94,14 @@ lint-frontend:
 typecheck:
     pnpm run typecheck
 
+# Check English Markdown drafts with Vale. Pass files, directories or --output=JSON.
+vale *args="content/en":
+    vale --no-global --config=.vale.ini "$@"
+
+# Test the guide's prose rules, including negative examples.
+vale-test:
+    vale --no-global test --coverage .vale/styles/Guide
+
 # Run all linters.
 lint: lint-backend lint-frontend
 
