@@ -5,8 +5,9 @@ from wagtail.api import APIField
 from wagtail.fields import RichTextField, StreamField
 from wagtail.models import Page
 
-from apps.core.models.related_pages import RelatedPagesMixin, related_pages_panel
 from apps.llms_txt.mixins import MarkdownRouteMixin
+from apps.related_pages.models import RelatedPagesMixin
+from apps.related_pages.panels import related_pages_panel
 
 from ..blocks import HOME_BLOCKS
 

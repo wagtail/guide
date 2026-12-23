@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "scout_apm.django",
     "apps.frontend",
     "apps.core",
+    "apps.related_pages",
     "apps.llms_txt",
     "apps.mcp_server",
     "apps.search",

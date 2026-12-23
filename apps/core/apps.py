@@ -6,6 +6,6 @@ class CoreConfig(AppConfig):
     name = "apps.core"
 
     def ready(self):
-        from . import agents, signals  # noqa: F401
+        from . import signals
 
         signals.register_signals()

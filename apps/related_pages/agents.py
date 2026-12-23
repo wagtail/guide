@@ -4,8 +4,9 @@ from wagtail.models import Page
 from wagtail_ai.agents.suggested_content import MAX_LIMIT, SuggestedContentAgent
 
 from apps.core.models import ContentPage, HomePage
-from apps.core.models.related_pages import suggestions_enabled
-from apps.core.vector_indexes import PageIndex, page_summary
+
+from .conf import suggestions_enabled
+from .vector_indexes import PageIndex, page_summary
 
 
 @registry.register()

@@ -10,23 +10,24 @@ See [Hosting environment](hosting-environment.md) for a diagram of the productio
 
 ## Repository layout
 
-| Path                | Contents                                                                                                         |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `apps/guide`        | Project configuration: settings per environment, URLs, API routers, WSGI entry point, Jinja2 environment.        |
-| `apps/core`         | Page models, StreamField blocks, templates, navigation, cache invalidation, structured data, CMS customizations. |
-| `apps/frontend`     | Styles, scripts and images in `static_src`, built into `static`.                                                 |
-| `apps/search`       | Search results page and JSON endpoint.                                                                           |
-| `apps/llms_txt`     | The `llms.txt` index, Markdown versions of pages, and the agent skill.                                           |
-| `apps/mcp_server`   | The [MCP server](mcp.md).                                                                                        |
-| `apps/richtext`     | Adds `id` attributes to rich text headings, for in-page links.                                                   |
-| `apps/custom_user`  | Custom user model.                                                                                               |
-| `apps/custom_media` | Custom image, rendition and document models.                                                                     |
-| `content`           | A versioned copy of the published content, and LLM evals. See its [README](../../content/README.md).             |
-| `tests/e2e`         | End-to-end and accessibility tests, with Playwright.                                                             |
-| `locale`            | Translations of the site’s interface strings.                                                                    |
-| `public`            | Files served from the site root: `robots.txt`, `favicon.ico`, and discovery files under `.well-known`.           |
-| `cloudflare`        | A Cloudflare Worker script for edge caching.                                                                     |
-| `docs`, `.agents`   | Contributor documentation, and skills for AI coding agents.                                                      |
+| Path                 | Contents                                                                                                         |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `apps/guide`         | Project configuration: settings per environment, URLs, API routers, WSGI entry point, Jinja2 environment.        |
+| `apps/core`          | Page models, StreamField blocks, templates, navigation, cache invalidation, structured data, CMS customizations. |
+| `apps/related_pages` | Related page links, their chooser and suggestions, and the HTML and Markdown lists.                              |
+| `apps/frontend`      | Styles, scripts and images in `static_src`, built into `static`.                                                 |
+| `apps/search`        | Search results page and JSON endpoint.                                                                           |
+| `apps/llms_txt`      | The `llms.txt` index, Markdown versions of pages, and the agent skill.                                           |
+| `apps/mcp_server`    | The [MCP server](mcp.md).                                                                                        |
+| `apps/richtext`      | Adds `id` attributes to rich text headings, for in-page links.                                                   |
+| `apps/custom_user`   | Custom user model.                                                                                               |
+| `apps/custom_media`  | Custom image, rendition and document models.                                                                     |
+| `content`            | A versioned copy of the published content, and LLM evals. See its [README](../../content/README.md).             |
+| `tests/e2e`          | End-to-end and accessibility tests, with Playwright.                                                             |
+| `locale`             | Translations of the site’s interface strings.                                                                    |
+| `public`             | Files served from the site root: `robots.txt`, `favicon.ico`, and discovery files under `.well-known`.           |
+| `cloudflare`         | A Cloudflare Worker script for edge caching.                                                                     |
+| `docs`, `.agents`    | Contributor documentation, and skills for AI coding agents.                                                      |
 
 Each app keeps its tests in a `tests` folder. TypeScript tests sit next to the code they cover. End-to-end tests are in `tests/e2e`, configured in `playwright.config.ts`.
 
@@ -141,7 +142,9 @@ Both record searches as query hits, which the CMS uses for promoted search resul
 
 ## AI features in the CMS
 
-The CMS uses [Wagtail AI](https://wagtail.org/wagtail-ai/) to suggest page titles and descriptions, and to describe images. `WAGTAIL_AI` in the base settings defines three providers, configured with environment variables: `default`, `translator` and `vision`.
+The CMS uses [Wagtail AI](https://wagtail.org/wagtail-ai/) to suggest page titles, descriptions and related pages, and to describe images. `WAGTAIL_AI` in the base settings configures the `default`, `translator`, `vision` and `embedding` providers.
+
+`apps/related_pages` registers `PageIndex` and the suggestion agent. Editors can always choose links manually. With the [embedding provider configured](setup.md#related-page-suggestions), the chooser can suggest public pages in the same language.
 
 ## Environments
 

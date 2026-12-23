@@ -7,7 +7,7 @@ from django.test import TestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 
 from apps.core.factories import ContentPageFactory, HomePageFactory
-from apps.core.models import RelatedPage
+from apps.related_pages.models import RelatedPage
 
 # Production uses Redis, so cache reads and writes aren't database queries
 # there. Use an in-memory cache so the counts only reflect page rendering.

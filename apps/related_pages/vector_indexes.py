@@ -13,7 +13,8 @@ from django_ai_core.contrib.index.storage.pgvector import PgVectorProvider
 from wagtail_ai.agents.base import get_llm_service
 
 from apps.core.models.content import ContentPage, get_rich_text_sources
-from apps.core.models.related_pages import suggestions_enabled
+
+from .conf import suggestions_enabled
 
 
 def page_summary(page):

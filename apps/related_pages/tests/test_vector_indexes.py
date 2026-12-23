@@ -11,8 +11,8 @@ from wagtail.models import Locale, PageViewRestriction
 from wagtail_ai.panels import AIMultipleChooserPanel
 
 from apps.core.factories import ContentPageFactory, HomePageFactory
-from apps.core.models.related_pages import related_pages_panel
-from apps.core.vector_indexes import page_summary
+from apps.related_pages.panels import related_pages_panel
+from apps.related_pages.vector_indexes import page_summary
 
 
 class TestPageSummary(TestCase):
@@ -70,7 +70,7 @@ class TestPageIndex(TestCase):
         )
         return [item["id"] for item in response.json()["data"]]
 
-    @patch("apps.core.vector_indexes.get_llm_service")
+    @patch("apps.related_pages.vector_indexes.get_llm_service")
     def test_rebuild_and_query_through_chooser(self, service):
         # Only stub the external API. Use the real registry, migrations, storage,
         # metadata filter and cosine distance ordering.

@@ -2,7 +2,7 @@ from django.test import TestCase
 from wagtail.models import PageViewRestriction
 
 from apps.core.factories import ContentPageFactory, HomePageFactory
-from apps.core.models import RelatedPage
+from apps.related_pages.models import RelatedPage
 
 
 class TestRelatedPages(TestCase):

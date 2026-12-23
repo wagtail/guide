@@ -17,9 +17,10 @@ from wagtail.search import index
 from wagtail_ai.panels import AITitleFieldPanel
 
 from apps.core.models.feedback import Feedback
-from apps.core.models.related_pages import RelatedPagesMixin, related_pages_panel
 from apps.core.page_queries import public_pages_for_request
 from apps.llms_txt.mixins import MarkdownRouteMixin
+from apps.related_pages.models import RelatedPagesMixin
+from apps.related_pages.panels import related_pages_panel
 
 from ..blocks import CONTENT_BLOCKS
 
