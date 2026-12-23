@@ -17,7 +17,7 @@
     </div>
 
     <label class="primary-nav__filter">
-        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M5 12h14M9 19h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        {% include "components/svg/filter.svg" %}
         <input type="search" data-filter autocomplete="off" aria-keyshortcuts="Control+/ Meta+/" placeholder="{% trans 'Filter pages' %}" aria-label="{% trans 'Filter pages' %}">
         <kbd dir="ltr" aria-hidden="true">Ctrl /</kbd>
     </label>

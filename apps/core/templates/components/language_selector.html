@@ -6,7 +6,7 @@
         <button class="language-selector__toggle dropdown-toggle" type="button" popovertarget="language-options{% if mobile %}-mobile{% endif %}">
             {% get_current_language as LANGUAGE_CODE %}
             {% get_language_info for LANGUAGE_CODE as current_lang %}
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></g></svg>
+            {% include "components/svg/globe.svg" %}
             <span class="u-sr-only">{% trans "Language" %}</span>
             <span class="language-selector__label" dir="auto">{{ current_lang.name_local }}</span>
         </button>
@@ -14,7 +14,7 @@
             <ul class="language-selector__dropdown dropdown-menu" id="language-options{% if mobile %}-mobile{% endif %}" popover>
                 <li class="language-selector__current" aria-current="true">
                     <bdi lang="{{ LANGUAGE_CODE }}">{{ current_lang.name_local }}</bdi>
-                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m2 8 4 4 8-8"/></svg>
+                    {% include "components/svg/check.svg" %}
                 </li>
             {% for translation in translations %}
                 {% get_language_info for translation.locale.language_code as lang %}

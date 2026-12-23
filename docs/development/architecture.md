@@ -130,6 +130,7 @@ Both record searches as query hits, which the CMS uses for promoted search resul
 ## Front end
 
 - Templates are in `apps/core/templates`, with one file per component in `components`. `base.html` is the layout for every page.
+- Keep interface SVGs in `apps/core/templates/components/svg/` and include them from Django templates so styles and scripts can target individual paths. CSS background images live in `apps/frontend/static_src/images/`.
 - Wagtail's image app config defaults renditions to native lazy loading, including images in rich text.
 - The Markdown and `llms.txt` templates are Jinja2 templates, in `apps/llms_txt/jinja2`. `apps/guide/jinja2.py` turns off HTML escaping for them.
 - Styles are written in Sass, with one file per component in `apps/frontend/static_src/scss/components`. The copy and language dropdowns use native popovers with CSS anchor positioning, and search uses a native modal dialog.
