@@ -242,3 +242,16 @@ eval-agents-trace-review *ARGS:
 # Browse translation eval results in the Inspect viewer.
 eval-view:
     uvx --from inspect-ai --python 3.12 inspect view --log-dir content/evals/translations-inspect_ai/logs
+
+# Rebuild only the demo database and its search index from synced content.
+demo-build:
+    mkdir -p .cache/guide-demo
+    uv run python manage.py migrate --settings=apps.guide.settings.demo --noinput
+    uv run python manage.py buildfixtures --settings=apps.guide.settings.demo
+    uv run python manage.py shell --settings=apps.guide.settings.demo -c "from wagtail.models import Site; Site.objects.filter(is_default_site=True).update(hostname='127.0.0.1', port=8016, site_name='Wagtail user guide')"
+    uv run python manage.py update_index --settings=apps.guide.settings.demo
+
+# Serve the isolated demo after running just demo-build.
+demo:
+    pnpm run build
+    uv run python manage.py runserver 127.0.0.1:8016 --settings=apps.guide.settings.demo

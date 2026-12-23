@@ -37,3 +37,6 @@ content/evals/translations-inspect_ai/glossary/
 /screenshots/reference/
 /screenshots/report/
 /screenshots/results/
+
+# Isolated local demo
+/.cache/guide-demo/

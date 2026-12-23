@@ -25,6 +25,14 @@ class TestBuildFixtures(TestCase):
         self.assertContains(response, 'href="/en/concepts/wagtail-interfaces/"')
         self.assertContains(response, 'id="add-edit-and-remove-images"')
         self.assertNotContains(response, "Page URL:")
+        self.assertNotContains(self.client.get(page.url + "markdown/"), "Last updated:")
+        self.assertEqual(
+            page.last_published_at.date().isoformat(),
+            read_pages()["https://guide.wagtail.org" + page.url][0]["last_modified"],
+        )
+        overview = self.client.get("/en/how-to-guides/find-your-way-around/")
+        self.assertContains(overview, 'id="the-dashboard-panels"', count=1)
+        self.assertContains(overview, 'href="#the-dashboard-panels-2"')
         self.assertNotContains(response, "guide-media.wagtail.org")
         self.assertFalse(get_image_model().objects.exists())
         self.assertEqual(

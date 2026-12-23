@@ -1,5 +1,6 @@
 import re
 from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
 from html import escape
 from io import BytesIO
 from pathlib import Path
@@ -72,8 +73,16 @@ def download_image(url):
 
 
 def rich_text(soup, pages, images):
+    anchors = set()
     for heading in soup.select("h2,h3,h4,h5,h6"):
-        heading["id"] = slugify(heading.get_text())
+        base = slugify(heading.get_text(), allow_unicode=True) or "section"
+        anchor = base
+        suffix = 2
+        while anchor in anchors:
+            anchor = f"{base}-{suffix}"
+            suffix += 1
+        anchors.add(anchor)
+        heading["id"] = anchor
     for link in soup.select("a[href]"):
         url = link["href"]
         if url in pages:
@@ -128,21 +137,17 @@ class Command(BaseCommand):
     def create_pages(self, sources, images):
         locale, _ = Locale.objects.get_or_create(language_code=settings.LANGUAGE_CODE)
         home = HomePageFactory(locale=locale)
+        # Keep snapshot dates for the byline, sitemap, JSON-LD and Markdown.
+        dates = {
+            url: datetime.fromisoformat(meta["last_modified"]).replace(tzinfo=UTC)
+            for url, (meta, _) in sources.items()
+            if meta.get("last_modified")
+        }
         metadata, soup = sources.pop(GUIDE)
         home.title = metadata["title"]
         home.search_description = metadata["description"]
         home.introduction = str(soup.p)
         home.save()
-        for code, label in [
-            ("fr", "French"),
-            ("pt-br", "Portuguese (Brazil)"),
-            ("ar", "Arabic"),
-        ]:
-            translation_locale, _ = Locale.objects.get_or_create(language_code=code)
-            translation = home.copy_for_translation(translation_locale)
-            translation.title = f"{home.title} {label}"
-            translation.save_revision().publish()
-
         # Allocate IDs first so forward references become editable page links.
         pages = {GUIDE: home}
         for url, (metadata, _) in sources.items():
@@ -159,6 +164,67 @@ class Command(BaseCommand):
             page.body = [("text", rich_text(body, pages, images))]
             page.save_revision().publish()
 
+        # A translated landing page and one section exercise both direct
+        # translations and the language selector's fallback to the homepage.
+        for code, title, intro, section_title, description in [
+            (
+                "fr",
+                "Guide d’utilisation de Wagtail",
+                "Ce guide vous aide à créer, modérer et gérer du contenu dans Wagtail.",
+                "Premiers pas",
+                "Découvrez les concepts de Wagtail grâce à nos tutoriels pas à pas.",
+            ),
+            (
+                "pt-br",
+                "Guia do usuário do Wagtail",
+                "Este guia ajuda você a criar, moderar e gerenciar conteúdo no Wagtail.",
+                "Primeiros passos",
+                "Aprenda os conceitos do Wagtail com nossos tutoriais passo a passo.",
+            ),
+            (
+                "ar",
+                "دليل مستخدم Wagtail",
+                "يساعدك هذا الدليل على إنشاء المحتوى ومراجعته وإدارته في Wagtail.",
+                "الخطوات الأولى",
+                "تعرّف على مفاهيم Wagtail من خلال دروسنا خطوة بخطوة.",
+            ),
+            (
+                "de",
+                "Wagtail-Handbuch",
+                "Dieses Handbuch hilft Ihnen, Inhalte in Wagtail zu erstellen, zu prüfen und zu verwalten.",
+                "Erste Schritte",
+                "Lernen Sie die Grundlagen von Wagtail Schritt für Schritt kennen.",
+            ),
+            (
+                "is",
+                "Handbók Wagtail",
+                "Þessi handbók hjálpar þér að búa til, yfirfara og stjórna efni í Wagtail.",
+                "Fyrstu skrefin",
+                "Lærðu grunnatriði Wagtail skref fyrir skref.",
+            ),
+        ]:
+            target, _ = Locale.objects.get_or_create(language_code=code)
+            translated = home.copy_for_translation(target)
+            section = pages[GUIDE + "getting-started/"].copy_for_translation(target)
+            section.title = section_title
+            section.search_description = description
+            section.body = [("text", RichText(f"<p>{description}</p>"))]
+            section.save_revision().publish()
+            # Copying a child updates the parent through a separate instance.
+            # Refresh before publishing so its child count survives the save.
+            translated.refresh_from_db()
+            translated.title = title
+            translated.search_description = intro
+            translated.introduction = f"<p>{intro}</p>"
+            card = {
+                "section": "tutorial",
+                "page": section,
+                "title": section_title,
+                "text": description,
+            }
+            translated.sections = [("section_grid", [card])]
+            translated.save_revision().publish()
+
         sections = []
         for heading in soup.select("h2"):
             page = pages[heading.a["href"]]
@@ -172,6 +238,10 @@ class Command(BaseCommand):
             )
         home.sections = [("section_grid", sections)]
         home.save_revision().publish()
+        for url, timestamp in dates.items():
+            Page.objects.filter(pk=pages[url].pk).update(
+                first_published_at=None, last_published_at=timestamp
+            )
 
     def create_superuser(self):
         User = get_user_model()
