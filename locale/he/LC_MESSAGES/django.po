@@ -1,141 +1,285 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: he\n"
+"Language: he\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n == 2 && n % "
 "1 == 0) ? 1: (n % 10 == 0 && n % 1 == 0 && n > 10) ? 2 : 3;\n"
 
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "הכנסו גרסה בצורת x.y, למשל 7.4 או 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · הכנסו גרסה בצורת x.y, למשל 7.4 או 8.10"
+
+msgid "Added"
+msgstr "הוספת"
+
+msgid "Changed"
+msgstr "השתנה"
+
+msgid "Removed"
+msgstr "הוסרה"
+
+msgid "Text (annotated)"
+msgstr "טקסט"
+
 msgid "Tutorial"
-msgstr ""
+msgstr "הדרכה"
 
 msgid "How-to"
-msgstr ""
+msgstr "איך?"
 
 msgid "Reference"
-msgstr ""
+msgstr "תיקון"
 
 msgid "Explanation"
-msgstr ""
+msgstr "הסבר"
 
 msgid "Section"
-msgstr ""
+msgstr "סעיף"
 
 msgid "Title"
-msgstr ""
+msgstr "כותרת"
 
 msgid "Text"
-msgstr ""
+msgstr "טקסט"
 
 msgid "Page"
-msgstr ""
+msgstr "דף"
 
 msgid "Section grid"
-msgstr ""
+msgstr "רשת סעיפים"
 
 msgid "Warning"
-msgstr ""
+msgstr "אזהרה"
 
 msgid "Note"
-msgstr ""
+msgstr "הערה"
+
+msgid "Internal links"
+msgstr "קישורים פנימיים"
+
+msgid "Linking pages"
+msgstr "דפים מקושרים"
 
 msgid "Page not found"
-msgstr ""
+msgstr "דף לא קיים"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "סליחה, לא ניתן למצוא את הדף הזה"
+
+msgid "Try:"
+msgstr "נסה:"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · הלוגו של ציפור הגג על רקע טיל"
+
+msgid "Link to section"
+msgstr "קישור לסעיף"
+
+msgid "Content copy tools"
+msgstr "כלים לשכפל תוכן"
+
+msgid "Copied!"
+msgstr "עותק!"
+
+msgid "Copy page"
+msgstr "העתקת הדף"
+
+msgid "Toggle options"
+msgstr "אפשרויות להראות או להסתיר"
+
+msgid "Copy Markdown link"
+msgstr "עותק את הקישור (Markdown)"
+
+msgid "View page Markdown"
+msgstr "דף הצפייה Markdown"
+
+msgid "View llms.txt"
+msgstr "צפה llms.txt"
+
+msgid "Copy prompt"
+msgstr "עותק את ההוראות"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "האם העמוד הזה היה מועיל?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "כן"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "לא"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "התגובה שלך"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "תודה על התגובה שלך!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "עזרו לנו להשתפר על ידי השאיר הערה למטה"
+
+msgid "Submit"
+msgstr "שליחה"
+
+msgid "About"
+msgstr "אודות"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail ובינה מלאכותית"
+
+msgid "Accessibility"
+msgstr "נגישות"
+
+msgid "Sustainability"
+msgstr "קיימות"
+
+msgid "Security"
+msgstr "אבטחה"
+
+msgid "Showcase"
+msgstr "גלריית אתרים"
+
+msgid "Resources"
+msgstr "משאבים"
+
+msgid "Developer docs"
+msgstr "התיעוד למפתחים"
+
+msgid "Packages"
+msgstr "חבילות תוכנה"
+
+msgid "Community"
+msgstr "הקהילה"
+
+msgid "Blog"
+msgstr "בלוג"
+
+msgid "Get help"
+msgstr "קבלת עזרה"
+
+msgid "Events"
+msgstr "אירועים"
+
+msgid "Contributing"
+msgstr "תרומה למיזם"
+
+msgid "Get involved"
+msgstr "תתערב"
+
+msgid "Roadmap"
+msgstr "מפת הדרך"
+
+msgid "Guide on GitHub"
+msgstr "מדריך ב GitHub"
+
+msgid "Issues"
+msgstr "נושאים פתוחים"
+
+msgid "Sponsor Wagtail"
+msgstr "מתן חסות ל־Wagtail"
+
+msgid "Socials"
+msgstr "רשתות חברתיות"
+
+msgid "user guide"
+msgstr "מדריך המשתמש"
+
+msgid "dev docs"
+msgstr "התיעוד למפתחים"
+
+msgid "Search"
+msgstr "חיפוש"
+
+msgid "Mobile menu toggle"
+msgstr "להראות או להסתיר את התפריט"
+
+msgid "Language"
+msgstr "שפה"
+
+msgid "Home"
+msgstr "דף הבית"
+
+msgid "Previous and next pages"
+msgstr "דפים קודמים ואחרים"
+
+msgid "Previous"
+msgstr "הקודם"
+
+msgid "Next"
+msgstr "הבא"
+
+msgid "Main menu"
+msgstr "תפריט ראשי"
+
+msgid "Filter pages"
+msgstr "סינון דפים"
+
+msgid "No matching pages"
+msgstr "אין דפים מתאימים"
+
+msgid "Close search"
+msgstr "סגירת החיפוש"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "תוצאות החיפוש (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "דילוג לתוכן העיקרי"
+
+msgid "Dark"
+msgstr "נושא אפל"
+
+msgid "Dark mode"
+msgstr "מצב אפל"
+
+msgid "Light"
+msgstr "נושא אור"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "ברוכים הבאים להוראת העורך CMS!"
+
+msgid "Breadcrumb"
+msgstr "מסלול ניווט"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "עדכון אחרון: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "תצוגה Markdown"
+
+msgid "On this page"
+msgstr "בעמוד זה"
+
+msgid "Edit this page"
+msgstr "עורך את הדף הזה"
+
+msgid "Report an issue"
+msgstr "לדווח על בעיה"
+
+msgid "In this section"
+msgstr "בסעיף זה"
+
+msgid "LLM Translator"
+msgstr "מתרגם LLM"
+
+msgid "image"
+msgstr "תמונה"
+
+msgid "test"
+msgstr "מבחן"
+
+msgid "No results found"
+msgstr "לא נמצאו תוצאות"

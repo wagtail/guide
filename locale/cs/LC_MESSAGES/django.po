@@ -1,141 +1,285 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: cs\n"
+"Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n "
 "<= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
 
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "Vložte verzi ve formátu x.y, např. 7.4 nebo 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · Vložte verzi ve formátu x.y, např. 7.4 nebo 8.10"
+
+msgid "Added"
+msgstr "Přidání"
+
+msgid "Changed"
+msgstr "Změna"
+
+msgid "Removed"
+msgstr "Odstraněno"
+
+msgid "Text (annotated)"
+msgstr "Text (přesněný)"
+
 msgid "Tutorial"
-msgstr ""
+msgstr "Učení"
 
 msgid "How-to"
-msgstr ""
+msgstr "Jak to udělat?"
 
 msgid "Reference"
-msgstr ""
+msgstr "Reference"
 
 msgid "Explanation"
-msgstr ""
+msgstr "Vysvětlení"
 
 msgid "Section"
-msgstr ""
+msgstr "Odsek"
 
 msgid "Title"
-msgstr ""
+msgstr "Název"
 
 msgid "Text"
-msgstr ""
+msgstr "Text"
 
 msgid "Page"
-msgstr ""
+msgstr "Stránka"
 
 msgid "Section grid"
-msgstr ""
+msgstr "Čísla oddílu"
 
 msgid "Warning"
-msgstr ""
+msgstr "Varování"
 
 msgid "Note"
-msgstr ""
+msgstr "Poznámka"
+
+msgid "Internal links"
+msgstr "Vnitřní odkazy"
+
+msgid "Linking pages"
+msgstr "Spojovací stránky"
 
 msgid "Page not found"
-msgstr ""
+msgstr "Stránka nenalezena"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "Omlouvám se, tato stránka nebyla nalezená"
+
+msgid "Try:"
+msgstr "Zkus to"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · Logo ptáka na plátní pozadí"
+
+msgid "Link to section"
+msgstr "Odkazy na oddíl"
+
+msgid "Content copy tools"
+msgstr "Přístroje pro kopírování obsahu"
+
+msgid "Copied!"
+msgstr "Kopíroval!"
+
+msgid "Copy page"
+msgstr "Kopírovat stránku"
+
+msgid "Toggle options"
+msgstr "Možnosti zobrazení nebo ukrývání"
+
+msgid "Copy Markdown link"
+msgstr "Kopírovat odkaz (Markdown)"
+
+msgid "View page Markdown"
+msgstr "Zobrazit stránku Markdown"
+
+msgid "View llms.txt"
+msgstr "Zobrazit llms.txt"
+
+msgid "Copy prompt"
+msgstr "Kopírovat instrukce"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "Pomohla ti tahle stránka?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "Ano"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "Ne"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "Vaše zpětná vazba"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "Díky za zpětnou vazbu!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "Pomozte nám zlepšit se tím, že zanecháte komentář níže"
+
+msgid "Submit"
+msgstr "Odeslat"
+
+msgid "About"
+msgstr "O projektu"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail a AI"
+
+msgid "Accessibility"
+msgstr "Přístupnost"
+
+msgid "Sustainability"
+msgstr "Udržitelnost"
+
+msgid "Security"
+msgstr "Zabezpečení"
+
+msgid "Showcase"
+msgstr "Ukázky webů"
+
+msgid "Resources"
+msgstr "Zásoby"
+
+msgid "Developer docs"
+msgstr "Dokumentace pro vývojáře"
+
+msgid "Packages"
+msgstr "Softwarové balíčky"
+
+msgid "Community"
+msgstr "Společnost"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Get help"
+msgstr "Získat pomoc"
+
+msgid "Events"
+msgstr "Akce"
+
+msgid "Contributing"
+msgstr "Jak přispět"
+
+msgid "Get involved"
+msgstr "Zapoj se do toho"
+
+msgid "Roadmap"
+msgstr "Cestovní mapa"
+
+msgid "Guide on GitHub"
+msgstr "Příručka na GitHub"
+
+msgid "Issues"
+msgstr "Otevřené otázky"
+
+msgid "Sponsor Wagtail"
+msgstr "Sponzorovat Wagtail"
+
+msgid "Socials"
+msgstr "Sociální sítě"
+
+msgid "user guide"
+msgstr "Příručka uživatelů"
+
+msgid "dev docs"
+msgstr "Dokumentace pro vývojáře"
+
+msgid "Search"
+msgstr "Hledat"
+
+msgid "Mobile menu toggle"
+msgstr "Ukázat nebo schovat menu"
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "Home"
+msgstr "Domů"
+
+msgid "Previous and next pages"
+msgstr "Předchozí a další stránky"
+
+msgid "Previous"
+msgstr "Předchozí"
+
+msgid "Next"
+msgstr "Následující"
+
+msgid "Main menu"
+msgstr "Hlavní nabídka"
+
+msgid "Filter pages"
+msgstr "Filtrovat stránky"
+
+msgid "No matching pages"
+msgstr "Žádné odpovídající stránky"
+
+msgid "Close search"
+msgstr "Zavřít vyhledávání"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "Výsledky vyhledávání (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "Přeskočit na hlavní obsah"
+
+msgid "Dark"
+msgstr "Temná téma"
+
+msgid "Dark mode"
+msgstr "Temný režim"
+
+msgid "Light"
+msgstr "Světlá téma"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "Vítejte v redakčním průvodci CMS!"
+
+msgid "Breadcrumb"
+msgstr "Drobečková navigace"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "Poslední aktualizace: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Podívejte se na Markdown"
+
+msgid "On this page"
+msgstr "Na této stránce"
+
+msgid "Edit this page"
+msgstr "Upravit stránku"
+
+msgid "Report an issue"
+msgstr "Zpráva o problému"
+
+msgid "In this section"
+msgstr "V tomto oddíle"
+
+msgid "LLM Translator"
+msgstr "Překladatel LLM"
+
+msgid "image"
+msgstr "obrázek"
+
+msgid "test"
+msgstr "zkouška"
+
+msgid "No results found"
+msgstr "Žádné výsledky"

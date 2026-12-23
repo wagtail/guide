@@ -1,18 +1,14 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: lt\n"
+"Language: lt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -20,123 +16,271 @@ msgstr ""
 "11) ? 0 : (n % 10 >= 2 && n % 10 <=9) && (n % 100 > 19 || n % 100 < 11) ? "
 "1 : n % 1 != 0 ? 2: 3);\n"
 
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "Įveskite versiją x.y formatu, pvz., 7.4 arba 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · Įveskite versiją x.y formatu, pvz., 7.4 arba 8.10"
+
+msgid "Added"
+msgstr "Didesnis"
+
+msgid "Changed"
+msgstr "Iš dalies pakeistas"
+
+msgid "Removed"
+msgstr "Atšauktas"
+
+msgid "Text (annotated)"
+msgstr "Tekstas (nuoroda)"
+
 msgid "Tutorial"
-msgstr ""
+msgstr "Mokymas"
 
 msgid "How-to"
-msgstr ""
+msgstr "Kaip?"
 
 msgid "Reference"
-msgstr ""
+msgstr "Nuoroda"
 
 msgid "Explanation"
-msgstr ""
+msgstr "Išaiškinimas"
 
 msgid "Section"
-msgstr ""
+msgstr "Skirtumas"
 
 msgid "Title"
-msgstr ""
+msgstr "Pavadinimas"
 
 msgid "Text"
-msgstr ""
+msgstr "Tekstas"
 
 msgid "Page"
-msgstr ""
+msgstr "Puslapis"
 
 msgid "Section grid"
-msgstr ""
+msgstr "Sekcijos tinklas"
 
 msgid "Warning"
-msgstr ""
+msgstr "Įstatymas"
 
 msgid "Note"
-msgstr ""
+msgstr "Pastaba"
+
+msgid "Internal links"
+msgstr "Vidiniai ryšiai"
+
+msgid "Linking pages"
+msgstr "Susijungimo puslapiai"
 
 msgid "Page not found"
-msgstr ""
+msgstr "Puslapis nerastas"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "Atsiprašau, šio puslapio nebuvo galima rasti"
+
+msgid "Try:"
+msgstr "Pabandyk:"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · Vygelės paukščių logotipas ant plonto fone"
+
+msgid "Link to section"
+msgstr "Susijungimas prie skyriaus"
+
+msgid "Content copy tools"
+msgstr "Turinio kopijavimo įrankiai"
+
+msgid "Copied!"
+msgstr "Kopiruota!"
+
+msgid "Copy page"
+msgstr "Kopijuoti puslapį"
+
+msgid "Toggle options"
+msgstr "Parodykite arba paslėpkite pasirinkimus"
+
+msgid "Copy Markdown link"
+msgstr "Kopiruokite nuorodą (Markdown)"
+
+msgid "View page Markdown"
+msgstr "Peržiūrėkite puslapį \"Markdown\""
+
+msgid "View llms.txt"
+msgstr "Žiūrėti llms.txt"
+
+msgid "Copy prompt"
+msgstr "Išrašykite instrukcijas"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "Ar šis puslapis buvo naudingas?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "Taip"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "Ne"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "Jūsų atsiliepimai"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "Ačiū už atsiliepimą!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "Padėkite mums tobulėti palikdami komentarą žemiau"
+
+msgid "Submit"
+msgstr "Siųsti"
+
+msgid "About"
+msgstr "Apie"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail ir DI"
+
+msgid "Accessibility"
+msgstr "Prieinamumas"
+
+msgid "Sustainability"
+msgstr "Tvarumas"
+
+msgid "Security"
+msgstr "Saugumas"
+
+msgid "Showcase"
+msgstr "Svetainių pavyzdžiai"
+
+msgid "Resources"
+msgstr "Rūmai"
+
+msgid "Developer docs"
+msgstr "Programėlėjų dokumentacija"
+
+msgid "Packages"
+msgstr "Programinės įrangos paketai"
+
+msgid "Community"
+msgstr "Bendrija"
+
+msgid "Blog"
+msgstr "Blogas"
+
+msgid "Get help"
+msgstr "Gauti pagalbą"
+
+msgid "Events"
+msgstr "Renginiai"
+
+msgid "Contributing"
+msgstr "Kaip prisidėti"
+
+msgid "Get involved"
+msgstr "Įtraukite į tai"
+
+msgid "Roadmap"
+msgstr "Kelio žemėlapis"
+
+msgid "Guide on GitHub"
+msgstr "GitHub vadovas"
+
+msgid "Issues"
+msgstr "Atviri klausimai"
+
+msgid "Sponsor Wagtail"
+msgstr "Remti „Wagtail“"
+
+msgid "Socials"
+msgstr "Socialiniai tinklai"
+
+msgid "user guide"
+msgstr "Naudotojo vadovas"
+
+msgid "dev docs"
+msgstr "Programėlėjų dokumentacija"
+
+msgid "Search"
+msgstr "Paieška"
+
+msgid "Mobile menu toggle"
+msgstr "Parodyti ar paslėpti meniu"
+
+msgid "Language"
+msgstr "Kalba"
+
+msgid "Home"
+msgstr "Namai"
+
+msgid "Previous and next pages"
+msgstr "Ankstesni ir tolesni puslapiai"
+
+msgid "Previous"
+msgstr "Buvęs"
+
+msgid "Next"
+msgstr "Kitas"
+
+msgid "Main menu"
+msgstr "Pagrindinis meniu"
+
+msgid "Filter pages"
+msgstr "Filtruoti puslapius"
+
+msgid "No matching pages"
+msgstr "Nėra atitinkamų puslapių"
+
+msgid "Close search"
+msgstr "Uždaryti paiešką"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "Ieškos rezultatai (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "Pereiti prie pagrindinio turinio"
+
+msgid "Dark"
+msgstr "Tamsi tema"
+
+msgid "Dark mode"
+msgstr "Tamsi režimas"
+
+msgid "Light"
+msgstr "Šviesos tema"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "Sveiki atvykę į CMS redakcijos vadovą!"
+
+msgid "Breadcrumb"
+msgstr "Naršymo kelias"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "Paskutinis atnaujintas: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Žiūrėti Markdown"
+
+msgid "On this page"
+msgstr "Šiame puslapyje"
+
+msgid "Edit this page"
+msgstr "Redaguoti šį puslapį"
+
+msgid "Report an issue"
+msgstr "Pranešimas apie problemą"
+
+msgid "In this section"
+msgstr "Šiame skyriuje"
+
+msgid "LLM Translator"
+msgstr "LLM vertėjas"
+
+msgid "image"
+msgstr "vaizdas"
+
+msgid "test"
+msgstr "bandymas"
+
+msgid "No results found"
+msgstr "Negalėjo rezultatų"

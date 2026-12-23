@@ -1,140 +1,284 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: my\n"
+"Language: my\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "x.y ဖိုရမ်မှာ ဗားရှင်းတစ်ခုထည့်ပါ။ ဥပမာ 7.4 သို့မဟုတ် 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · x.y ဖိုရမ်မှာ ဗားရှင်းတစ်ခုထည့်ပါ။ ဥပမာ 7.4 သို့မဟုတ် 8.10"
+
+msgid "Added"
+msgstr "ပေါင်းထည့်ခြင်း"
+
+msgid "Changed"
+msgstr "ပြောင်းလဲခြင်း"
+
+msgid "Removed"
+msgstr "ဖယ်ရှားခြင်း"
+
+msgid "Text (annotated)"
+msgstr "စာသား (ထည့်သွင်းကူးယူချက်)"
+
 msgid "Tutorial"
-msgstr ""
+msgstr "သင်ခန်းစာ"
 
 msgid "How-to"
-msgstr ""
+msgstr "ဘယ်လိုလုပ်ရမလဲ"
 
 msgid "Reference"
-msgstr ""
+msgstr "ရည်ညွှန်းချက်"
 
 msgid "Explanation"
-msgstr ""
+msgstr "ရှင်းလင်းချက်"
 
 msgid "Section"
-msgstr ""
+msgstr "ကဏ္ဍ"
 
 msgid "Title"
-msgstr ""
+msgstr "ခေါင်းစဥ်"
 
 msgid "Text"
-msgstr ""
+msgstr "စာသား"
 
 msgid "Page"
-msgstr ""
+msgstr "စာမျက်နှာ"
 
 msgid "Section grid"
-msgstr ""
+msgstr "အပိုင်း ဂရစ်"
 
 msgid "Warning"
-msgstr ""
+msgstr "သတိပေးချက်"
 
 msgid "Note"
-msgstr ""
+msgstr "မှတ်ချက်"
+
+msgid "Internal links"
+msgstr "ပြည်တွင်းဆက်သွယ်မှု"
+
+msgid "Linking pages"
+msgstr "ချိတ်ဆက်သော စာမျက်နှာများ"
 
 msgid "Page not found"
-msgstr ""
+msgstr "စာမျက်နှာ မတွေ့ရ"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "စိတ်မကောင်းပါဘူး၊ ဒီစာမျက်နှာကို ရှာလို့မရခဲ့ဘူး။"
+
+msgid "Try:"
+msgstr "စမ်းကြည့်ပါ။"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · စင်ပေါ်က wagtail ငှက်လက္ခဏာ"
+
+msgid "Link to section"
+msgstr "ကဏ္ဍသို့ ချိတ်ဆက်ချက်"
+
+msgid "Content copy tools"
+msgstr "အကြောင်းအရာကို ကူးယူရေး ကိရိယာများ"
+
+msgid "Copied!"
+msgstr "ကူးယူထားတယ်။"
+
+msgid "Copy page"
+msgstr "စာမျက်နှာကို ကူးယူပါ"
+
+msgid "Toggle options"
+msgstr "ပြသရန် သို့မဟုတ် ပုန်းကွယ်ရန် ရွေးချယ်မှုများ"
+
+msgid "Copy Markdown link"
+msgstr "Copy Markdown link ကို ကူးယူပါ"
+
+msgid "View page Markdown"
+msgstr "မြင်ကွင်း စာမျက်နှာ Markdown"
+
+msgid "View llms.txt"
+msgstr "llms.txt ကိုကြည့်ပါ"
+
+msgid "Copy prompt"
+msgstr "ညွှန်ကြားချက်များကို ကူးယူပါ"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "ဒီစာမျက်နှာက ကူညီခဲ့သလား။"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "ဟုတ်"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "မဟုတ်"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "သင့်ရဲ့ ပြန်ကြားချက်"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "ခင်ဗျားရဲ့ အပြန်အလှန် သုံးသပ်ချက်အတွက် ကျေးဇူးပါ။"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "အောက်မှာ မှတ်ချက်ပေးပြီး တိုးတက်အောင် ကူညီပါ။"
+
+msgid "Submit"
+msgstr "ပို့မည်"
+
+msgid "About"
+msgstr "အကြောင်း"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail နှင့် AI"
+
+msgid "Accessibility"
+msgstr "လက်လှမ်းမီအသုံးပြုနိုင်မှု"
+
+msgid "Sustainability"
+msgstr "ရေရှည်တည်တံ့မှု"
+
+msgid "Security"
+msgstr "လုံခြုံရေး"
+
+msgid "Showcase"
+msgstr "ဝဘ်ဆိုက် နမူနာများ"
+
+msgid "Resources"
+msgstr "ရင်းမြစ်များ"
+
+msgid "Developer docs"
+msgstr "ဆောက်လုပ်ရေးသမားများအတွက် မှတ်တမ်းတင်စာရွက်စာတမ်း"
+
+msgid "Packages"
+msgstr "ဆော့ဝဲအိတ်များ"
+
+msgid "Community"
+msgstr "ပြည်ထောင်စု"
+
+msgid "Blog"
+msgstr "ဘလော့"
+
+msgid "Get help"
+msgstr "အကူအညီရယူရန်"
+
+msgid "Events"
+msgstr "ပွဲများ"
+
+msgid "Contributing"
+msgstr "ပါဝင်ကူညီခြင်း"
+
+msgid "Get involved"
+msgstr "ပါဝင်ပါ"
+
+msgid "Roadmap"
+msgstr "လမ်းညွှန်ချက်"
+
+msgid "Guide on GitHub"
+msgstr "GitHub တွင် လမ်းညွှန်ချက်"
+
+msgid "Issues"
+msgstr "ပွင့်လင်းသော ကိစ္စရပ်များ"
+
+msgid "Sponsor Wagtail"
+msgstr "Wagtail ကို ပံ့ပိုးရန်"
+
+msgid "Socials"
+msgstr "လူမှုမီဒီယာ"
+
+msgid "user guide"
+msgstr "အသုံးပြုသူ လမ်းညွှန်"
+
+msgid "dev docs"
+msgstr "ဆောက်လုပ်ရေးသမားများအတွက် မှတ်တမ်းတင်စာရွက်စာတမ်း"
+
+msgid "Search"
+msgstr "ရှာဖွေရေး"
+
+msgid "Mobile menu toggle"
+msgstr "မီနူးကို ပြသပါ (သို့) ပုန်းထားပါ"
+
+msgid "Language"
+msgstr "ဘာသာစကား"
+
+msgid "Home"
+msgstr "ပင်မ"
+
+msgid "Previous and next pages"
+msgstr "ယခင်စာမျက်နှာများနှင့် နောက်စာမျက်နှာများ"
+
+msgid "Previous"
+msgstr "ယခင်က"
+
+msgid "Next"
+msgstr "နောက်တစ်ခု"
+
+msgid "Main menu"
+msgstr "ပင်မမီနူး"
+
+msgid "Filter pages"
+msgstr "စာမျက်နှာများကို စစ်ထုတ်ပါ"
+
+msgid "No matching pages"
+msgstr "ကိုက်ညီတဲ့ စာမျက်နှာတွေ မရှိဘူး။"
+
+msgid "Close search"
+msgstr "ရှာဖွေမှုကို ပိတ်ပါ"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "ရှာဖွေမှု ရလဒ်များ (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "အဓိက အကြောင်းအရာကို သွားပါ။"
+
+msgid "Dark"
+msgstr "မှောင်မိုက်သော အကြောင်းအရာ"
+
+msgid "Dark mode"
+msgstr "မှောင်မိုက် mode"
+
+msgid "Light"
+msgstr "အလင်းရောင် အကြောင်းအရာ"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "အယ်ဒီတာ လမ်းညွှန် CMS ကို ကြိုဆိုပါ!"
+
+msgid "Breadcrumb"
+msgstr "ညွှန်ကြားရေးလမ်းကြောင်း"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "နောက်ဆုံးပြုပြင်ထားသည်: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Markdown ကို ကြည့်ပါ"
+
+msgid "On this page"
+msgstr "ဒီစာမျက်နှာမှာ"
+
+msgid "Edit this page"
+msgstr "ဤစာမျက်နှာကို ပြင်ဆင်ပါ"
+
+msgid "Report an issue"
+msgstr "ကိစ္စတစ်ခု အစီရင်ခံပါ"
+
+msgid "In this section"
+msgstr "ဤအပိုဒ်တွင်"
+
+msgid "LLM Translator"
+msgstr "LLM ဘာသာပြန်သူ"
+
+msgid "image"
+msgstr "ဓာတ်ပုံ"
+
+msgid "test"
+msgstr "စမ်းသပ်မှု"
+
+msgid "No results found"
+msgstr "ရလဒ်မတွေ့ရ"

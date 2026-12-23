@@ -1,140 +1,284 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: hy\n"
+"Language: hy\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "Ներբեռնեք x.y ձեւաչափով տարբերակ, օրինակ՝ 7.4 կամ 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · Ներբեռնեք x.y ձեւաչափով տարբերակ, օրինակ՝ 7.4 կամ 8.10"
+
+msgid "Added"
+msgstr "Բացառված"
+
+msgid "Changed"
+msgstr "Փոխվել է"
+
+msgid "Removed"
+msgstr "Հեռացվել է"
+
+msgid "Text (annotated)"
+msgstr "Տեքստ (անմատագրված)"
+
 msgid "Tutorial"
-msgstr ""
+msgstr "Ուսումնական"
 
 msgid "How-to"
-msgstr ""
+msgstr "Ինչպես"
 
 msgid "Reference"
-msgstr ""
+msgstr "Հղում"
 
 msgid "Explanation"
-msgstr ""
+msgstr "Բացատրություն"
 
 msgid "Section"
-msgstr ""
+msgstr "Կողմ"
 
 msgid "Title"
-msgstr ""
+msgstr "Գլուխ"
 
 msgid "Text"
-msgstr ""
+msgstr "Տեքստ"
 
 msgid "Page"
-msgstr ""
+msgstr "էջը"
 
 msgid "Section grid"
-msgstr ""
+msgstr "հատվածային ցանց"
 
 msgid "Warning"
-msgstr ""
+msgstr "Զգուշացում"
 
 msgid "Note"
-msgstr ""
+msgstr "Նշում"
+
+msgid "Internal links"
+msgstr "Ներքին կապեր"
+
+msgid "Linking pages"
+msgstr "Կապակցող էջեր"
 
 msgid "Page not found"
-msgstr ""
+msgstr "Էջը գտնված չէ"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "Ներեցեք, այս էջը չի գտնվել:"
+
+msgid "Try:"
+msgstr "Փորձեք"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · Վագտեյլ թռչունի լոգոն փայտե ֆոնին"
+
+msgid "Link to section"
+msgstr "Կապ դեպի բաժին"
+
+msgid "Content copy tools"
+msgstr "Բովանդակության պատճենման գործիքներ"
+
+msgid "Copied!"
+msgstr "Կոպիացված!"
+
+msgid "Copy page"
+msgstr "Պատճենել էջը"
+
+msgid "Toggle options"
+msgstr "Ցուցադրել կամ թաքցնել տարբերակները"
+
+msgid "Copy Markdown link"
+msgstr "Կոմպել Markdown կապը"
+
+msgid "View page Markdown"
+msgstr "Նայեք էջը Markdown"
+
+msgid "View llms.txt"
+msgstr "Տեսնել llms.txt"
+
+msgid "Copy prompt"
+msgstr "Տեղադրել հրահանգները"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "Արդյո՞ք այս էջը օգտակար էր:"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "Այո"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "Ոչ"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "Ձեր արձագանքները"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "Շնորհակալություն ձեր արձագանքների համար:"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "Օգնեք մեզ բարելավել՝ թողնելով մեկնաբանություն ստորեւ:"
+
+msgid "Submit"
+msgstr "Ուղարկել"
+
+msgid "About"
+msgstr "Նախագծի մասին"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail և արհեստական բանականություն"
+
+msgid "Accessibility"
+msgstr "Մատչելիություն"
+
+msgid "Sustainability"
+msgstr "Կայուն զարգացում"
+
+msgid "Security"
+msgstr "Անվտանգություն"
+
+msgid "Showcase"
+msgstr "Կայքերի օրինակներ"
+
+msgid "Resources"
+msgstr "Աղբյուրներ"
+
+msgid "Developer docs"
+msgstr "Գործարարների համար նախատեսված փաստաթղթերը"
+
+msgid "Packages"
+msgstr "Ծրագրային փաթեթներ"
+
+msgid "Community"
+msgstr "Համայնք"
+
+msgid "Blog"
+msgstr "Բլոգ"
+
+msgid "Get help"
+msgstr "Ստանալ օգնություն"
+
+msgid "Events"
+msgstr "Միջոցառումներ"
+
+msgid "Contributing"
+msgstr "Ներդրում նախագծում"
+
+msgid "Get involved"
+msgstr "Մասնակցիր"
+
+msgid "Roadmap"
+msgstr "Ճանապարհային քարտեզ"
+
+msgid "Guide on GitHub"
+msgstr "GitHub- ի ուղեցույց"
+
+msgid "Issues"
+msgstr "Բաց հարցեր"
+
+msgid "Sponsor Wagtail"
+msgstr "Հովանավորել Wagtail-ը"
+
+msgid "Socials"
+msgstr "Սոցիալական ցանցեր"
+
+msgid "user guide"
+msgstr "Օգտագործողի ուղեցույց"
+
+msgid "dev docs"
+msgstr "Գործարարների համար նախատեսված փաստաթղթերը"
+
+msgid "Search"
+msgstr "Փնտրել"
+
+msgid "Mobile menu toggle"
+msgstr "Ցուցադրել կամ թաքցնել ընտրացանկը"
+
+msgid "Language"
+msgstr "Լեզու"
+
+msgid "Home"
+msgstr "Գլխավոր"
+
+msgid "Previous and next pages"
+msgstr "Նախորդ եւ հաջորդ էջեր"
+
+msgid "Previous"
+msgstr "Նախորդ"
+
+msgid "Next"
+msgstr "Հաջորդը"
+
+msgid "Main menu"
+msgstr "Գլխավոր ընտրացանկ"
+
+msgid "Filter pages"
+msgstr "Զտել էջերը"
+
+msgid "No matching pages"
+msgstr "Ոչ մի հավասար էջ"
+
+msgid "Close search"
+msgstr "Փակել որոնումը"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "Հետազոտության արդյունքները (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "Անցնել գլխավոր բովանդակությանը"
+
+msgid "Dark"
+msgstr "Սեւ թեման"
+
+msgid "Dark mode"
+msgstr "Սեւ մոդը"
+
+msgid "Light"
+msgstr "Լույսի թեման"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "Բարի գալուստ CMS խմբագրի ուղեցույցի!"
+
+msgid "Breadcrumb"
+msgstr "Նավիգացիոն ուղին"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "Վերջին անգամ թարմացվել: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Տես Markdown"
+
+msgid "On this page"
+msgstr "Այս էջում"
+
+msgid "Edit this page"
+msgstr "Թարգմանել այս էջը"
+
+msgid "Report an issue"
+msgstr "Զեկուցեք խնդրի մասին"
+
+msgid "In this section"
+msgstr "Այս բաժնում"
+
+msgid "LLM Translator"
+msgstr "LLM թարգմանիչ"
+
+msgid "image"
+msgstr "պատկեր"
+
+msgid "test"
+msgstr "փորձարկում"
+
+msgid "No results found"
+msgstr "Ոչ մի արդյունք չի հայտնաբերվել"

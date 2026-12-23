@@ -1,0 +1,284 @@
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
+msgid ""
+msgstr ""
+"Project-Id-Version: Wagtail Guide\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: zh_Hans\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "输入以 x.y 格式的版本,例如 7.4 或 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · 输入以 x.y 格式的版本,例如 7.4 或 8.10"
+
+msgid "Added"
+msgstr "已添加"
+
+msgid "Changed"
+msgstr "已更改"
+
+msgid "Removed"
+msgstr "已移除"
+
+msgid "Text (annotated)"
+msgstr "带注释的文本"
+
+msgid "Tutorial"
+msgstr "教程"
+
+msgid "How-to"
+msgstr "操作指南"
+
+msgid "Reference"
+msgstr "参考资料"
+
+msgid "Explanation"
+msgstr "概念说明"
+
+msgid "Section"
+msgstr "章节"
+
+msgid "Title"
+msgstr "标题"
+
+msgid "Text"
+msgstr "文本"
+
+msgid "Page"
+msgstr "页面"
+
+msgid "Section grid"
+msgstr "章节网格"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Note"
+msgstr "注意"
+
+msgid "Internal links"
+msgstr "内部链接"
+
+msgid "Linking pages"
+msgstr "链接到此页的页面"
+
+msgid "Page not found"
+msgstr "找不到页面"
+
+msgid "Sorry, this page could not be found."
+msgstr "抱歉，找不到此页面。"
+
+msgid "Try:"
+msgstr "请尝试以下操作："
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "蓝绿色背景上的 Wagtail 鸟形标志"
+
+msgid "Link to section"
+msgstr "本节链接"
+
+msgid "Content copy tools"
+msgstr "内容复制工具"
+
+msgid "Copied!"
+msgstr "已复制！"
+
+msgid "Copy page"
+msgstr "复制页面"
+
+msgid "Toggle options"
+msgstr "显示或隐藏选项"
+
+msgid "Copy Markdown link"
+msgstr "复制 Markdown 链接"
+
+msgid "View page Markdown"
+msgstr "查看页面的 Markdown 源码"
+
+msgid "View llms.txt"
+msgstr "查看 llms.txt"
+
+msgid "Copy prompt"
+msgstr "复制提示词"
+
+msgid "Was this page helpful?"
+msgstr "此页面对您有帮助吗？"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "No"
+msgstr "否"
+
+msgid "Your feedback"
+msgstr "您的反馈"
+
+msgid "Thanks for your feedback!"
+msgstr "感谢您的反馈！"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "请在下方留言，帮助我们改进。"
+
+msgid "Submit"
+msgstr "提交"
+
+msgid "About"
+msgstr "关于"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail 与人工智能"
+
+msgid "Accessibility"
+msgstr "无障碍访问"
+
+msgid "Sustainability"
+msgstr "可持续发展"
+
+msgid "Security"
+msgstr "安全性"
+
+msgid "Showcase"
+msgstr "案例展示"
+
+msgid "Resources"
+msgstr "资源"
+
+msgid "Developer docs"
+msgstr "开发者文档"
+
+msgid "Packages"
+msgstr "扩展包"
+
+msgid "Community"
+msgstr "社区"
+
+msgid "Blog"
+msgstr "博客"
+
+msgid "Get help"
+msgstr "获取帮助"
+
+msgid "Events"
+msgstr "活动"
+
+msgid "Contributing"
+msgstr "参与贡献"
+
+msgid "Get involved"
+msgstr "参与贡献"
+
+msgid "Roadmap"
+msgstr "路线图"
+
+msgid "Guide on GitHub"
+msgstr "GitHub 上的指南"
+
+msgid "Issues"
+msgstr "问题列表"
+
+msgid "Sponsor Wagtail"
+msgstr "赞助 Wagtail"
+
+msgid "Socials"
+msgstr "社交媒体"
+
+msgid "user guide"
+msgstr "用户指南"
+
+msgid "dev docs"
+msgstr "开发者文档"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Mobile menu toggle"
+msgstr "展开或收起移动端菜单"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Home"
+msgstr "首页"
+
+msgid "Previous and next pages"
+msgstr "上一页和下一页"
+
+msgid "Previous"
+msgstr "上一页"
+
+msgid "Next"
+msgstr "下一页"
+
+msgid "Main menu"
+msgstr "主菜单"
+
+msgid "Filter pages"
+msgstr "筛选页面"
+
+msgid "No matching pages"
+msgstr "没有匹配的页面"
+
+msgid "Close search"
+msgstr "关闭搜索"
+
+#, python-format
+msgid "Search results (%(count)s)"
+msgstr "搜索结果（%(count)s）"
+
+msgid "Skip to main content"
+msgstr "跳到主要内容"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Dark mode"
+msgstr "深色模式"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "欢迎使用编辑指南内容管理系统！"
+
+msgid "Breadcrumb"
+msgstr "面包屑导航"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "最后更新：%(last_updated)s"
+
+msgid "View Markdown"
+msgstr "查看 Markdown"
+
+msgid "On this page"
+msgstr "本页目录"
+
+msgid "Edit this page"
+msgstr "编辑此页"
+
+msgid "Report an issue"
+msgstr "报告问题"
+
+msgid "In this section"
+msgstr "本节内容"
+
+msgid "LLM Translator"
+msgstr "大语言模型翻译器"
+
+msgid "image"
+msgstr "图片"
+
+msgid "test"
+msgstr "测试"
+
+msgid "No results found"
+msgstr "未找到结果"

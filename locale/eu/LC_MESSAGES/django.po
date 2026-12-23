@@ -1,140 +1,284 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: eu\n"
+"Language: eu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "Sartu x.y formatuan dagoen bertsioa, adibidez 7.4 edo 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · Sartu x.y formatuan dagoen bertsioa, adibidez 7.4 edo 8.10"
+
+msgid "Added"
+msgstr "gehitu"
+
+msgid "Changed"
+msgstr "Aldaketa"
+
+msgid "Removed"
+msgstr "Kendu egin dute"
+
+msgid "Text (annotated)"
+msgstr "Tekstoa (adotua)"
+
 msgid "Tutorial"
-msgstr ""
+msgstr "Tutorial bat"
 
 msgid "How-to"
-msgstr ""
+msgstr "Nola egin?"
 
 msgid "Reference"
-msgstr ""
+msgstr "Erreferentzia"
 
 msgid "Explanation"
-msgstr ""
+msgstr "Azalpenak"
 
 msgid "Section"
-msgstr ""
+msgstr "Sekzioa"
 
 msgid "Title"
-msgstr ""
+msgstr "Izenburua"
 
 msgid "Text"
-msgstr ""
+msgstr "Testua"
 
 msgid "Page"
-msgstr ""
+msgstr "Orrialdea"
 
 msgid "Section grid"
-msgstr ""
+msgstr "Sektoreen sareak"
 
 msgid "Warning"
-msgstr ""
+msgstr "Oharra"
 
 msgid "Note"
-msgstr ""
+msgstr "Oharra"
+
+msgid "Internal links"
+msgstr "Barne loturak"
+
+msgid "Linking pages"
+msgstr "Lotura orriak"
 
 msgid "Page not found"
-msgstr ""
+msgstr "Ez da orririk aurkitu"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "Barkatu, orrialde hau ezin da aurkitu"
+
+msgid "Try:"
+msgstr "Saia zaitez"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · Txoriaren logotipoa tximeleta baten atzean"
+
+msgid "Link to section"
+msgstr "Atalera lotura"
+
+msgid "Content copy tools"
+msgstr "Edukien kopiak egiteko tresnak"
+
+msgid "Copied!"
+msgstr "Kopia egin dut!"
+
+msgid "Copy page"
+msgstr "Kopiatu orria"
+
+msgid "Toggle options"
+msgstr "Erakutsi edo ezkutatu aukerak"
+
+msgid "Copy Markdown link"
+msgstr "Kopia ezazu lotura. (Markdown)"
+
+msgid "View page Markdown"
+msgstr "Ikusle orria Markdown"
+
+msgid "View llms.txt"
+msgstr "Ikus dezagun llms.txt"
+
+msgid "Copy prompt"
+msgstr "Kopiatu instrukzioak"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "Lagungarria izan da orri hau?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "Bai"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "Ez"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "Zure iritzia"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "Eskerrik asko zure iritziagatik!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "Lagundu hobetzen ohar bat utziz"
+
+msgid "Submit"
+msgstr "Bidali"
+
+msgid "About"
+msgstr "Honi buruz"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail eta AA"
+
+msgid "Accessibility"
+msgstr "Irisgarritasuna"
+
+msgid "Sustainability"
+msgstr "Jasangarritasuna"
+
+msgid "Security"
+msgstr "Segurtasuna"
+
+msgid "Showcase"
+msgstr "Erakusleihoa"
+
+msgid "Resources"
+msgstr "Baliabideak"
+
+msgid "Developer docs"
+msgstr "Garatzaileentzako dokumentazioa"
+
+msgid "Packages"
+msgstr "Software paketeak"
+
+msgid "Community"
+msgstr "Komunitatea"
+
+msgid "Blog"
+msgstr "Blog bat"
+
+msgid "Get help"
+msgstr "Lortu laguntza"
+
+msgid "Events"
+msgstr "Ekitaldiak"
+
+msgid "Contributing"
+msgstr "Nola lagundu"
+
+msgid "Get involved"
+msgstr "Hartu parte"
+
+msgid "Roadmap"
+msgstr "Bide-mapa"
+
+msgid "Guide on GitHub"
+msgstr "GitHubeko gidaria"
+
+msgid "Issues"
+msgstr "Arazo irekiak"
+
+msgid "Sponsor Wagtail"
+msgstr "Babestu Wagtail"
+
+msgid "Socials"
+msgstr "Sare sozialak"
+
+msgid "user guide"
+msgstr "Erabiltzailearen gida"
+
+msgid "dev docs"
+msgstr "Garatzaileentzako dokumentazioa"
+
+msgid "Search"
+msgstr "Bilatu"
+
+msgid "Mobile menu toggle"
+msgstr "Erakutsi edo ezkutatu menua"
+
+msgid "Language"
+msgstr "Hizkuntza"
+
+msgid "Home"
+msgstr "Etxea"
+
+msgid "Previous and next pages"
+msgstr "Aurreko eta hurrengo orriak"
+
+msgid "Previous"
+msgstr "Aurrekoak"
+
+msgid "Next"
+msgstr "Hurrengoa"
+
+msgid "Main menu"
+msgstr "Menu nagusia"
+
+msgid "Filter pages"
+msgstr "Iragazi orriak"
+
+msgid "No matching pages"
+msgstr "Ez dago orrialdirik"
+
+msgid "Close search"
+msgstr "Itxi bilaketa"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "Bilaketa emaitzak (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "Zoaz oinarrizko edukietara"
+
+msgid "Dark"
+msgstr "Gaia iluna"
+
+msgid "Dark mode"
+msgstr "Modu iluna"
+
+msgid "Light"
+msgstr "Argiaren gaia"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "Ongi etorri CMS editore gidara!"
+
+msgid "Breadcrumb"
+msgstr "Navigazio ibilbidea"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "Azken eguneratua: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Markdown ikusi"
+
+msgid "On this page"
+msgstr "Orrialde honetan"
+
+msgid "Edit this page"
+msgstr "Orrialde hau editatu"
+
+msgid "Report an issue"
+msgstr "Arazo bat salatu"
+
+msgid "In this section"
+msgstr "Atal honetan"
+
+msgid "LLM Translator"
+msgstr "LLMko itzultzailea"
+
+msgid "image"
+msgstr "irudia"
+
+msgid "test"
+msgstr "azterketa"
+
+msgid "No results found"
+msgstr "Ez dago emaitzarik"

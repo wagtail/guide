@@ -1,141 +1,285 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: sl\n"
+"Language: sl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || "
 "n%100==4 ? 2 : 3);\n"
 
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "Vnesite različico v formatu x.y, npr. 7.4 ali 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · Vnesite različico v formatu x.y, npr. 7.4 ali 8.10"
+
+msgid "Added"
+msgstr "Dodatki"
+
+msgid "Changed"
+msgstr "Spremenjena"
+
+msgid "Removed"
+msgstr "Odstranjeno"
+
+msgid "Text (annotated)"
+msgstr "Tekst (opisana)"
+
 msgid "Tutorial"
-msgstr ""
+msgstr "Učenje"
 
 msgid "How-to"
-msgstr ""
+msgstr "Kako?"
 
 msgid "Reference"
-msgstr ""
+msgstr "Referenca"
 
 msgid "Explanation"
-msgstr ""
+msgstr "Razložitev"
 
 msgid "Section"
-msgstr ""
+msgstr "Sekcija"
 
 msgid "Title"
-msgstr ""
+msgstr "Naziv"
 
 msgid "Text"
-msgstr ""
+msgstr "Besedilo"
 
 msgid "Page"
-msgstr ""
+msgstr "Stran"
 
 msgid "Section grid"
-msgstr ""
+msgstr "Razdelilna mreža"
 
 msgid "Warning"
-msgstr ""
+msgstr "Opozorilo"
 
 msgid "Note"
-msgstr ""
+msgstr "Opomba"
+
+msgid "Internal links"
+msgstr "Notranje povezave"
+
+msgid "Linking pages"
+msgstr "Strani, ki povezujejo"
 
 msgid "Page not found"
-msgstr ""
+msgstr "Strani ni mogoče najti"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "Oprosti, strani ni bilo mogoče najti"
+
+msgid "Try:"
+msgstr "Poskusite:"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · Logotip ptiča na ploščadnem tleh"
+
+msgid "Link to section"
+msgstr "Povezava do oddelka"
+
+msgid "Content copy tools"
+msgstr "orodja za kopiranje vsebine"
+
+msgid "Copied!"
+msgstr "Kopiral sem jo!"
+
+msgid "Copy page"
+msgstr "Kopiraj stran"
+
+msgid "Toggle options"
+msgstr "Možnosti prikazovanja ali prikrivanja"
+
+msgid "Copy Markdown link"
+msgstr "Kopirajte povezavo Markdown"
+
+msgid "View page Markdown"
+msgstr "Ogledna stran Markdown"
+
+msgid "View llms.txt"
+msgstr "Ogled llms.txt"
+
+msgid "Copy prompt"
+msgstr "Kopirajte navodila"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "Je bila ta stran koristna?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "Da"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "Ne"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "Vaša povratna informacija"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "Hvala za povratne informacije!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "Pomagaj nam izboljšati, tako da pustiš komentar spodaj"
+
+msgid "Submit"
+msgstr "Pošlji"
+
+msgid "About"
+msgstr "O projektu"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail in umetna inteligenca"
+
+msgid "Accessibility"
+msgstr "Dostopnost"
+
+msgid "Sustainability"
+msgstr "Trajnost"
+
+msgid "Security"
+msgstr "Varnost"
+
+msgid "Showcase"
+msgstr "Primeri spletnih mest"
+
+msgid "Resources"
+msgstr "Resurse"
+
+msgid "Developer docs"
+msgstr "Dokumentacija za razvijalce"
+
+msgid "Packages"
+msgstr "Programski paketi"
+
+msgid "Community"
+msgstr "Skupnost"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Get help"
+msgstr "Poiščite pomoč"
+
+msgid "Events"
+msgstr "Dogodki"
+
+msgid "Contributing"
+msgstr "Kako prispevati"
+
+msgid "Get involved"
+msgstr "Pridruži se"
+
+msgid "Roadmap"
+msgstr "Potni načrt"
+
+msgid "Guide on GitHub"
+msgstr "Priročnik na GitHub"
+
+msgid "Issues"
+msgstr "Odprte zadeve"
+
+msgid "Sponsor Wagtail"
+msgstr "Sponzorirajte Wagtail"
+
+msgid "Socials"
+msgstr "Družbena omrežja"
+
+msgid "user guide"
+msgstr "Uporabniški vodnik"
+
+msgid "dev docs"
+msgstr "Dokumentacija za razvijalce"
+
+msgid "Search"
+msgstr "Iskanje"
+
+msgid "Mobile menu toggle"
+msgstr "Pokažite ali prikrijte meni"
+
+msgid "Language"
+msgstr "Jezik"
+
+msgid "Home"
+msgstr "Domov"
+
+msgid "Previous and next pages"
+msgstr "Predhodne in naslednje strani"
+
+msgid "Previous"
+msgstr "Prejšnja"
+
+msgid "Next"
+msgstr "Naslednja"
+
+msgid "Main menu"
+msgstr "Glavni meni"
+
+msgid "Filter pages"
+msgstr "Filtriraj strani"
+
+msgid "No matching pages"
+msgstr "Nobenih primerljivih strani"
+
+msgid "Close search"
+msgstr "Zapri iskanje"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "Rezultati iskanja (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "Preskoči na glavno vsebino"
+
+msgid "Dark"
+msgstr "Temna tema"
+
+msgid "Dark mode"
+msgstr "Temni način"
+
+msgid "Light"
+msgstr "Svetloba tema"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "Dobrodošli v vodilniku CMS!"
+
+msgid "Breadcrumb"
+msgstr "Drobtina"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "Zadnja posodobitev: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Oglejte si Markdown"
+
+msgid "On this page"
+msgstr "Na tej strani"
+
+msgid "Edit this page"
+msgstr "Uredi stran"
+
+msgid "Report an issue"
+msgstr "Poročaj o zadevi"
+
+msgid "In this section"
+msgstr "V tem oddelku"
+
+msgid "LLM Translator"
+msgstr "Prevoditelj LLM"
+
+msgid "image"
+msgstr "sliko"
+
+msgid "test"
+msgstr "preskus"
+
+msgid "No results found"
+msgstr "Nobenih rezultatov"

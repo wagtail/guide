@@ -1,141 +1,286 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: ro\n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?"
 "2:1));\n"
 
-msgid "Tutorial"
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "Introduceți o versiune în format x.y, de exemplu 7.4 sau 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
 msgstr ""
+"Wagtail · Introduceți o versiune în format x.y, de exemplu 7.4 sau 8.10"
+
+msgid "Added"
+msgstr "Adăugată"
+
+msgid "Changed"
+msgstr "Modificate"
+
+msgid "Removed"
+msgstr "Îndepărtat"
+
+msgid "Text (annotated)"
+msgstr "Text (anotat)"
+
+msgid "Tutorial"
+msgstr "Tutoriale"
 
 msgid "How-to"
-msgstr ""
+msgstr "Cum să"
 
 msgid "Reference"
-msgstr ""
+msgstr "Referință"
 
 msgid "Explanation"
-msgstr ""
+msgstr "Explicare"
 
 msgid "Section"
-msgstr ""
+msgstr "Secțiune"
 
 msgid "Title"
-msgstr ""
+msgstr "Titlu"
 
 msgid "Text"
-msgstr ""
+msgstr "Text"
 
 msgid "Page"
-msgstr ""
+msgstr "Pagină"
 
 msgid "Section grid"
-msgstr ""
+msgstr "Rețeaua de secțiuni"
 
 msgid "Warning"
-msgstr ""
+msgstr "Avertisment"
 
 msgid "Note"
-msgstr ""
+msgstr "Notă"
+
+msgid "Internal links"
+msgstr "Legături interne"
+
+msgid "Linking pages"
+msgstr "Pagini de legătură"
 
 msgid "Page not found"
-msgstr ""
+msgstr "Pagină inexistentă"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "Îmi pare rău, această pagină nu a fost găsită"
+
+msgid "Try:"
+msgstr "Încearcă:"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · Logo-ul păsării de vagheală pe fundal"
+
+msgid "Link to section"
+msgstr "Link la secțiune"
+
+msgid "Content copy tools"
+msgstr "Instrumente de copie a conținutului"
+
+msgid "Copied!"
+msgstr "Copiaţi!"
+
+msgid "Copy page"
+msgstr "Copiază pagina"
+
+msgid "Toggle options"
+msgstr "Opțiuni de afișare sau ascunde"
+
+msgid "Copy Markdown link"
+msgstr "Copiează link-ul Markdown"
+
+msgid "View page Markdown"
+msgstr "Pagina de vizualizare Markdown"
+
+msgid "View llms.txt"
+msgstr "Vezi llms.txt"
+
+msgid "Copy prompt"
+msgstr "Copiează instrucţiunile"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "Pagina asta a fost de ajutor?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "Da"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "Nu"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "Feedback-ul tău"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "Mulţumesc pentru feedback!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "Ajută-ne să ne îmbunătăţim lăsând un comentariu mai jos"
+
+msgid "Submit"
+msgstr "Trimite"
+
+msgid "About"
+msgstr "Despre"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail și IA"
+
+msgid "Accessibility"
+msgstr "Accesibilitate"
+
+msgid "Sustainability"
+msgstr "Sustenabilitate"
+
+msgid "Security"
+msgstr "Securitate"
+
+msgid "Showcase"
+msgstr "Galerie de site-uri"
+
+msgid "Resources"
+msgstr "Resurse"
+
+msgid "Developer docs"
+msgstr "Documentația pentru dezvoltatori"
+
+msgid "Packages"
+msgstr "Pachete de software"
+
+msgid "Community"
+msgstr "Comunitate"
+
+msgid "Blog"
+msgstr "Blogul"
+
+msgid "Get help"
+msgstr "Obține ajutor"
+
+msgid "Events"
+msgstr "Evenimente"
+
+msgid "Contributing"
+msgstr "Contribuții"
+
+msgid "Get involved"
+msgstr "Să te implici"
+
+msgid "Roadmap"
+msgstr "Harta de parcurs"
+
+msgid "Guide on GitHub"
+msgstr "Ghid pe GitHub"
+
+msgid "Issues"
+msgstr "Întrebări deschise"
+
+msgid "Sponsor Wagtail"
+msgstr "Sponsorizează Wagtail"
+
+msgid "Socials"
+msgstr "Rețele sociale"
+
+msgid "user guide"
+msgstr "Ghidul utilizatorului"
+
+msgid "dev docs"
+msgstr "Documentația pentru dezvoltatori"
+
+msgid "Search"
+msgstr "Căutare"
+
+msgid "Mobile menu toggle"
+msgstr "Află sau ascunde meniul"
+
+msgid "Language"
+msgstr "Limbă"
+
+msgid "Home"
+msgstr "Acasă"
+
+msgid "Previous and next pages"
+msgstr "Pagini anterioare și următoare"
+
+msgid "Previous"
+msgstr "Precedent"
+
+msgid "Next"
+msgstr "Următor"
+
+msgid "Main menu"
+msgstr "Meniu principal"
+
+msgid "Filter pages"
+msgstr "Filtrează paginile"
+
+msgid "No matching pages"
+msgstr "Nu există pagini corespunzătoare"
+
+msgid "Close search"
+msgstr "Închide căutarea"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "Rezultate de căutare (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "Sari la conținutul principal"
+
+msgid "Dark"
+msgstr "Tema întunecată"
+
+msgid "Dark mode"
+msgstr "Modul întunecat"
+
+msgid "Light"
+msgstr "Tema luminoasă"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "Bun venit la ghidul editorului CMS!"
+
+msgid "Breadcrumb"
+msgstr "Traseu de navigare"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "Ultima actualizare: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Vezi Markdown"
+
+msgid "On this page"
+msgstr "Pe această pagină"
+
+msgid "Edit this page"
+msgstr "Editează această pagină"
+
+msgid "Report an issue"
+msgstr "Raportaţi o problemă"
+
+msgid "In this section"
+msgstr "În această secțiune"
+
+msgid "LLM Translator"
+msgstr "Traducător LLM"
+
+msgid "image"
+msgstr "imaginea"
+
+msgid "test"
+msgstr "testare"
+
+msgid "No results found"
+msgstr "Nu s-au găsit rezultate"

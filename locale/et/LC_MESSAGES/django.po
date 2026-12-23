@@ -1,140 +1,284 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: et\n"
+"Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "Sisestage versioon x.y vormis, näiteks 7.4 või 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · Sisestage versioon x.y vormis, näiteks 7.4 või 8.10"
+
+msgid "Added"
+msgstr "Lisatud"
+
+msgid "Changed"
+msgstr "Muudatud"
+
+msgid "Removed"
+msgstr "Võtmine"
+
+msgid "Text (annotated)"
+msgstr "Tekst (märgitatud)"
+
 msgid "Tutorial"
-msgstr ""
+msgstr "Õppetunnid"
 
 msgid "How-to"
-msgstr ""
+msgstr "Kuidas"
 
 msgid "Reference"
-msgstr ""
+msgstr "Referent"
 
 msgid "Explanation"
-msgstr ""
+msgstr "Tähjendus"
 
 msgid "Section"
-msgstr ""
+msgstr "Seadus"
 
 msgid "Title"
-msgstr ""
+msgstr "Pealkiri"
 
 msgid "Text"
-msgstr ""
+msgstr "Tekst"
 
 msgid "Page"
-msgstr ""
+msgstr "Leht"
 
 msgid "Section grid"
-msgstr ""
+msgstr "Seadevõrk"
 
 msgid "Warning"
-msgstr ""
+msgstr "hoiatus"
 
 msgid "Note"
-msgstr ""
+msgstr "Märkus"
+
+msgid "Internal links"
+msgstr "Sisemised sidemed"
+
+msgid "Linking pages"
+msgstr "Seotud leheküljed"
 
 msgid "Page not found"
-msgstr ""
+msgstr "Lehte ei leitud"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "Vabandust, seda lehekülge ei leitud"
+
+msgid "Try:"
+msgstr "Proovi:"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · Vagtelli lindu logo teelist taustal"
+
+msgid "Link to section"
+msgstr "Seade link"
+
+msgid "Content copy tools"
+msgstr "Sisalduse kopeerimisvahendid"
+
+msgid "Copied!"
+msgstr "Koopia!"
+
+msgid "Copy page"
+msgstr "Kopeeri leht"
+
+msgid "Toggle options"
+msgstr "Näita või varjata võimalused"
+
+msgid "Copy Markdown link"
+msgstr "Kopeerida Markdown link"
+
+msgid "View page Markdown"
+msgstr "Vaatelehekülge Markdown"
+
+msgid "View llms.txt"
+msgstr "Vaata llms.txt"
+
+msgid "Copy prompt"
+msgstr "Kopeerida juhised"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "Kas see lehekülg aitas?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "Jah"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "Ei"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "Teie tagasiside"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "Tänan teie tagasisidet!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "Aita meil parandada, jättes kommentaar allpool"
+
+msgid "Submit"
+msgstr "Saada"
+
+msgid "About"
+msgstr "Projektist"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail ja tehisintellekt"
+
+msgid "Accessibility"
+msgstr "Ligipääsetavus"
+
+msgid "Sustainability"
+msgstr "Kestlikkus"
+
+msgid "Security"
+msgstr "Turvalisus"
+
+msgid "Showcase"
+msgstr "Näidissaidid"
+
+msgid "Resources"
+msgstr "Ressursid"
+
+msgid "Developer docs"
+msgstr "Arendajate dokumentatsioon"
+
+msgid "Packages"
+msgstr "Tarkvarapaked"
+
+msgid "Community"
+msgstr "Ühendus"
+
+msgid "Blog"
+msgstr "Blogi"
+
+msgid "Get help"
+msgstr "Küsi abi"
+
+msgid "Events"
+msgstr "Üritused"
+
+msgid "Contributing"
+msgstr "Panustamine"
+
+msgid "Get involved"
+msgstr "Võta osa"
+
+msgid "Roadmap"
+msgstr "Teekart"
+
+msgid "Guide on GitHub"
+msgstr "GitHub-i juhend"
+
+msgid "Issues"
+msgstr "Avatud küsimused"
+
+msgid "Sponsor Wagtail"
+msgstr "Toeta Wagtaili"
+
+msgid "Socials"
+msgstr "Sotsiaalmeedia"
+
+msgid "user guide"
+msgstr "Kasutaja juhend"
+
+msgid "dev docs"
+msgstr "Arendajate dokumentatsioon"
+
+msgid "Search"
+msgstr "Otsing"
+
+msgid "Mobile menu toggle"
+msgstr "Näita või varjata menüü"
+
+msgid "Language"
+msgstr "Keel"
+
+msgid "Home"
+msgstr "Kodu"
+
+msgid "Previous and next pages"
+msgstr "Eelmised ja järgmised lehed"
+
+msgid "Previous"
+msgstr "Eelmine"
+
+msgid "Next"
+msgstr "Järgmine"
+
+msgid "Main menu"
+msgstr "Peamenüü"
+
+msgid "Filter pages"
+msgstr "Filtreeri lehti"
+
+msgid "No matching pages"
+msgstr "Ei ole vastavaid lehti"
+
+msgid "Close search"
+msgstr "Sulge otsing"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "Otsingute tulemused (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "Otse põhisisu juurde"
+
+msgid "Dark"
+msgstr "Tumedane teema"
+
+msgid "Dark mode"
+msgstr "Tumedase režiimi"
+
+msgid "Light"
+msgstr "Valguse teema"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "Tere tulemast CMS-i redaktori juhendisse!"
+
+msgid "Breadcrumb"
+msgstr "Riivsai"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "Viimane värskendamine: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Vaadake Markdown"
+
+msgid "On this page"
+msgstr "Sellel leheküljel"
+
+msgid "Edit this page"
+msgstr "Muutke seda lehte"
+
+msgid "Report an issue"
+msgstr "Raporteerida probleemi"
+
+msgid "In this section"
+msgstr "Käesolevas osas"
+
+msgid "LLM Translator"
+msgstr "LLM tõlkija"
+
+msgid "image"
+msgstr "pilt"
+
+msgid "test"
+msgstr "uurimine"
+
+msgid "No results found"
+msgstr "Ei ole tulemusi leidnud"

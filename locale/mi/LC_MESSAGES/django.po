@@ -1,0 +1,284 @@
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
+msgid ""
+msgstr ""
+"Project-Id-Version: Wagtail Guide\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: mi\n"
+"Language: mi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "Tuhia he putanga i roto i te hōputu x.y, p.e. 7.4 ranei 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · Tuhia he putanga i roto i te hōputu x.y, p.e. 7.4 ranei 8.10"
+
+msgid "Added"
+msgstr "Tāpirihia"
+
+msgid "Changed"
+msgstr "Kua hurihia"
+
+msgid "Removed"
+msgstr "Kua tangohia"
+
+msgid "Text (annotated)"
+msgstr "Te kuputuhi (whakahuatia)"
+
+msgid "Tutorial"
+msgstr "Ngā akoranga"
+
+msgid "How-to"
+msgstr "Me pēhea te-ki-ki"
+
+msgid "Reference"
+msgstr "Te tohutoro"
+
+msgid "Explanation"
+msgstr "Whakamāramatanga"
+
+msgid "Section"
+msgstr "Te wāhanga"
+
+msgid "Title"
+msgstr "Taitara"
+
+msgid "Text"
+msgstr "Te tuhinga"
+
+msgid "Page"
+msgstr "Whārangi"
+
+msgid "Section grid"
+msgstr "Te rarangi o te waahanga"
+
+msgid "Warning"
+msgstr "He whakatupato"
+
+msgid "Note"
+msgstr "Tuhipoka"
+
+msgid "Internal links"
+msgstr "Ngā hononga ā-roto"
+
+msgid "Linking pages"
+msgstr "Ngā whārangi hono"
+
+msgid "Page not found"
+msgstr "Kāore i kitea te whārangi"
+
+msgid "Sorry, this page could not be found."
+msgstr "Ngā mihi, kāore i kitea tēnei whārangi"
+
+msgid "Try:"
+msgstr "Whakamātauria:"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · Ko te tohu o te manu whutupaoro i runga i te papanga"
+
+msgid "Link to section"
+msgstr "Tūhono ki te wāhanga"
+
+msgid "Content copy tools"
+msgstr "Ngā taputapu tāupe ihirangi"
+
+msgid "Copied!"
+msgstr "Kua kapehia!"
+
+msgid "Copy page"
+msgstr "Tāruatia te whārangi"
+
+msgid "Toggle options"
+msgstr "Whakaatuhia, hunahia rānei ngā kōwhiringa"
+
+msgid "Copy Markdown link"
+msgstr "Tārua te hononga Markdown"
+
+msgid "View page Markdown"
+msgstr "Tirohia te whārangi Markdown"
+
+msgid "View llms.txt"
+msgstr "Tirohia te llms.txt"
+
+msgid "Copy prompt"
+msgstr "Tāruahia ngā tohutohu"
+
+msgid "Was this page helpful?"
+msgstr "He āwhina tēnei whārangi?"
+
+msgid "Yes"
+msgstr "Āe"
+
+msgid "No"
+msgstr "Kāo"
+
+msgid "Your feedback"
+msgstr "Ko tō urupare"
+
+msgid "Thanks for your feedback!"
+msgstr "Mauruuru mo tō urupare!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "Āwhina i a mātou kia pai ake mā te waiho i tētahi kōrero i raro nei"
+
+msgid "Submit"
+msgstr "Tukuna"
+
+msgid "About"
+msgstr "Mō Wagtail"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail me te atamai hangahanga"
+
+msgid "Accessibility"
+msgstr "Āheitanga uru"
+
+msgid "Sustainability"
+msgstr "Toitūtanga"
+
+msgid "Security"
+msgstr "Haumarutanga"
+
+msgid "Showcase"
+msgstr "Ngā tauira pae tukutuku"
+
+msgid "Resources"
+msgstr "Ngā rauemi"
+
+msgid "Developer docs"
+msgstr "Te tuhinga mō ngā kaiwhakawhanake"
+
+msgid "Packages"
+msgstr "Ko nga kohinga raupaparorohiko"
+
+msgid "Community"
+msgstr "Ko te hapori"
+
+msgid "Blog"
+msgstr "Te rangitaki"
+
+msgid "Get help"
+msgstr "Tikina he āwhina"
+
+msgid "Events"
+msgstr "Ngā takahanga"
+
+msgid "Contributing"
+msgstr "Te whai wāhi mai"
+
+msgid "Get involved"
+msgstr "Whakauru atu ki a koe"
+
+msgid "Roadmap"
+msgstr "He mahere ara"
+
+msgid "Guide on GitHub"
+msgstr "He aratohu i runga i GitHub"
+
+msgid "Issues"
+msgstr "Ngā take tuwhera"
+
+msgid "Sponsor Wagtail"
+msgstr "Tautokona a Wagtail"
+
+msgid "Socials"
+msgstr "Pāpāho pāpori"
+
+msgid "user guide"
+msgstr "Aratohu kaiwhakamahi"
+
+msgid "dev docs"
+msgstr "Te tuhinga mō ngā kaiwhakawhanake"
+
+msgid "Search"
+msgstr "Haha"
+
+msgid "Mobile menu toggle"
+msgstr "Whakaaturia, huna rānei te tahua"
+
+msgid "Language"
+msgstr "Reo"
+
+msgid "Home"
+msgstr "Kāinga"
+
+msgid "Previous and next pages"
+msgstr "Ngā whārangi o mua me ngā whārangi whai ake"
+
+msgid "Previous"
+msgstr "Tuhinga o mua"
+
+msgid "Next"
+msgstr "I muri mai"
+
+msgid "Main menu"
+msgstr "Tahua matua"
+
+msgid "Filter pages"
+msgstr "Tātari whārangi"
+
+msgid "No matching pages"
+msgstr "Kāore he whārangi ōrite"
+
+msgid "Close search"
+msgstr "Katia te rapunga"
+
+#, python-format
+msgid "Search results (%(count)s)"
+msgstr "Ngā hua rapu (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "Haere ki te ihirangi matua"
+
+msgid "Dark"
+msgstr "He kaupapa pouri"
+
+msgid "Dark mode"
+msgstr "Te aratau pouri"
+
+msgid "Light"
+msgstr "He kaupapa marama"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "Nau mai ki te aratohu kaituhi CMS!"
+
+msgid "Breadcrumb"
+msgstr "Te ara whakatere"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "I whakahoutia whakamutunga: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Tirohia te Markdown"
+
+msgid "On this page"
+msgstr "I tēnei whārangi"
+
+msgid "Edit this page"
+msgstr "Whakarerekē i tēnei whārangi"
+
+msgid "Report an issue"
+msgstr "Whakatika i tētahi take"
+
+msgid "In this section"
+msgstr "I tēnei wāhanga"
+
+msgid "LLM Translator"
+msgstr "Ko te kaiwhakamaori LLM"
+
+msgid "image"
+msgstr "whakaahua"
+
+msgid "test"
+msgstr "whakamātautau"
+
+msgid "No results found"
+msgstr "Kaore he hua i kitea"

@@ -1,22 +1,36 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-09 15:03+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: nl\n"
+"Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "Voer een versie in x.y-formaat in, bijvoorbeeld 7.4 of 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · Voer een versie in x.y-formaat in, bijvoorbeeld 7.4 of 8.10"
+
+msgid "Added"
+msgstr "Gevoegd"
+
+msgid "Changed"
+msgstr "Veranderd"
+
+msgid "Removed"
+msgstr "Verwijderd"
+
+msgid "Text (annotated)"
+msgstr "Tekst (opgemerkt)"
 
 msgid "Tutorial"
 msgstr "Tutorial"
@@ -51,74 +65,152 @@ msgstr "Waarschuwing"
 msgid "Note"
 msgstr "Let op"
 
+msgid "Internal links"
+msgstr "Interne verbindingen"
+
+msgid "Linking pages"
+msgstr "Linkpagina's"
+
 msgid "Page not found"
 msgstr "Pagina niet gevonden"
 
 msgid "Sorry, this page could not be found."
 msgstr "Sorry, deze pagina kon niet worden gevonden."
 
+msgid "Try:"
+msgstr "Probeer het eens"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtailvogel logo op een teel achtergrond"
+
+msgid "Link to section"
+msgstr "Link naar sectie"
+
+msgid "Content copy tools"
+msgstr "Tools voor het kopiëren van inhoud"
+
+msgid "Copied!"
+msgstr "Ik heb hem gekopieerd"
+
+msgid "Copy page"
+msgstr "Pagina kopiëren"
+
+msgid "Toggle options"
+msgstr "Vertonen of verbergen"
+
+msgid "Copy Markdown link"
+msgstr "Kopieer de link (Markdown)"
+
+msgid "View page Markdown"
+msgstr "Bekijk pagina Markdown"
+
+msgid "View llms.txt"
+msgstr "Bekijk llms.txt"
+
+msgid "Copy prompt"
+msgstr "Kopieer de instructies"
+
 msgid "Was this page helpful?"
 msgstr "Is deze pagina nuttig?"
 
-msgid "This page was helpful"
-msgstr "Deze pagina is nuttig"
+msgid "Yes"
+msgstr "Ja"
 
-msgid "Happy"
-msgstr "Blij"
-
-msgid "This page could be improved"
-msgstr "Deze pagina is voor verbetering vatbaar"
-
-msgid "Unhappy"
-msgstr "Niet blij"
-
-msgid "Help us improve by telling what you missed"
-msgstr "Help ons verbeteren door te vertellen wat je mist"
+msgid "No"
+msgstr "Nee"
 
 msgid "Your feedback"
 msgstr "Jouw feedback"
 
+msgid "Thanks for your feedback!"
+msgstr "Bedankt voor je feedback!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "Help ons om te verbeteren door een commentaar hieronder te achterlaten"
+
 msgid "Submit"
 msgstr "Verzenden"
 
-msgid "User guide"
+msgid "About"
+msgstr "Over Wagtail"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail en AI"
+
+msgid "Accessibility"
+msgstr "Toegankelijkheid"
+
+msgid "Sustainability"
+msgstr "Duurzaamheid"
+
+msgid "Security"
+msgstr "Beveiliging"
+
+msgid "Showcase"
+msgstr "Voorbeelden"
+
+msgid "Resources"
+msgstr "Hulpbronnen"
+
+msgid "Developer docs"
+msgstr "De documentatie voor ontwikkelaars"
+
+msgid "Packages"
+msgstr "Softwarepakketten"
+
+msgid "Community"
+msgstr "Gemeenschap"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Get help"
+msgstr "Hulp krijgen"
+
+msgid "Events"
+msgstr "Evenementen"
+
+msgid "Contributing"
+msgstr "Bijdragen"
+
+msgid "Get involved"
+msgstr "Doe mee"
+
+msgid "Roadmap"
+msgstr "Routekaart"
+
+msgid "Guide on GitHub"
+msgstr "Gids op GitHub"
+
+msgid "Issues"
+msgstr "Open vraagstukken"
+
+msgid "Sponsor Wagtail"
+msgstr "Sponsor Wagtail"
+
+msgid "Socials"
+msgstr "Sociale media"
+
+msgid "user guide"
 msgstr "Gebruikersgids"
 
-msgid "Toggle the search form"
-msgstr "Zoekformulier-schakelaar"
-
-msgid "Mobile menu toggle"
-msgstr "Mobielmenu-schakelaar"
+msgid "dev docs"
+msgstr "De documentatie voor ontwikkelaars"
 
 msgid "Search"
 msgstr "Zoeken"
 
-msgid "Skip to main content"
-msgstr "Ga naar de inhoud"
+msgid "Mobile menu toggle"
+msgstr "Mobielmenu-schakelaar"
 
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr "JavaScript is nodig om te schakelen tussen licht en donker."
+msgid "Language"
+msgstr "Taal"
 
-msgid "Dark"
-msgstr "Donker"
+msgid "Home"
+msgstr "Home"
 
-msgid "Toggle between dark and light theme"
-msgstr "Schakel tussen licht en donker thema"
-
-msgid "Light mode"
-msgstr "Licht thema"
-
-msgid "Dark mode"
-msgstr "Donker thema"
-
-msgid "Light"
-msgstr "Licht"
-
-msgid "On this page"
-msgstr "Op deze pagina"
-
-msgid "image"
-msgstr "afbeelding"
+msgid "Previous and next pages"
+msgstr "Vorige en volgende pagina's"
 
 msgid "Previous"
 msgstr "Vorige"
@@ -126,15 +218,85 @@ msgstr "Vorige"
 msgid "Next"
 msgstr "Volgende"
 
-msgid "No results found"
-msgstr "Geen resultaten gevonden"
+msgid "Main menu"
+msgstr "Hoofdmenu"
 
-msgid "Home"
-msgstr "Home"
+msgid "Filter pages"
+msgstr "Pagina’s filteren"
 
-msgid "Thanks for your feedback!"
-msgstr "Bedankt voor je feedback!"
+msgid "No matching pages"
+msgstr "Geen overeenkomstige pagina's"
+
+msgid "Close search"
+msgstr "Zoeken sluiten"
 
 #, python-format
 msgid "Search results (%(count)s)"
 msgstr "Zoekresultaten (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "Ga naar de inhoud"
+
+msgid "Dark"
+msgstr "Donker"
+
+msgid "Dark mode"
+msgstr "Donker thema"
+
+msgid "Light"
+msgstr "Licht"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "Welkom bij de CMS!"
+
+msgid "Breadcrumb"
+msgstr "Kruimelpad"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "Laatste bijgewerkt: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Bekijk Markdown"
+
+msgid "On this page"
+msgstr "Op deze pagina"
+
+msgid "Edit this page"
+msgstr "Wijzig deze pagina"
+
+msgid "Report an issue"
+msgstr "Een probleem melden"
+
+msgid "In this section"
+msgstr "In deze sectie"
+
+msgid "LLM Translator"
+msgstr "LLM-vertaler"
+
+msgid "image"
+msgstr "afbeelding"
+
+msgid "test"
+msgstr "test"
+
+msgid "No results found"
+msgstr "Geen resultaten gevonden"
+
+#~ msgid "Happy"
+#~ msgstr "Blij"
+
+#~ msgid "Unhappy"
+#~ msgstr "Niet blij"
+
+#~ msgid "Toggle between dark and light theme"
+#~ msgstr "Schakel tussen licht en donker thema"
+
+#~ msgid "Light mode"
+#~ msgstr "Licht thema"
+
+#~ msgid "Toggle the search form"
+#~ msgstr "Zoekformulier-schakelaar"
+
+#~ msgid "JavaScript is required to toggle light/dark mode."
+#~ msgstr "JavaScript is nodig om te schakelen tussen licht en donker."
