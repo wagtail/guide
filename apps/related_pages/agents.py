@@ -5,7 +5,7 @@ from wagtail_ai.agents.suggested_content import MAX_LIMIT, SuggestedContentAgent
 from apps.core.models import ContentPage
 
 from .conf import suggestions_enabled
-from .vector_indexes import PageIndex, page_summary
+from .vector_indexes import SUMMARY_LENGTH, PageIndex, page_summary
 
 
 @registry.register()
@@ -30,7 +30,7 @@ class LocalizedSuggestedContentAgent(SuggestedContentAgent):
 
         # Wagtail AI sends the current page first, followed by seen and chosen IDs.
         current_id = exclude_pks[0]
-        query = content.strip()[:1000]
+        query = " ".join(content.split())[:SUMMARY_LENGTH]
         if current_id.startswith("new:"):
             locale_id = current_id.removeprefix("new:")
             if not locale_id.isdecimal():

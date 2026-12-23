@@ -48,8 +48,9 @@ class TestPageIndex(TestCase):
         self.client.force_login(get_user_model().objects.create_superuser("admin"))
         self.home = HomePageFactory()
         self.source = ContentPageFactory(title="Images")
-        self.first = ContentPageFactory(title="Images and captions")
+        # Create the weaker match first so insertion order cannot pass the test.
         self.second = ContentPageFactory(title="Documents")
+        self.first = ContentPageFactory(title="Images and captions")
         self.chosen = ContentPageFactory(title="Images already selected")
 
     def suggest(self, limit=3, current_id=None):
@@ -87,7 +88,7 @@ class TestPageIndex(TestCase):
                     SimpleNamespace(
                         embedding=[1.0, 0.0]
                         if text.startswith("Images")
-                        else [0.0, 1.0]
+                        else [2.0, 3.0]
                     )
                     for text in texts
                 ]

@@ -11,17 +11,21 @@ from django_ai_core.contrib.index import (
 )
 from django_ai_core.contrib.index.storage.pgvector import PgVectorProvider
 from wagtail_ai.agents.base import get_llm_service
+from wagtail_ai.agents.suggested_content import MAX_LIMIT
 
 from apps.core.models.content import ContentPage, get_rich_text_sources
 
 from .conf import suggestions_enabled
 
+SUMMARY_LENGTH = 1000
+
 
 def page_summary(page):
-    """Keep each page within one 1,000-character ModelSource chunk."""
+    """Keep each page within one ModelSource chunk."""
     html = " ".join(get_rich_text_sources(page.body))
     text = BeautifulSoup(html, "html.parser").get_text(" ", strip=True)
-    return "\n".join(filter(None, [page.title, page.search_description, text]))[:1000]
+    summary = "\n".join(filter(None, [page.title, page.search_description, text]))
+    return summary[:SUMMARY_LENGTH]
 
 
 class PageSource(ModelSource):
@@ -52,16 +56,21 @@ class PageIndex(VectorIndex):
         super().__init__()
 
     def _matches(self, query, locale_id):
-        if connection.vendor != "sqlite":
-            return self.search_documents(query).filter(locale_id=str(locale_id))
-
-        # SQLite stores VectorField as text but has no cosine distance operator.
-        # For a local demo we can rank the vectors for one language in Python.
         documents = self.storage_provider.model.objects.filter(
             index_name=self.storage_provider.index_name,
             metadata__locale_id=str(locale_id),
         )
         vector = self.embedding_transformer.embed_string(query)
+        if connection.vendor == "postgresql":
+            # Rank in PostgreSQL and avoid fetching every vector and summary.
+            return (
+                documents.annotate_with_distance(vector)
+                .order_by("distance")
+                .only("metadata")
+            )
+
+        # SQLite stores VectorField as text but has no cosine distance operator.
+        # For a local demo we can rank the vectors for one language in Python.
         norm = math.hypot(*vector)
 
         def cosine_distance(document):
@@ -70,7 +79,7 @@ class PageIndex(VectorIndex):
                 return math.inf
             return 1 - math.sumprod(vector, document.vector) / denominator
 
-        return sorted(documents, key=cosine_distance)
+        return sorted(documents.only("metadata", "vector"), key=cosine_distance)
 
     def related_pages(self, query, locale_id, exclude_pks, limit):
         # Recheck visibility at query time. Pages may have been unpublished,
@@ -78,8 +87,9 @@ class PageIndex(VectorIndex):
         matches = self._matches(query, locale_id)
         ids = [
             match.metadata["pk"]
-            for match in matches[:100]
+            for match in matches[:MAX_LIMIT]
             if str(match.metadata["pk"]) not in exclude_pks
         ]
-        pages = self.sources[0].queryset.filter(locale_id=locale_id).in_bulk(ids)
+        visible = self.sources[0].queryset.filter(locale_id=locale_id)
+        pages = visible.only("title").in_bulk(ids)
         return [pages[pk] for pk in ids if pk in pages][:limit]
