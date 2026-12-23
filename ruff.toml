@@ -25,5 +25,6 @@ select = [
 # Django models after the shell bootstrap, so those rules don't apply.
 [lint.per-file-ignores]
 "content/evals/**/*.py" = ["T20", "E402"]
+"scripts/*.py" = ["T20"]
 
 fixable = ["C4", "E", "F", "I", "UP"]

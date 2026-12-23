@@ -230,3 +230,12 @@ curl --silent -I https://docs.wagtail.org/en/stable/editor_manual/browser_issues
 ```
 
 For each URL returned by this script, make sure it resolves with a 200 on the site.
+
+These redirects are set up in the `wagtail` project on Read the Docs. To change them, edit `DESIRED` in `scripts/rtd_editor_manual_redirects.py`, then run it with a Read the Docs API token in `RTD_API_TOKEN`, either in your environment or in `.env`:
+
+```sh
+scripts/rtd_editor_manual_redirects.py            # preview changes
+scripts/rtd_editor_manual_redirects.py --wet-run  # apply them
+```
+
+The script starts by listing the redirects it finds, so keep its output in case you need to restore them.
