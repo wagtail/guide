@@ -6,9 +6,20 @@ test('homepage loads with title and sections', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: /Wagtail User Guide/i }),
   ).toBeVisible();
-  await expect(
-    page.getByRole('link', { name: /Getting started/i }).first(),
-  ).toBeVisible();
+  const card = page.locator('.section').filter({
+    has: page.getByRole('heading', { name: 'Getting started' }),
+  });
+  const link = card.getByRole('link');
+  await expect(link).toHaveAccessibleName('Getting started');
+  await expect(card.getByRole('heading').getByRole('link')).toBeVisible();
+
+  // The link overlay should cover the description too.
+  const description = card.locator('p');
+  await description.scrollIntoViewIfNeeded();
+  const bounds = await description.boundingBox();
+  if (!bounds) throw new Error('Missing card description');
+  await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + 5);
+  await expect(page).toHaveURL(/\/en\/getting-started\/$/);
 });
 
 test('skip link is a direct body child and bypasses navigation', async ({
@@ -27,8 +38,10 @@ test('skip link is a direct body child and bypasses navigation', async ({
 
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#main-content$/);
+  const main = page.getByRole('main');
+  await expect(main).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('main').getByRole('link').first()).toBeFocused();
+  await expect(main.getByRole('button', { name: 'Copy page' })).toBeFocused();
 });
 
 test('getting started section page loads', async ({ page }) => {

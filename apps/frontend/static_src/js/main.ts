@@ -10,9 +10,18 @@ import { initContentMetrics } from './content-metrics';
 import MobileMenu from './mobile-menu';
 import CopyButton from './copy-button';
 import { initDropdowns } from './dropdown';
+import { initNavigation, initOutline } from './navigation';
+
+if (/Mac|iPhone|iPad/.test(navigator.platform)) {
+  document.querySelectorAll('.header kbd, .primary-nav kbd').forEach((key) => {
+    key.textContent = key.textContent.replace('Ctrl', '⌘');
+  });
+}
 
 initSectionLink();
 initActiveNavItem();
+initNavigation();
+initOutline();
 handleFeedback();
 initContentMetrics();
 
@@ -46,6 +55,10 @@ function initSearch(searchModal: HTMLDialogElement, searchJsonUrl: string) {
   )
     return;
 
+  searchModal
+    .querySelector('.search__close')
+    ?.addEventListener('click', () => searchModal.close());
+
   let searchRequest: AbortController | undefined;
 
   const injectResultsInHTML = (results: SearchResult[]) => {
@@ -61,7 +74,7 @@ function initSearch(searchModal: HTMLDialogElement, searchJsonUrl: string) {
     resultsCountHeading.classList.add('autocomplete__count');
     resultsCountContainer.appendChild(resultsCountHeading);
 
-    results.forEach((result, index) => {
+    results.forEach((result) => {
       const resultDiv = document.createElement('a');
       resultDiv.dir = 'auto';
       const resultHeading = document.createElement('h3');
@@ -82,12 +95,6 @@ function initSearch(searchModal: HTMLDialogElement, searchJsonUrl: string) {
       resultDiv.classList.add('autocomplete__row');
       resultHeading.classList.add('autocomplete__heading');
       resultsDiv.appendChild(resultDiv);
-
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          resultDiv.classList.add('is-visible');
-        }, index * 400);
-      });
     });
   };
 
@@ -131,6 +138,13 @@ function initSearch(searchModal: HTMLDialogElement, searchJsonUrl: string) {
     searchRequest?.abort();
     searchContainer.classList.remove('is-loading');
     updateSearch();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if (!searchModal.open) searchToggle.click();
+    }
   });
 
   searchToggle.addEventListener('click', () => {

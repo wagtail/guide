@@ -3,6 +3,8 @@ class CopyButton {
     return '[data-copy-widget]';
   }
 
+  private feedbackTimer?: number;
+  private originalLabel: string;
   private markdownURL: string;
   private markdownPath: string;
   private copyPage: HTMLButtonElement;
@@ -34,6 +36,7 @@ class CopyButton {
 
     this.markdownURL = markdownURL;
     this.markdownPath = markdownPath;
+    this.originalLabel = copyPage.textContent;
     this.copyPage = copyPage;
     this.copyLink = copyLink;
     this.copyPrompt = copyPrompt;
@@ -85,12 +88,14 @@ class CopyButton {
   }
 
   showFeedback(btn: HTMLButtonElement) {
-    const btnText = btn.textContent;
-
+    window.clearTimeout(this.feedbackTimer);
+    const status = this.node.querySelector('[role="status"]');
     btn.textContent = this.node.dataset.successText ?? '';
+    if (status) status.textContent = btn.textContent;
 
-    setTimeout(() => {
-      btn.textContent = btnText;
+    this.feedbackTimer = window.setTimeout(() => {
+      btn.textContent = this.originalLabel;
+      if (status) status.textContent = '';
     }, 2000);
   }
 }

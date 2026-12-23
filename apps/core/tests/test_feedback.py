@@ -103,34 +103,20 @@ class TestFeedback(TestCase):
         res = self.client.get(self.target_page.url)
         self.assertContains(
             res,
-            '<div class="feedback__status" role="status" tabindex="-1" dir="auto" '
+            '<div class="feedback__status" role="status" aria-label="Your feedback" tabindex="-1" dir="auto" '
             'data-feedback-status data-feedback-confirmation="Thanks for your feedback!"></div>',
             html=True,
         )
 
-    def test_feedback_buttons_use_native_popovers(self):
+    def test_feedback_buttons_have_visible_labels(self):
         response = self.client.get(self.target_page.url)
         soup = BeautifulSoup(response.content, "html.parser")
-
-        cases = [
-            ("happy", "Happy", "This page was helpful"),
-            ("unhappy", "Unhappy", "This page could be improved"),
-        ]
-        for feedback, label, description in cases:
+        for feedback, label in [("happy", "Yes"), ("unhappy", "No")]:
             with self.subTest(feedback=feedback):
                 button = soup.select_one(f"[data-{feedback}-button]")
-                popover_id = f"feedback-{feedback}-tooltip"
-                self.assertEqual(button["aria-label"], label)
-                self.assertEqual(button["aria-describedby"], popover_id)
-                self.assertEqual(button["popovertarget"], popover_id)
-                self.assertEqual(button["popovertargetaction"], "show")
-                self.assertIn("data-feedback-tooltip-target", button.attrs)
-                self.assertNotIn("data-bs-toggle", button.attrs)
-
-                popover = soup.find(id=popover_id)
-                self.assertEqual(popover["popover"], "auto")
-                self.assertEqual(popover["role"], "tooltip")
-                self.assertEqual(popover.get_text(strip=True), description)
+                self.assertEqual(button.get_text(strip=True), label)
+                self.assertEqual(button.svg["aria-hidden"], "true")
+                self.assertNotIn("popovertarget", button.attrs)
 
     def test_csrf_token_exists(self):
         cookie = self.client.cookies.get(settings.CSRF_COOKIE_NAME)

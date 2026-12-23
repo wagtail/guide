@@ -3,6 +3,7 @@
 .nav-buttons {
   display: flex;
   justify-content: space-between;
+  gap: 0.75rem;
   margin-bottom: ($gutter * 3);
   flex-direction: column;
 
@@ -14,15 +15,21 @@
     display: flex;
     align-items: center;
     padding: ($gutter * 0.5) $gutter;
-    border: 1px solid light-dark($color--off-black, $color--light-grey);
+    border: 1px solid var(--line);
     border-radius: $border-radius--lg;
-    color: light-dark($color--blue, $color--white);
+    color: var(--accent);
     text-decoration: none;
     transition: color $transition;
     margin-bottom: ($gutter * 0.5);
 
     @media (--medium) {
       margin-bottom: 0;
+    }
+
+    &:is(:hover, :focus-visible) {
+      border-color: var(--accent);
+      background: var(--tint);
+      color: var(--accent);
     }
 
     svg {
@@ -40,7 +47,7 @@
   }
 
   &__label {
-    font-size: var(--font-size-xs);
+    font-size: 1rem;
     font-weight: 700;
   }
 }

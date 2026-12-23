@@ -2,19 +2,30 @@
 
 // stylelint-disable declaration-no-important
 // Using !important because we want to enforce only one style is used across the UI.
-// Remove :focus selectors once we stop supporting Safari 15.4.
 
 // Set global focus outline styles so they are consistent across the UI,
 // without individual components having to explicitly define focus styles.
 *:focus-visible {
-  outline: $focus-outline-width solid $color-focus-outline !important;
+  outline: $focus-outline-width solid
+    var(--focus-color, #{$color-focus-outline}) !important;
+  outline-offset: 2px;
 }
 
-*:focus {
-  outline: $focus-outline-width solid $color-focus-outline !important;
+.primary-nav__filter:has(input:focus-visible) {
+  outline: $focus-outline-width solid var(--focus-color);
+  outline-offset: -1px;
 
-  &:not(:focus-visible) {
+  input:focus-visible {
     outline: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
   }
 }
 

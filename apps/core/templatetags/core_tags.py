@@ -23,7 +23,6 @@ def header(context):
 
     page = context.get("page")
     return {
-        "site_title": home.title,
         "home": home,
         "page": page,
         "request": context.get("request"),
@@ -81,22 +80,32 @@ def hreflangs(context):
 @register.inclusion_tag("components/language_selector.html", takes_context=True)
 def language_selector(context, mobile=False):
     page = context.get("page")
-    if not page:
-        return {"page": None, "translations": []}
-
+    home = context.get("home")
     request = context.get("request")
-    # Like hreflangs, skip translations with no URL: they are live but not
-    # reachable through a site, and {% pageurl %} would render href="None".
-    translations = [
-        translation
-        for translation in page.get_translations().live().select_related("locale")
-        if translation.get_url(request)
+
+    def available(source):
+        if not source:
+            return []
+        return [
+            item
+            for item in source.get_translations()
+            .live()
+            .public()
+            .select_related("locale")
+            if item.get_url(request)
+        ]
+
+    translations = available(page)
+    translated = {item.locale_id for item in translations}
+    homes = [
+        item
+        for item in available(home if home != page else None)
+        if item.locale_id not in translated
     ]
     return {
-        "page": page,
         "request": request,
         "translations": translations,
-        "LANGUAGE_CODE": get_language(),
+        "homes": homes,
         "mobile": mobile,
     }
 
@@ -124,3 +133,12 @@ def structured_data(context, site):
     return format_html(
         '<script type="application/ld+json">{}</script>', mark_safe(payload)
     )
+
+
+@register.simple_tag
+def edit_url(page):
+    """Only offer edits for pages included in the repository snapshot."""
+    path = (page.url or "").strip("/")
+    if path.startswith("en/") and (settings.BASE_DIR / f"content/{path}.md").is_file():
+        return f"https://github.com/wagtail/guide/edit/main/content/{path}.md"
+    return ""

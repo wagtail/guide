@@ -4,9 +4,11 @@ import { initSectionLink } from '.';
 describe('initSectionLink', () => {
   beforeEach(() => {
     document.body.innerHTML = `
+          <main data-section-link="Link to section">
             <h1 id="title">Title</h1>
             <h2>No id</h2>
             <h3 id="subsection">Subsection</h3>
+          </main>
         `;
   });
 
@@ -18,6 +20,7 @@ describe('initSectionLink', () => {
       '#title',
       '#subsection',
     ]);
+    expect(links[0].getAttribute('aria-label')).toBe('Link to section – Title');
     expect(links[0].textContent).toBe('¶');
     expect(links[0].parentElement?.id).toBe('title');
   });

@@ -1,6 +1,7 @@
 @use '../variables' as *;
 
 .footer {
+  --focus-color: #{$color--white};
   background-color: light-dark($color--blue, $color--black);
   // For High-contrast mode users
   border-top: 1px solid $color--blue;
@@ -12,24 +13,20 @@
     margin-bottom: ($gutter * 2);
 
     @media (--small) {
-      grid-column: 1 / span 2;
       padding: 1px 1px 30px 1px;
     }
 
     @media (--medium) {
       grid-template-columns: 1fr 1fr;
-      grid-column: 1 / span 2;
     }
 
     @media (--large) {
-      grid-column: 1 / span 9;
       grid-template-columns: 1fr 1fr 1fr;
     }
   }
 
   &__legal {
     font-size: var(--font-size-xxs);
-    grid-column: 1 / span 4;
 
     a {
       color: $color--light-teal;
@@ -47,5 +44,35 @@
 .link-block {
   @media (--small) {
     padding: 10px;
+  }
+}
+
+.footer__container {
+  padding-inline: 1.5rem;
+  box-sizing: border-box;
+}
+
+.footer__resources {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  padding-block: 2rem;
+  border-block: 1px solid rgba($color--white, 0.3);
+  font-size: 1rem;
+
+  h2 {
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+  }
+
+  a {
+    display: block;
+    color: $color--light-teal;
+    text-decoration: none;
+    padding-block: 0.2rem;
+  }
+
+  a:hover {
+    text-decoration: underline;
   }
 }

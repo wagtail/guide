@@ -4,7 +4,7 @@ test('search dialog focuses the input, shows results and restores focus', async 
   page,
 }) => {
   await page.goto('/en/');
-  const toggle = page.getByRole('button', { name: 'Toggle the search form' });
+  const toggle = page.getByRole('button', { name: 'Search', exact: true });
   const dialog = page.getByRole('dialog', { name: 'Search' });
   const input = dialog.getByRole('textbox', { name: 'Search' });
 
@@ -17,12 +17,16 @@ test('search dialog focuses the input, shows results and restores focus', async 
   ).toBeVisible();
 
   await page.keyboard.press('Tab');
+  await expect(
+    dialog.getByRole('button', { name: 'Close search' }),
+  ).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(dialog.getByRole('link').first()).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(toggle).toBeFocused();
 
-  await toggle.press('Enter');
+  await page.keyboard.press('Control+k');
   await expect(input).toHaveValue('');
   await page.mouse.click(1, 1);
   await expect(dialog).toBeHidden();
@@ -107,4 +111,168 @@ test.describe('mobile page controls', () => {
     await page.locator('#language-options-mobile a[hreflang="fr"]').tap();
     await expect(page).toHaveURL(/\/fr\/$/);
   });
+});
+
+test('filtering reveals results without overwriting collapsed sections', async ({
+  page,
+}) => {
+  await page.goto('/en/');
+  const toggle = page.getByRole('button', {
+    name: 'How-to guides',
+    exact: true,
+  });
+  const child = page
+    .locator('.primary-nav')
+    .getByRole('link', { name: 'Manage users and roles' });
+  await toggle.click();
+  await page.reload();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(child).toBeHidden();
+  const filter = page.getByRole('searchbox', { name: 'Filter pages' });
+  await filter.fill('USER');
+  await expect(child).toBeVisible();
+  await filter.fill('nonexistent');
+  await expect(page.getByText('No matching pages')).toBeVisible();
+  await filter.clear();
+  await expect(child).toBeHidden();
+  await toggle.click();
+  await expect(child).toBeVisible();
+});
+
+test('GitHub actions reflect the available content snapshot', async ({
+  page,
+}) => {
+  await page.goto('/en/reference/');
+  const edit = page.getByRole('link', { name: 'Edit this page' });
+  await expect(edit).toHaveAttribute(
+    'href',
+    'https://github.com/wagtail/guide/edit/main/content/en/reference.md',
+  );
+  await page.goto('/en/how-to-guides/manage-users-and-roles/');
+  await expect(edit).toHaveAttribute(
+    'href',
+    'https://github.com/wagtail/guide/edit/main/content/en/how-to-guides/manage-users-and-roles.md',
+  );
+  const report = await page
+    .getByRole('link', { name: 'Report an issue' })
+    .getAttribute('href');
+  expect(new URL(report ?? '').searchParams.get('body')).toContain(
+    '/en/how-to-guides/manage-users-and-roles/',
+  );
+});
+
+test('keyboard filtering highlights matches and moves focus to the first result', async ({
+  page,
+}) => {
+  await page.goto('/en/');
+  await page.keyboard.press('Control+/');
+  const filter = page.getByRole('searchbox', { name: 'Filter pages' });
+  await expect(filter).toBeFocused();
+  await filter.fill('uSer');
+  const result = page
+    .locator('.primary-nav')
+    .getByRole('link', { name: 'Manage users and roles' });
+  await expect(result.locator('mark')).toHaveText('user');
+  await filter.press('ArrowDown');
+  await expect(result).toBeFocused();
+  await page.keyboard.press('Control+/');
+  await filter.press('Escape');
+  await expect(filter).toHaveValue('');
+  await expect(result.locator('mark')).toHaveCount(0);
+});
+
+test('body-only search queries return indexed pages in the dialog', async ({
+  page,
+}) => {
+  await page.goto('/en/');
+  await page.keyboard.press('Control+k');
+  const dialog = page.getByRole('dialog', { name: 'Search' });
+  await dialog.getByRole('textbox').fill('autosave');
+  await expect(
+    dialog.getByRole('link', { name: /Manage pages/ }),
+  ).toBeVisible();
+});
+
+test('language menu distinguishes translated sections from homepage links', async ({
+  page,
+}) => {
+  await page.goto('/en/getting-started/');
+  const language = page.getByRole('button', { name: /Language.*English/ });
+  await language.press('ArrowDown');
+  await expect(
+    page.locator('#language-options [aria-current="true"]'),
+  ).toHaveText('English');
+  const french = page.locator('#language-options a[hreflang="fr"]');
+  await expect(french).toHaveAttribute('href', '/fr/getting-started/');
+  await french.click();
+  await expect(
+    page.getByRole('heading', { name: 'Premiers pas' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Rechercher', exact: true }),
+  ).toBeVisible();
+  await page.goto('/en/how-to-guides/manage-pages/');
+  await language.click();
+  await expect(french).toHaveAttribute('href', '/fr/');
+  await expect(french).toContainText('Home');
+});
+
+test('theme announces its state and search has a keyboard close button', async ({
+  page,
+}) => {
+  await page.goto('/en/');
+  const theme = page.getByRole('button', { name: 'Dark mode' });
+  const before = await theme.getAttribute('aria-pressed');
+  await theme.press('Enter');
+  await expect(theme).toHaveAttribute(
+    'aria-pressed',
+    String(before !== 'true'),
+  );
+  await page.keyboard.press('Control+k');
+  await page.getByRole('button', { name: 'Close search' }).press('Enter');
+  await expect(
+    page.getByRole('button', { name: 'Search', exact: true }),
+  ).toBeFocused();
+});
+
+test('outline marks a short final section when the article ends', async ({
+  page,
+}) => {
+  // Leave room to scroll even with the image-free test fixtures.
+  await page.setViewportSize({ width: 1366, height: 850 });
+  await page.goto('/en/getting-started/overview/');
+  const links = page.locator('.outline a');
+  await expect(links.first()).toHaveAttribute('aria-current', 'location');
+  await page.locator('.article__body .streamfield').evaluate((article) => {
+    article.scrollIntoView({ block: 'end' });
+  });
+  await expect(links.last()).toHaveAttribute('aria-current', 'location');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(links.first()).toHaveAttribute('aria-current', 'location');
+});
+
+test('header tab order follows the links and search stays on screen', async ({
+  page,
+}) => {
+  await page.goto('/en/');
+  await expect(
+    page.getByRole('navigation', { name: 'Main menu', exact: true }),
+  ).toBeVisible();
+  const header = page.getByRole('banner');
+  const site = header.getByRole('link', { name: 'wagtail.org' });
+  const docs = header.getByRole('link', { name: 'dev docs' });
+  const search = header.getByRole('button', { name: 'Search', exact: true });
+  const theme = header.getByRole('button', { name: 'Dark mode' });
+
+  await site.press('Tab');
+  await expect(docs).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(search).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog')).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Tab');
+  await expect(theme).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(header.getByRole('button', { name: /Language/ })).toBeFocused();
 });

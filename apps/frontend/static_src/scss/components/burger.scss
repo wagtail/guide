@@ -2,8 +2,7 @@
 
 /* stylelint-disable no-descending-specificity */
 .burger {
-  $root: &;
-  display: inline-block;
+  display: block;
   position: relative;
   width: $tap-target-size;
   height: $tap-target-size;
@@ -14,72 +13,44 @@
 
   &:hover,
   &:focus {
-    #{$root}__line {
+    .burger__line {
       background-color: light-dark($color--primary, $color--light-teal);
     }
   }
 
   &__line {
     position: absolute;
-    inset: auto auto auto 50%;
-    display: block;
+    inset: 50% auto auto 50%;
     width: 21px;
     height: 3px;
     border-radius: 4px;
     background-color: light-dark($color--black, $color--white);
-    opacity: 1;
-    transform: translateX(-50%) rotate(0deg);
+    transform: translate(-50%, -50%);
     transition:
-      top $transition,
-      width $transition,
       opacity $transition,
       transform $transition,
-      background-color $transition,
-      left $transition;
+      background-color $transition;
 
-    .is-open & {
-      width: 27px;
-      height: 4px;
+    &:first-child {
+      transform: translate(-50%, calc(-50% - 8px));
     }
 
-    &:nth-child(1) {
-      top: 10px;
-
-      .is-open & {
-        inset: 15px auto auto 50%;
-        width: 0%;
-      }
+    &:last-child {
+      transform: translate(-50%, calc(-50% + 8px));
     }
 
-    &:nth-child(2),
-    &:nth-child(3) {
-      top: 18px;
-
-      .is-open & {
-        opacity: 1;
-        inset: 18px auto auto 8px;
-      }
+    .is-open &:first-child,
+    .is-open &:last-child {
+      opacity: 0;
+      transform: translate(-50%, -50%);
     }
 
-    &:nth-child(2) {
-      .is-open & {
-        transform: rotate(45deg);
-      }
+    .is-open &:nth-child(2) {
+      transform: translate(-50%, -50%) rotate(45deg);
     }
 
-    &:nth-child(3) {
-      .is-open & {
-        transform: rotate(-45deg);
-      }
-    }
-
-    &:nth-child(4) {
-      top: 26px;
-
-      .is-open & {
-        width: 0%;
-        inset: 15px auto auto 50%;
-      }
+    .is-open &:nth-child(3) {
+      transform: translate(-50%, -50%) rotate(-45deg);
     }
   }
 }

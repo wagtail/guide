@@ -44,7 +44,9 @@ Models are in `apps/core/models`, and blocks in `apps/core/blocks.py`.
 
 Navigation comes from the page tree rather than from separate menu models:
 
-- The header menu lists the live pages shown in menus, down to three levels below the homepage (`header` in `apps/core/templatetags/core_tags.py`).
+- The filterable sidebar lists the live pages shown in menus, down to three levels below the homepage (`header` in `apps/core/templatetags/core_tags.py`).
+- The browser stores section choices in local storage by page path. Filtering temporarily expands branches and keeps ancestors of matching titles visible.
+- The article and its structured data share the same breadcrumb ancestors. The GitHub edit link appears when the English URL matches a synced Markdown file in `content/en/`. Edits there are suggestions for maintainers to apply in the CMS. The next sync replaces the snapshot.
 - “Previous” and “next” links follow the tree Wagtail routes for the current site and language, skipping pages without public links (`ContentPage.get_context`).
 - “On this page” is built from the `h2` to `h4` headings in the page body's stored rich text (`create_table_of_contents`), which link to the `id` attributes added by `apps/richtext`. Reading the stored HTML avoids resolving rich-text links again.
 
@@ -60,7 +62,7 @@ CMS customizations are in `apps/core/wagtail_hooks.py`: the dashboard panel and 
 - Machine translation uses `LLMTranslator` in `apps/core/translator.py`. It treats bold and italic text as labels from the Wagtail interface, and gives the model Wagtail’s official translations of those labels as a glossary.
 - When a page isn’t translated, the 404 page links to the same page in other languages (`get_fallback_pages` in `apps/core/views.py`).
 - The XML sitemap omits alternate links for translations that Wagtail cannot resolve to a URL (`GuideSitemap` in `apps/core/sitemaps.py`).
-- Interface strings are in `locale` (`django.po`). The search dialog and feedback form provide translated messages for JavaScript in their templates. Update the catalogs with `just translations`. `yesglot.toml` configures their machine translation with Yesglot.
+- Interface strings are in `locale` (`django.po`). The search dialog and feedback form provide translated messages for JavaScript in their templates. Use `just makemessages` to extract changes, edit the `.po` files, then run `just translations` to refresh and compile them. Catalogs cover disabled languages too, including Haitian Creole, Māori and generic Chinese. These three need additional Django language support before activation. Use Django’s locale directory casing, including `pt_BR`, `zh_Hans` and `zh_Hant`. Review machine translations with a fluent speaker before releasing a locale. `yesglot.toml` configures their machine translation with Yesglot.
 - Right-to-left languages get `dir="rtl"` on the page. Styles use logical properties like `margin-inline`, so most layouts mirror without separate rules.
 - The guide used to have one copy of its content per Wagtail version, with URLs like `/en-6.0.x/`. `VersionedUrlRedirectMiddleware` redirects those to the current URLs.
 - HTML pages requested with `target_version=latest` still link to the clean canonical URL and omit hreflang links in the HTML head.
@@ -97,7 +99,7 @@ Changes to pages have to reach each of these caches:
 
 HTML pages aren’t cached at the edge for now. See [#519](https://github.com/wagtail/guide/issues/519) and [#498](https://github.com/wagtail/guide/issues/498) for the decisions in progress.
 
-Both language selectors list live translations that Wagtail can resolve to a URL for the current request. The desktop selector’s fragment name is versioned in both the template and its invalidator so a deploy can bypass cached links from the previous version.
+Both language selectors list public, live translations with a reachable URL. Where only the homepage is available, the link is labelled “Home” and omitted from the page’s SEO alternates. Search and error views also offer these homepage links. Desktop and mobile fragments have separate cache keys. Publishing, unpublishing or moving a homepage invalidates selectors across the site.
 
 Read the docstring of `apps/core/signals.py` before changing what the cached navigation links or language selector display: anything they show has to be covered by a signal.
 
@@ -108,7 +110,7 @@ Template fragments and `llms.txt` output are stored in Django’s cache: Redis i
 The site serves its content to AI agents in several ways:
 
 - `/llms.txt` and `/en/llms.txt`: the English index. Other language prefixes, such as `/fr/llms.txt`, list live, public pages with Markdown URLs in the corresponding translation. The indexes are cached per site and language (`apps/llms_txt/views.py`).
-- Markdown for every page, converted from the page’s HTML (`MarkdownRouteMixin` in `apps/llms_txt/mixins.py`). Add `/markdown/` to a page’s URL, or request the page with an `Accept: text/markdown` header. Elements with a `data-markdown-ignore` attribute are left out.
+- Markdown for every page, converted from the page’s HTML (`MarkdownRouteMixin` in `apps/llms_txt/mixins.py`). Add `/markdown/` to a page’s URL, or request the page with an `Accept: text/markdown` header. Elements with a `data-markdown-ignore` attribute are left out, including breadcrumbs, inline actions and feedback. WebMCP reads the localized Markdown index from the page’s `rel="index"` link and offers feedback only on pages with a feedback form.
 - An agent skill, under `/.well-known/agent-skills/`.
 - The [MCP server](mcp.md) at `/mcp`, and [WebMCP](https://webmachinelearning.github.io/webmcp/) tools registered in the browser (`apps/frontend/static_src/js/webmcp`).
 - The Wagtail API: read-only at `/api/v2/`, and the v3 preview at `/api/v3-preview/`.
@@ -121,7 +123,7 @@ Markdown responses chosen from the `Accept` header are marked as private, becaus
 Search uses Wagtail’s database search backend, on live public pages in the current language that have URLs in the tree Wagtail serves for the active site (`apps/search/views.py`):
 
 - `/<language>/search/` is the results page.
-- `/<language>/search_json/` returns results as JSON, matching partial words. The search dialog template supplies the localized URL to both the dialog and WebMCP.
+- `/<language>/search_json/` returns results as JSON, matching partial words in titles first. If there are no matches, it searches the full text, including page bodies. The search dialog template supplies the localized URL to both the dialog and WebMCP.
 
 Both record searches as query hits, which the CMS uses for promoted search results. Searches through MCP aren’t recorded.
 

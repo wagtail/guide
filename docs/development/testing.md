@@ -55,7 +55,7 @@ Use these browser scenarios to check the parts of the site your change affects.
 - **On a review app**. Pull requests from branches of this repository get one, with the same sample content. Log in to its CMS as the `admin` user from the fixtures.
 - **In production**, after a deployment. Only make changes there that you would make as an editor.
 
-The sample content has a homepage in English, French, Portuguese (Brazil) and Arabic, and the sections from `content/en/` in English only.
+The sample content includes a homepage and Getting started section in every enabled language. The rest of the synced guide is in English.
 
 ### What to test
 
@@ -74,6 +74,18 @@ Use the keyboard only for the scenarios that happen on the site, to check focus 
 
 ### Site navigation
 
+Check that the sidebar is announced as “Main menu”. On desktop, tab from the logo through wagtail.org, dev docs, Search, the theme toggle and the language selector. Check that search stays within the viewport in English and Arabic. Verify that the five footer groups wrap on smaller screens and that “This Week in Wagtail” opens the newsletter signup page.
+
+Check that the mobile menu icon stays centered in the header when opened and closed. On the homepage, check that Copy page sits beside the title when space allows and wraps below it on narrow screens.
+
+At desktop and ultrawide widths, check that the sidebar meets the viewport edge while the text stays at a comfortable reading width. On the homepage, tab to each card and confirm the link name contains just its heading. Clicking the description or illustration should follow the same link.
+
+Open the language menu in both themes. Check that the selected language has a check mark and that links to translated homepages have a Home label when the page is unavailable.
+
+Collapse a section and reload. Filter for a page inside it, then clear the filter. The section should return to its collapsed state. Repeat with the mobile menu. Use Ctrl+/ or Command+/ to focus the filter. Check the highlighted text, press Down to reach the first match, then refocus the filter and press Escape to clear it. Check that Ctrl+K or Command+K opens search.
+
+On a long page, check that the current heading is highlighted as you scroll. Scroll to the end of the article and check that the final section is active, then scroll back up. With reduced motion enabled, the marker and sidebar sections should change immediately. Check that “Edit this page” opens the corresponding synced English Markdown file, when available, and that “Report an issue” includes the page URL.
+
 1. Go to the homepage.
 2. Go to the “How-to” page.
 3. Go to the first content page within “How-to”.
@@ -86,15 +98,15 @@ Use the keyboard only for the scenarios that happen on the site, to check focus 
 ### Site search
 
 1. Go to the homepage.
-2. Open the search form by focusing on the header search icon and pressing <kbd>Enter</kbd>.
+2. Open the search form by focusing on the header search icon and pressing <kbd>Enter</kbd>. Check that the dialog opens below the button without covering it. With always-visible scrollbars enabled, the header and page content should stay in place when the dialog opens and closes.
 3. Type “collections” in the search field. Check that results appear and focus stays in the field. With a screen reader, check that the result count is announced.
 4. Type “potato” and check that the count is zero. Press <kbd>Escape</kbd> and check that focus returns to the search button.
 
 ### Feedback form
 
 1. Go to a content page.
-2. Go to the feedback form at the end of the page.
-3. Activate the “Happy” button with the keyboard. Focus should move to the confirmation, and pressing Tab should reach the comment field.
+2. Find the feedback form below the page outline on desktop or after the article on mobile.
+3. Check that “Yes” and “No” appear next to the faces without tooltips. Activate “Yes” with the keyboard. Focus should move to the confirmation, and pressing Tab should reach the comment field.
 4. Add further details and submit the comment. Focus should return to the confirmation if it was still on the form.
 5. With network throttling enabled, repeat each submission and Tab to a link outside the feedback area while the request is pending. Focus should stay there when the response arrives.
 6. In the CMS, check that the feedback and its details are saved, under “Feedback items” in the snippets.
@@ -107,7 +119,8 @@ Use the keyboard only for the scenarios that happen on the site, to check focus 
 
 ### Languages
 
-1. On the homepage, switch to French with the language selector. The French homepage should show, with the interface in French.
+1. On the homepage, switch to French with the language selector. The French homepage should show, with the interface in French. Try the same switch from Getting started. It should open “Premiers pas”. On Manage pages, verify that the French option explicitly points to the homepage. Repeat with the mobile menu and keyboard.
+   Check the focus ring on the filter, the result count announcement and the zero-results message. Switch themes and confirm that the pressed state follows dark mode. Open search, tab to the close button and activate it. Focus should return to the search trigger.
 2. Go to a page that isn’t translated. In production, change `/en/` to `/fr/` in the URL of a page that only exists in English. Locally, go to `/fr/test404/how-to-guides/manage-users-and-roles/`. The “page not found” page should link to the English page.
 3. Check a right-to-left layout. Go to an Arabic page, like the homepage at `/ar/`. Check for overlaps and clipped text. Check that the Wagtail logo keeps its orientation. If an Arabic page has directional artwork such as the tutorial icon, check that it follows the reading direction.
 

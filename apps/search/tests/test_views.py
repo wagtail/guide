@@ -4,6 +4,7 @@ from django.db import connection
 from django.test import TestCase
 from django.test.utils import CaptureQueriesContext
 from wagtail.models import Page, Site
+from wagtail.rich_text import RichText
 
 from apps.core.factories import ContentPageFactory, HomePageFactory, LocaleFactory
 
@@ -30,6 +31,14 @@ class TestSearchJson(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), [])
+
+    def test_body_search_when_no_title_matches(self):
+        page = ContentPageFactory(
+            parent=self.section,
+            title="Page history",
+            body=[("text", RichText("<p>Autosave preserves draft changes.</p>"))],
+        )
+        self.assertEqual([r["id"] for r in self.search("autosave")], [page.pk])
 
     def test_parent_section(self):
         page = ContentPageFactory(parent=self.section, title="Zebra page")

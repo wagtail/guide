@@ -1,15 +1,27 @@
 {% load core_tags i18n wagtail_cache wagtailcore_tags %}
 {% get_current_language as LANGUAGE_CODE %}
 
-<nav class="primary-nav" data-mobile-menu>
+<nav class="primary-nav" data-mobile-menu id="guide-navigation" aria-label="{% trans 'Main menu' %}">
     <div class="primary-nav__tools">
         {% include "components/theme_toggle.html" %}
         {% if page.has_markdown_route %}
             {% include "components/copy_button.html" with mobile=True %}
         {% endif %}
-        {% language_selector mobile=True %}
+        {% if page %}
+            {% wagtailcache 86400 mobile_language_selector_v4 LANGUAGE_CODE page.id %}
+                {% language_selector mobile=True %}
+            {% endwagtailcache %}
+        {% else %}
+            {% language_selector mobile=True %}
+        {% endif %}
     </div>
 
+    <label class="primary-nav__filter">
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M5 12h14M9 19h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" data-filter autocomplete="off" aria-keyshortcuts="Control+/ Meta+/" placeholder="{% trans 'Filter pages' %}" aria-label="{% trans 'Filter pages' %}">
+        <kbd dir="ltr" aria-hidden="true">Ctrl /</kbd>
+    </label>
+    <div role="status" aria-label="{% trans 'Filter pages' %}" data-filter-status data-empty="{% trans 'No matching pages' %}"></div>
     {# Only the navigation links are shared across pages in a language. #}
     {% wagtailcache 86400 navigation LANGUAGE_CODE %}
     {% navigation_links home as annotated_list %}

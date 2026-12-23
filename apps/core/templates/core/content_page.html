@@ -1,47 +1,74 @@
 {% extends "base.html" %}
 
-{% load wagtailcore_tags core_tags i18n %}
+{% load wagtailroutablepage_tags wagtailcore_tags core_tags i18n %}
 
 {% block content %}
-    <h1 class="heading heading--one" dir="auto">{{ page.title }}</h1>
-
-    {% if page.table_of_contents %}
-        <div class="toc">
-            <h2 class="toc__heading">{% trans 'On this page' %}</h2>
-            <div class="toc__content">
-                {{ page.table_of_contents|richtext }}
+    <div class="article">
+        <div class="article__intro">
+            <nav class="breadcrumbs" aria-label="{% trans 'Breadcrumb' %}" data-markdown-ignore>
+                {% for ancestor in page.breadcrumb_ancestors %}
+                    <a href="{% pageurl ancestor %}">{% if ancestor.depth == 2 %}{% trans "Home" %}{% else %}{{ ancestor.title }}{% endif %}</a> /
+                {% endfor %}
+                {{ page.title }}
+            </nav>
+            <h1 class="heading heading--one" dir="auto">{{ page.title }}</h1>
+            <div class="page-tools" data-markdown-ignore>
+                {% if page.last_published_at or page.first_published_at %}
+                    <span class="byline">{% blocktrans with last_updated=page.last_published_at|default:page.first_published_at|date:"DATE_FORMAT" trimmed %}Last updated: {{ last_updated }}{% endblocktrans %}</span>
+                {% endif %}
+                {% include "components/copy_button.html" %}
+                <a href="{% routablepageurl page 'markdown' %}">{% trans "View Markdown" %}</a>
             </div>
         </div>
-    {% endif %}
-
-    <div class="streamfield">
-        {% for block in page.body %}
-            {% include_block block %}
-        {% endfor %}
-    </div>
-
-    {% with children=page.get_children.live %}
-        {% if children %}
-            <div class="toc">
-                <h2 class="toc__heading">{% trans 'In this section' %}</h2>
-                <div class="toc__content">
-                    <ul>
-                        {% for child in children %}
-                            <li>
-                                <a href="{% pageurl child %}" dir="auto">{{ child.title }}</a>
-                            </li>
-                        {% endfor %}
-                    </ul>
-                </div>
+        <div class="article__sidebar" data-markdown-ignore>
+            {% if page.table_of_contents %}
+                <nav class="outline" aria-label="{% trans 'On this page' %}">
+                    <details open>
+                        <summary>{% trans 'On this page' %}</summary>
+                        <div class="outline__links">
+                            <svg aria-hidden="true" class="outline__rail">
+                                <path />
+                                <path class="outline__marker" />
+                            </svg>
+                            {{ page.table_of_contents|richtext }}
+                        </div>
+                    </details>
+                </nav>
+            {% endif %}
+            <div class="contribute">
+                {% include '../components/feedback.html' %}
+                {% edit_url page as edit %}
+                {% if edit %}
+                    <a href="{{ edit }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>{% trans "Edit this page" %}</a>
+                {% endif %}
+                <a href="https://github.com/wagtail/guide/issues/new?body={{ page.full_url|urlencode:'' }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="3"/></svg>{% trans "Report an issue" %}</a>
             </div>
-        {% endif %}
-    {% endwith %}
+        </div>
+        <div class="article__body">
+            <div class="streamfield">
+                {% for block in page.body %}
+                    {% include_block block %}
+                {% endfor %}
+            </div>
 
+            {% with children=page.get_children.live %}
+                {% if children %}
+                    <div class="toc">
+                        <h2 class="toc__heading">{% trans 'In this section' %}</h2>
+                        <div class="toc__content">
+                            <ul>
+                                {% for child in children %}
+                                    <li>
+                                        <a href="{% pageurl child %}" dir="auto">{{ child.title }}</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endwith %}
 
-    <p dir="auto" class="byline">
-        <em>{% blocktrans with last_updated=page.last_published_at|date:"F j, Y" trimmed %}Last updated: {{ last_updated }}{% endblocktrans %}</em>
-    </p>
-
-    {% include '../components/nav_buttons.html' %}
-    {% include '../components/feedback.html' %}
+            {% include '../components/nav_buttons.html' %}
+        </div>
+    </div>
 {% endblock %}

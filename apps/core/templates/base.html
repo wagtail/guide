@@ -12,7 +12,7 @@
                 {% if page.seo_title %}{{ page.seo_title }}{% else %}{{ page.title }}{% endif %}
             {% endblock %}
             {% block title_suffix %}
-                {% if current_site and current_site.site_name %}- {{ current_site.site_name }}{% endif %}
+                {% if current_site and current_site.site_name and current_site.site_name != page.title %}- {{ current_site.site_name }}{% endif %}
             {% endblock %}
         </title>
         {# always render the tag even if empty - picked up by our built-in check #}
@@ -53,6 +53,7 @@
 
         {% if page.has_markdown_route %}
             <link rel="alternate" type="text/markdown;charset=utf-8" href="{{ page.get_site.root_url }}{% routablepageurl page 'markdown' %}" />
+            <link rel="index" type="text/markdown" href="{{ page.get_llms_txt_url }}">
         {% endif %}
 
         {% comment %}
@@ -61,14 +62,14 @@
         {% endcomment %}
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:site" content="@wagtailcms" />
-        <meta name="twitter:title" content="{{ page.title }}" />
+        <meta name="twitter:title" content="{% firstof page.seo_title page.title %}" />
         <meta name="twitter:description" content="{% if page.search_description %}{{ page.search_description }}{% endif %}">
         <meta name="twitter:image" content="{{ current_site.root_url }}{% manifest 'images/social-image.png' %}">
 
         {# facebook opengraph tags #}
         <meta property="og:type" content="website" />
         <meta property="og:url" content="{{ page.full_url }}" />
-        <meta property="og:title" content="{{ page.title }}" />
+        <meta property="og:title" content="{% firstof page.seo_title page.title %}" />
         <meta property="og:image" content="{{ current_site.root_url }}{% manifest 'images/social-image.png' %}">
         <meta property="og:image:alt" content="{% trans 'Wagtail bird logo on a teal background' %}" />
         <meta property="og:description" content="{% if page.search_description %}{{ page.search_description }}{% endif %}" />
@@ -93,22 +94,9 @@
         {% wagtailuserbar %}
 
         <div class="grid">
-            <div class="app__header">
-                {% header %}
-            </div>
-
+            {% header %}
             <div class="app__content">
-                <div class="page-tools" data-markdown-ignore>
-                    {% include "components/theme_toggle.html" %}
-                    {% if page.has_markdown_route %}
-                        {% include "components/copy_button.html" %}
-                    {% endif %}
-                    {# The selector only changes when the page's translations do. #}
-                    {% wagtailcache 86400 page_language_selector_v2 LANGUAGE_CODE page.id %}
-                        {% language_selector %}
-                    {% endwagtailcache %}
-                </div>
-                <main id="main-content">
+                <main data-section-link="{% trans 'Link to section' %}" id="main-content" tabindex="-1">
                     {% block content %}{% endblock %}
                 </main>
             </div>
