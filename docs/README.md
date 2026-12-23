@@ -27,6 +27,10 @@ The guide’s pages are written and translated in the site’s CMS, not in this 
 
 AI coding agents also get [AGENTS.md](../AGENTS.md) and the skills in [`.agents/skills`](../.agents/skills).
 
+## For maintainers
+
+- [Data Protection Impact Assessment](dpia.md) covers the Guide’s personal data, safeguards and related decisions.
+
 ## Adding documentation
 
 - Give each topic its own file, in the folder of its main audience: `content/` for people working in the CMS, `development/` for people working on the code and infrastructure. Keep documents for everyone at the top level.
