@@ -65,20 +65,30 @@ See [Testing and QA](testing.md) for more on tests.
 - The database is SQLite by default. Set `DATABASE_URL` to use PostgreSQL, like production and CI do.
 - For settings specific to your machine, create `apps/guide/settings/local.py`. The `local.py.example` file next to it configures Wagtail AI with a local LLM.
 
-## Related pages
+## Related page suggestions
 
-You can choose and reorder up to five related pages on any homepage or content page, including with SQLite. Suggestions also need PostgreSQL with pgvector and an embedding model.
+You can choose and reorder up to five related pages on a homepage or content page without an AI provider. To try **Suggest** on an existing site, use the default SQLite database and a local embedding model. SQLite stores the vectors and Python ranks pages by cosine distance.
 
-Run `just related-pages test` with Docker running to test indexing and the CMS suggestion endpoint. This uses real pgvector and fixed test vectors, so you don’t need an API key or a model.
+1. In LM Studio, load `text-embedding-nomic-embed-text-v1.5` and start the local server on port 1234.
+2. Add the following lines to the project’s `.env`. If you already override `WAGTAIL_AI` in `local.py`, include the `embedding` provider from [local.py.example](../../apps/guide/settings/local.py.example).
 
-To try the editor workflow with local embeddings:
+   ```dotenv
+   WAGTAIL_AI_EMBEDDING_API_KEY=not-needed
+   WAGTAIL_AI_EMBEDDING_API_BASE=http://127.0.0.1:1234/v1
+   WAGTAIL_AI_EMBEDDING_MODEL=text-embedding-nomic-embed-text-v1.5
+   ```
 
-1. Run `just frontend` once. Start the LM Studio server at `http://127.0.0.1:1234/v1` with `text-embedding-nomic-embed-text-v1.5` available.
-2. Run `just related-pages`. It starts a disposable PostgreSQL 18 container, builds sample pages without images, embeds them locally and starts the site. Stopping the command removes the database.
-3. Sign in at [the local CMS](http://127.0.0.1:8000/admin/) as `admin` with password `changeme`. Edit **Manage images** and click **Suggest** under **Related pages**. Check the links, reorder or remove any you don’t want, then publish.
-4. Check the list on [Manage images](http://127.0.0.1:8000/en/how-to-guides/manage-images/) and its [Markdown version](http://127.0.0.1:8000/en/how-to-guides/manage-images/markdown/).
+3. Stop the server, apply migrations and index the published pages already in your database. Using `just --command` loads the same `.env` as `just run`.
 
-For an existing PostgreSQL development database, use the [embedding settings and rebuild command](hosting-environment.md#related-page-suggestions).
+   ```sh
+   just --command uv run python manage.py migrate
+   just --command uv run python manage.py rebuild_indexes PageIndex
+   just run
+   ```
+
+4. Sign in to [the CMS](http://127.0.0.1:8000/admin/), edit **Manage images** and click **Suggest** under **Related pages**. Review the links, reorder or remove any you don’t want, then publish. Check the list on [Manage images](http://127.0.0.1:8000/en/how-to-guides/manage-images/) and its [Markdown version](http://127.0.0.1:8000/en/how-to-guides/manage-images/markdown/).
+
+Repeat the index command after changing the model or publishing new content. See [production setup](hosting-environment.md#related-page-suggestions) for PostgreSQL and Scaleway.
 
 ## Git hooks
 

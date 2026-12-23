@@ -147,7 +147,9 @@ The `pgvector` storage app’s migration enables the PostgreSQL `vector` extensi
 heroku pg:psql --app wagtail-guide-production -c "SELECT extversion, '[1,0]'::vector <=> '[0,1]'::vector AS distance FROM pg_extension WHERE extname = 'vector';"
 ```
 
-To enable **Suggest**, set `WAGTAIL_AI_EMBEDDING_API_KEY` and `WAGTAIL_AI_EMBEDDING_MODEL` for an embedding service. Set `WAGTAIL_AI_EMBEDDING_API_BASE` for an OpenAI-compatible endpoint or `WAGTAIL_AI_EMBEDDING_PROVIDER` to change the provider from `openai`. The manual chooser works without these settings.
+For **Suggest**, the default embedding model is [Scaleway’s `qwen3-embedding-8b`](https://www.scaleway.com/en/docs/generative-apis/model-capabilities/supported-models/). Set `WAGTAIL_AI_EMBEDDING_API_KEY` in Heroku to the Scaleway secret key. Without it, editors can still choose pages manually.
+
+Keep `WAGTAIL_AI_EMBEDDING_PROVIDER=openai` to use [Scaleway’s OpenAI-compatible API](https://www.scaleway.com/en/docs/generative-apis/api-cli/using-embeddings-api/). The default endpoint is `https://api.scaleway.ai/v1`. For a specific project, set `WAGTAIL_AI_EMBEDDING_API_BASE=https://api.scaleway.ai/<project-id>/v1`. Only set `WAGTAIL_AI_EMBEDDING_MODEL` to override the default model.
 
 After migrations, run `python manage.py rebuild_indexes PageIndex` on a one-off dyno. Repeat after changing models and schedule regular rebuilds with Heroku Scheduler to pick up published changes and remove stale entries. Rebuilding sends summaries of live, public content pages to the provider. Each summary includes the title, search description and opening body text, up to 1,000 characters in total. The chooser sends the query when an editor requests suggestions. It checks language and publication status again before showing results.
 

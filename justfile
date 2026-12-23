@@ -242,32 +242,3 @@ eval-agents-trace-review *ARGS:
 # Browse translation eval results in the Inspect viewer.
 eval-view:
     uvx --from inspect-ai --python 3.12 inspect view --log-dir content/evals/translations-inspect_ai/logs
-
-# Try related pages with a disposable PostgreSQL database and local LM Studio.
-related-pages mode="demo":
-    #!/usr/bin/env bash
-    set -euo pipefail
-    if [[ "$1" != test && "$1" != demo ]]; then
-        echo "Usage: just related-pages [demo|test]" >&2
-        exit 1
-    fi
-    if [[ ! -f apps/frontend/static/manifest.json ]]; then just frontend; fi
-    db=$(docker run --rm -d -p 127.0.0.1::5432 \
-        -e POSTGRES_USER=guide -e POSTGRES_HOST_AUTH_METHOD=trust pgvector/pgvector:pg18)
-    trap 'docker stop "$db" >/dev/null' EXIT
-    address=$(docker port "$db" 5432/tcp)
-    export DATABASE_URL="postgres://guide@${address}/guide"
-    for i in {1..30}; do
-        if docker exec "$db" pg_isready -q -h 127.0.0.1 -U guide; then break; fi
-        sleep 1
-    done
-    if [[ "$1" == test ]]; then
-        DJANGO_SETTINGS_MODULE=apps.guide.settings.test uv run python manage.py test \
-            apps.core.tests.test_related_pages apps.core.tests.test_vector_indexes
-        exit
-    fi
-    export DJANGO_SETTINGS_MODULE=apps.guide.settings.related_pages
-    uv run python manage.py migrate --noinput --verbosity 0
-    uv run python manage.py buildfixtures --skip-images
-    uv run python manage.py rebuild_indexes PageIndex
-    uv run python manage.py runserver --noreload

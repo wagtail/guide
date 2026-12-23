@@ -37,11 +37,7 @@ class RelatedPagesChooserPanel(AIMultipleChooserPanel):
 
 def suggestions_enabled():
     provider = settings.WAGTAIL_AI.get("PROVIDERS", {}).get("embedding", {})
-    return (
-        settings.DATABASES["default"]["ENGINE"] == "django.db.backends.postgresql"
-        and bool(provider.get("model"))
-        and bool(provider.get("api_key"))
-    )
+    return bool(provider.get("model") and provider.get("api_key"))
 
 
 def related_pages_panel():

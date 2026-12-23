@@ -688,12 +688,13 @@ WAGTAIL_AI = {
             "api_base": os.environ.get("WAGTAIL_AI_VISION_API_BASE"),
         },
         "embedding": {
+            # Scaleway Generative APIs use the OpenAI client.
             "provider": os.environ.get("WAGTAIL_AI_EMBEDDING_PROVIDER", "openai"),
-            "model": os.environ.get(
-                "WAGTAIL_AI_EMBEDDING_MODEL", "text-embedding-3-small"
-            ),
+            "model": os.environ.get("WAGTAIL_AI_EMBEDDING_MODEL", "qwen3-embedding-8b"),
             "api_key": os.environ.get("WAGTAIL_AI_EMBEDDING_API_KEY"),
-            "api_base": os.environ.get("WAGTAIL_AI_EMBEDDING_API_BASE"),
+            "api_base": os.environ.get(
+                "WAGTAIL_AI_EMBEDDING_API_BASE", "https://api.scaleway.ai/v1"
+            ),
         },
     },
     "IMAGE_DESCRIPTION_PROVIDER": "vision",

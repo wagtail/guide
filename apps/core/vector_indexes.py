@@ -1,5 +1,8 @@
+import math
+
 from bs4 import BeautifulSoup
 from django.core.exceptions import ImproperlyConfigured
+from django.db import connection
 from django_ai_core.contrib.index import (
     CoreEmbeddingTransformer,
     ModelSource,
@@ -33,7 +36,7 @@ class PageIndex(VectorIndex):
     def __init__(self):
         if not suggestions_enabled():
             raise ImproperlyConfigured(
-                "PageIndex requires PostgreSQL and a configured embedding provider."
+                "PageIndex requires a configured embedding provider."
             )
         self.sources = [
             PageSource(
@@ -47,10 +50,31 @@ class PageIndex(VectorIndex):
         )
         super().__init__()
 
+    def _matches(self, query, locale_id):
+        if connection.vendor != "sqlite":
+            return self.search_documents(query).filter(locale_id=str(locale_id))
+
+        # SQLite stores VectorField as text but has no cosine distance operator.
+        # For a local demo we can rank the vectors for one language in Python.
+        documents = self.storage_provider.model.objects.filter(
+            index_name=self.storage_provider.index_name,
+            metadata__locale_id=str(locale_id),
+        )
+        vector = self.embedding_transformer.embed_string(query)
+        norm = math.hypot(*vector)
+
+        def cosine_distance(document):
+            denominator = norm * math.hypot(*document.vector)
+            if not denominator:
+                return math.inf
+            return 1 - math.sumprod(vector, document.vector) / denominator
+
+        return sorted(documents, key=cosine_distance)
+
     def related_pages(self, query, locale_id, exclude_pks, limit):
         # Recheck visibility at query time. Pages may have been unpublished,
         # restricted or deleted since the last index rebuild.
-        matches = self.search_documents(query).filter(locale_id=str(locale_id))
+        matches = self._matches(query, locale_id)
         ids = [
             match.metadata["pk"]
             for match in matches[:100]

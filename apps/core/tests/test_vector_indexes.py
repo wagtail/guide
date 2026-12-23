@@ -1,11 +1,9 @@
 from io import StringIO
 from types import SimpleNamespace
-from unittest import skipUnless
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
-from django.db import connection
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django_ai_core.contrib.index.storage.pgvector.models import PgVectorEmbedding
@@ -42,7 +40,6 @@ class TestPageSummary(TestCase):
         self.assertEqual(panel.max_num, 5)
 
 
-@skipUnless(connection.vendor == "postgresql", "Requires pgvector")
 @override_settings(
     WAGTAIL_AI={"PROVIDERS": {"embedding": {"model": "test", "api_key": "test"}}}
 )
