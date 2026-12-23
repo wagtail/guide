@@ -43,6 +43,20 @@ class TestFooter(TestCase):
             "Pelajari mengapa kami menyusun dokumen kami seperti ini", result
         )
 
+    def test_external_links_distinguish_project_and_developer_docs(self):
+        template = Template("{% load core_tags %}{% footer %}")
+        with translation.override("en"):
+            result = template.render(Context({}))
+
+        self.assertInHTML(
+            '<a href="https://wagtail.org/about-wagtail/">About Wagtail</a>', result
+        )
+        self.assertInHTML(
+            '<a href="https://docs.wagtail.org/en/stable/advanced_topics/api/index.html">'
+            "Wagtail API docs</a>",
+            result,
+        )
+
     def test_footer_inclusion_tag_translated(self):
         # A normal request will go through LocaleMiddleware to activate the locale.
         translation.activate(self.id_locale.language_code)

@@ -134,8 +134,8 @@ msgstr "დაგვეხმარეთ გაუმჯობესება�
 msgid "Submit"
 msgstr "გაგზავნა"
 
-msgid "About"
-msgstr "პროექტის შესახებ"
+msgid "About Wagtail"
+msgstr "Wagtail-ის შესახებ"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail და ხელოვნური ინტელექტი"
@@ -160,6 +160,9 @@ msgstr "დოკუმენტაცია დეველოპერებ�
 
 msgid "Packages"
 msgstr "პროგრამული უზრუნველყოფის პაკეტები"
+
+msgid "Wagtail API docs"
+msgstr "Wagtail API-ის დოკუმენტაცია"
 
 msgid "Community"
 msgstr "ევროკავშირი"

@@ -135,8 +135,8 @@ msgstr "கீழே ஒரு கருத்தை விட்டு எங�
 msgid "Submit"
 msgstr "அனுப்பு"
 
-msgid "About"
-msgstr "அறிமுகம்"
+msgid "About Wagtail"
+msgstr "Wagtail பற்றி"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail மற்றும் செயற்கை நுண்ணறிவு"
@@ -161,6 +161,9 @@ msgstr "டெவலப்பர்களுக்கான ஆவணங்க�
 
 msgid "Packages"
 msgstr "மென்பொருள் தொகுப்புகள்"
+
+msgid "Wagtail API docs"
+msgstr "Wagtail API ஆவணங்கள்"
 
 msgid "Community"
 msgstr "சமூகம்"

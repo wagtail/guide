@@ -134,7 +134,7 @@ msgstr "아래에서 댓글을 남겨서 개선할 수 있도록 도와주세요
 msgid "Submit"
 msgstr "제출"
 
-msgid "About"
+msgid "About Wagtail"
 msgstr "Wagtail 소개"
 
 msgid "Wagtail and AI"
@@ -160,6 +160,9 @@ msgstr "개발자를 위한 문서"
 
 msgid "Packages"
 msgstr "소프트웨어 패키지"
+
+msgid "Wagtail API docs"
+msgstr "Wagtail API 문서"
 
 msgid "Community"
 msgstr "지역사회"

@@ -136,8 +136,8 @@ msgstr "Ajută-ne să ne îmbunătăţim lăsând un comentariu mai jos"
 msgid "Submit"
 msgstr "Trimite"
 
-msgid "About"
-msgstr "Despre"
+msgid "About Wagtail"
+msgstr "Despre Wagtail"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail și IA"
@@ -162,6 +162,9 @@ msgstr "Documentația pentru dezvoltatori"
 
 msgid "Packages"
 msgstr "Pachete de software"
+
+msgid "Wagtail API docs"
+msgstr "Documentația API Wagtail"
 
 msgid "Community"
 msgstr "Comunitate"

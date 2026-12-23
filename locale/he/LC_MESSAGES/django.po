@@ -135,8 +135,8 @@ msgstr "עזרו לנו להשתפר על ידי השאיר הערה למטה"
 msgid "Submit"
 msgstr "שליחה"
 
-msgid "About"
-msgstr "אודות"
+msgid "About Wagtail"
+msgstr "אודות Wagtail"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail ובינה מלאכותית"
@@ -161,6 +161,9 @@ msgstr "התיעוד למפתחים"
 
 msgid "Packages"
 msgstr "חבילות תוכנה"
+
+msgid "Wagtail API docs"
+msgstr "תיעוד ה-API של Wagtail"
 
 msgid "Community"
 msgstr "הקהילה"

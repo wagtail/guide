@@ -134,7 +134,7 @@ msgstr "Āwhina i a mātou kia pai ake mā te waiho i tētahi kōrero i raro nei
 msgid "Submit"
 msgstr "Tukuna"
 
-msgid "About"
+msgid "About Wagtail"
 msgstr "Mō Wagtail"
 
 msgid "Wagtail and AI"
@@ -160,6 +160,9 @@ msgstr "Te tuhinga mō ngā kaiwhakawhanake"
 
 msgid "Packages"
 msgstr "Ko nga kohinga raupaparorohiko"
+
+msgid "Wagtail API docs"
+msgstr "Ngā tuhinga API o Wagtail"
 
 msgid "Community"
 msgstr "Ko te hapori"

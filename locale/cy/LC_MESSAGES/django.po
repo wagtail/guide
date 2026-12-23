@@ -135,8 +135,8 @@ msgstr "Helpwch ni wella trwy adael sylwadau isod"
 msgid "Submit"
 msgstr "Anfon"
 
-msgid "About"
-msgstr "Amdanom ni"
+msgid "About Wagtail"
+msgstr "Am Wagtail"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail a deallusrwydd artiffisial"
@@ -161,6 +161,9 @@ msgstr "Y dogfen ar gyfer datblygwyr"
 
 msgid "Packages"
 msgstr "Mae pecynnau meddalwedd"
+
+msgid "Wagtail API docs"
+msgstr "Dogfennaeth API Wagtail"
 
 msgid "Community"
 msgstr "Cymuned"

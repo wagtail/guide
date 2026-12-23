@@ -136,8 +136,8 @@ msgstr "Padėkite mums tobulėti palikdami komentarą žemiau"
 msgid "Submit"
 msgstr "Siųsti"
 
-msgid "About"
-msgstr "Apie"
+msgid "About Wagtail"
+msgstr "Apie Wagtail"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail ir DI"
@@ -162,6 +162,9 @@ msgstr "Programėlėjų dokumentacija"
 
 msgid "Packages"
 msgstr "Programinės įrangos paketai"
+
+msgid "Wagtail API docs"
+msgstr "Wagtail API dokumentacija"
 
 msgid "Community"
 msgstr "Bendrija"

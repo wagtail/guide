@@ -134,8 +134,8 @@ msgstr "Help ons om te verbeter deur 'n opmerking hieronder te laat"
 msgid "Submit"
 msgstr "Stuur"
 
-msgid "About"
-msgstr "Oor"
+msgid "About Wagtail"
+msgstr "Oor Wagtail"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail en KI"
@@ -160,6 +160,9 @@ msgstr "Die dokumentasie vir ontwikkelaars"
 
 msgid "Packages"
 msgstr "Sagtewarepakkette"
+
+msgid "Wagtail API docs"
+msgstr "Wagtail API-dokumentasie"
 
 msgid "Community"
 msgstr "Gemeenskap"

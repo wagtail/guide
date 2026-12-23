@@ -134,8 +134,8 @@ msgstr "Бидэнд илүү сайн байхын тулд доор үзэл �
 msgid "Submit"
 msgstr "Илгээх"
 
-msgid "About"
-msgstr "Төслийн тухай"
+msgid "About Wagtail"
+msgstr "Wagtail-ийн тухай"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail ба хиймэл оюун ухаан"
@@ -160,6 +160,9 @@ msgstr "Хөгжлийн эрхлэгчдэд зориулсан баримт б
 
 msgid "Packages"
 msgstr "Програм хангамжийн багц"
+
+msgid "Wagtail API docs"
+msgstr "Wagtail API-ийн баримт бичиг"
 
 msgid "Community"
 msgstr "Нийгэм"

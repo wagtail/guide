@@ -135,8 +135,8 @@ msgstr "Giúp chúng tôi cải thiện bằng cách để lại một bình lu�
 msgid "Submit"
 msgstr "Gửi"
 
-msgid "About"
-msgstr "Giới thiệu"
+msgid "About Wagtail"
+msgstr "Giới thiệu về Wagtail"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail và AI"
@@ -161,6 +161,9 @@ msgstr "Tài liệu cho các nhà phát triển"
 
 msgid "Packages"
 msgstr "Các gói phần mềm"
+
+msgid "Wagtail API docs"
+msgstr "Tài liệu API Wagtail"
 
 msgid "Community"
 msgstr "Cộng đồng"

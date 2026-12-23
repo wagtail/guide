@@ -134,7 +134,7 @@ msgstr "Ede nou amelyore pa kite yon kòmantè anba a"
 msgid "Submit"
 msgstr "Voye"
 
-msgid "About"
+msgid "About Wagtail"
 msgstr "Konsènan Wagtail"
 
 msgid "Wagtail and AI"
@@ -160,6 +160,9 @@ msgstr "Dokimantasyon pou devlopè"
 
 msgid "Packages"
 msgstr "Pakè lojisyèl"
+
+msgid "Wagtail API docs"
+msgstr "Dokimantasyon API Wagtail"
 
 msgid "Community"
 msgstr "Kominote"

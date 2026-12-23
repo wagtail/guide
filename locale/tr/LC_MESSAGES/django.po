@@ -137,8 +137,8 @@ msgstr "Aşağıda bir yorum bırakarak gelişmemize yardımcı olun"
 msgid "Submit"
 msgstr "Gönder"
 
-msgid "About"
-msgstr "Hakkında"
+msgid "About Wagtail"
+msgstr "Wagtail hakkında"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail ve yapay zekâ"
@@ -163,6 +163,9 @@ msgstr "Geliştiriciler için belgeler"
 
 msgid "Packages"
 msgstr "Yazılım paketleri"
+
+msgid "Wagtail API docs"
+msgstr "Wagtail API belgeleri"
 
 msgid "Community"
 msgstr "Topluluk"
