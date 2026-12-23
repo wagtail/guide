@@ -22,7 +22,9 @@ All of our contributor documentation is listed in the [documentation index](docs
 
 Use **Report an issue** on a guide page to open the [issue form](https://github.com/wagtail/guide/issues/new?template=guide.yml) with the page URL filled in. Describe what you tried and what went wrong.
 
-New issues receive the **needs triage** label. If you’d like to work on an issue, wait for a maintainer to update the triage comment before opening a pull request.
+All new issues receive the **needs triage** label. If you’d like to work on an issue, wait for a maintainer to update the triage comment before opening a pull request.
+
+New pull requests also receive the label and comment unless the author is a member of the Wagtail GitHub organization or a bot.
 
 ## Content contributions
 

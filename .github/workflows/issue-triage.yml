@@ -1,7 +1,9 @@
-name: Issue triage
+name: Issue and pull request triage
 
 on:
   issues:
+    types: [opened]
+  pull_request_target:
     types: [opened]
 
 permissions:
@@ -10,20 +12,27 @@ permissions:
 
 jobs:
   triage:
+    if: >-
+      github.event_name == 'issues' ||
+      (github.event.pull_request.author_association != 'MEMBER' &&
+       github.event.pull_request.user.type == 'User')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # Keep the checkout on the trusted base branch. Never run code from the PR.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           sparse-checkout: .github/triage-comment.md
           sparse-checkout-cone-mode: false
-      - name: Label issue and comment
+      - name: Add the triage label and comment
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
           TRIAGE_LABEL: needs triage
         run: |
-          gh issue edit "$ISSUE_NUMBER" --add-label "$TRIAGE_LABEL"
-          gh issue comment "$ISSUE_NUMBER" --body-file .github/triage-comment.md
+          # GitHub's issues API handles both issues and pull requests.
+          endpoint="repos/$GH_REPO/issues/$NUMBER"
+          gh api --silent "$endpoint/labels" -f "labels[]=$TRIAGE_LABEL"
+          gh api --silent "$endpoint/comments" -F body=@.github/triage-comment.md
