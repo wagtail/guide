@@ -4,46 +4,46 @@ version = "0.1.0"
 description = "Wagtail User Guide"
 readme = "README.md"
 license = "BSD-3-Clause"
-authors = [{ name = "Guide contributors", email = "no-reply@guide.wagtail.org" }]
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = [
-    "django==6.1.*",
-    "wagtail==8.0rc1",
-    "django-manifest-loader>=1.0.0,<2.0.0",
-    "lxml>=4.9,<7",
-    "djangorestframework>=3.13.1,<4.0",
-    "dj-database-url>=2.1,<2.2",
-    "django-storages>=1.14,<1.15",
-    "whitenoise>=6.6,<6.7",
-    "psycopg>=3.2.10,<3.3",
-    "wagtail-localize>=1.13,<2.0",
-    "django-permissions-policy>=4.13.0,<5.0.0",
-    "sentry-sdk[django]>=2.45.0,<3.0.0",
-    "draftjs-exporter>=7.1.0,<8.0",
-    "jinja2>=3.1.6,<4.0.0",
-    "wagtail-ai>=3.1.1,<4.0.0",
-    "pgvector>=0.3.6,<0.6.0",
+  "markdown-it-py>=4,<5",
+  "pyyaml>=6,<7",
+  "requests>=2,<3",
+  "django==6.1.*",
+  "wagtail==8.1.1",
+  "django-manifest-loader>=1.0.0,<2.0.0",
+  "djangorestframework>=3.13.1,<4.0",
+  "dj-database-url>=3.1,<3.2",
+  "django-storages>=1.14,<1.15",
+  "whitenoise>=6.12,<6.13",
+  "psycopg>=3.3.10,<3.4",
+  "wagtail-localize>=1.13,<2.0",
+  "django-permissions-policy>=4.13.0,<5.0.0",
+  "sentry-sdk>=3.1.0,<3.2.0",
+  "draftjs-exporter>=7.1.0,<8.0",
+  "jinja2>=3.1.6,<4.0.0",
+  "wagtail-ai>=3.1.1,<4.0.0",
+  "pgvector>=0.3.6,<0.6.0",
+  "scout-apm>=4.0.0,<5.0.0",
+  # Pinned to a minor version: `apps.mcp_server.views` uses undocumented SDK behaviour.
+  "mcp>=2.3,<2.4",
+  "anyio>=4.10,<5.0",
 ]
 
 [dependency-groups]
 dev = [
-    "ruff>=0.16.2,<0.17.0",
-    "django-extensions>=3.2.1,<4.0.0",
-    "wagtail-factories>=4.1.0,<5.0.0",
-    "coverage>=7.3.2,<8.0.0",
+  "ruff>=0.17.7,<0.18.0",
+  "django-extensions>=4.1,<4.2.0",
+  "wagtail-factories>=4.1.0,<5.0.0",
+  "coverage>=7.3.2,<8.0.0",
+  "wagtail-cli==0.4.0",
 ]
 production = [
-    "gunicorn==21.2.0",
-    "django-redis>=5.4,<5.5",
-    "sentry-sdk>=2.45.0,<3.0.0",
-    "boto3>=1.24.93,<2.0.0",
+  "gunicorn==27.0.1",
+  "django-redis>=7,<7.1",
+  "sentry-sdk>=3.1.0,<3.2.0",
+  "boto3>=1.24.93,<2.0.0",
 ]
 
 [tool.uv]
 package = false
-# Wagtail 8.0 depends on django-ninja, which caps Django at <6.1. Django 6.1
-# support in Wagtail 8.0 is provisional, so override django-ninja's Django upper
-# bound to keep the project on Django 6.1.
-override-dependencies = [
-    "django==6.1.*",
-]

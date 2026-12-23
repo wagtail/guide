@@ -133,3 +133,10 @@ msgstr ""
 
 msgid "Home"
 msgstr ""
+
+msgid "Thanks for your feedback!"
+msgstr ""
+
+#, python-format
+msgid "Search results (%(count)s)"
+msgstr ""

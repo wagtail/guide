@@ -1,0 +1,31 @@
+{
+  "comment": "Pre-existing axe-core violations. Only new ones fail CI. Regenerate with `pnpm run e2e:a11y:update` after intentional fixes.",
+  "pages": {
+    "/fr/": [],
+    "/en/search/?q=page": [],
+    "/en/test404/some-english-only-page/": [],
+    "/en/": [],
+    "/en/getting-started/overview/": [],
+    "/en/getting-started/": [],
+    "/en/how-to-guides/": [],
+    "/en/how-to-guides/manage-users-and-roles/": [],
+    "/en/concepts/": [],
+    "/en/ [mobile]": [],
+    "/en/how-to-guides/ [mobile]": [],
+    "/en/getting-started/ [mobile]": [],
+    "/en/how-to-guides/manage-users-and-roles/ [mobile]": [],
+    "/en/getting-started/overview/ [mobile]": [],
+    "/en/concepts/ [mobile]": [],
+    "/en/concepts/pages/": [],
+    "/en/reference/": [],
+    "/en/reference/account-settings/": [],
+    "/en/concepts/pages/ [mobile]": [],
+    "/en/search/?q=page [mobile]": [],
+    "/en/reference/ [mobile]": [],
+    "/en/test404/some-english-only-page/ [mobile]": [],
+    "/fr/ [mobile]": [],
+    "/en/reference/account-settings/ [mobile]": [],
+    "/ar/": [],
+    "/ar/ [mobile]": []
+  }
+}

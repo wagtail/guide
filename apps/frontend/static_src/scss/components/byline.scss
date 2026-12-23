@@ -1,4 +1,6 @@
+@use '../variables' as *;
+
 .byline {
-    @include fs(xs);
-    margin-bottom: $gutter * 1.5;
+  font-size: var(--font-size-xs);
+  margin-bottom: $gutter * 1.5;
 }

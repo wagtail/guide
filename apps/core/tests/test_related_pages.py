@@ -21,8 +21,8 @@ class TestRelatedPages(TestCase):
 
     def _get_related_pages_html(self, response):
         content = response.content.decode()
-        start = content.index('class="related-pages"')
-        end = content.index("</div>", start)
+        start = content.index('class="toc related-pages"')
+        end = content.index("</section>", start)
         return content[start:end]
 
     def test_related_pages_render_in_curated_order_with_correct_urls(self):

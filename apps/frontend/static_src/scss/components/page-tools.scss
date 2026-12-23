@@ -1,11 +1,14 @@
-.page-tools {
-    position: relative;
-    z-index: 4;
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: ($gutter * 2);
+@use '../variables' as *;
 
-    @include media-query(large) {
-        margin-bottom: ($gutter * 5);
-    }
+.page-tools {
+  position: relative;
+  z-index: 4;
+  display: none;
+  justify-content: flex-end;
+  margin-bottom: ($gutter * 2);
+
+  @media (--large) {
+    display: flex;
+    margin-bottom: ($gutter * 5);
+  }
 }

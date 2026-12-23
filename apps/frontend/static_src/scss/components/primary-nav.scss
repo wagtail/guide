@@ -1,36 +1,65 @@
+@use '../variables' as *;
+
 .primary-nav {
+  display: none;
+  position: absolute;
+  z-index: 5;
+  background-color: light-dark($color--page-bg, $color--off-black);
+  padding: ($gutter * 6) $gutter ($gutter * 2);
+  top: 0;
+  inset-inline: -10px (-$gutter); // ensure vertical reading line is aligned
+  max-height: 100vh;
+  height: 100vh;
+  overflow-x: scroll;
+  width: calc(100% - 10px); // compensate for reading line adjustment
+
+  @media (--medium) {
+    inset-inline-end: -($gutter * 3);
+    padding: ($gutter * 6) ($gutter * 3) ($gutter * 2);
+  }
+
+  @media (--large) {
+    display: block;
+    padding: 0;
+    padding-inline-end: $gutter;
+    background-color: transparent;
+    overflow: visible auto;
+    position: relative;
+    inset-inline-start: -10px;
+    max-height: 80vh;
+    width: calc(100% - 10px);
+  }
+
+  &.is-visible {
+    display: block;
+  }
+}
+
+.primary-nav__tools {
+  margin-top: ($gutter * 2);
+  margin-bottom: ($gutter * 2);
+  padding-bottom: $gutter;
+  border-bottom: 1px solid
+    light-dark(rgba($color--off-black, 0.1), rgba($color--white, 0.1));
+
+  @media (--large) {
     display: none;
-    position: absolute;
-    z-index: 5;
-    background-color: light-dark($color--page-bg, $color--off-black);
-    padding: ($gutter * 6) $gutter ($gutter * 2);
-    top: 0;
-    inset-inline-end: -$gutter;
-    max-height: 100vh;
-    height: 100vh;
-    overflow-x: scroll;
-    inset-inline-start: -10px; // ensure vertical reading line is aligned
-    width: calc(100% - 10px); // compensate for reading line adjustment
+  }
 
-    @include media-query(medium) {
-        inset-inline-end: -($gutter * 3);
-        padding: ($gutter * 6) ($gutter * 3) ($gutter * 2);
-    }
+  .theme-toggle {
+    margin-inline-end: 0;
+  }
 
-    @include media-query(large) {
-        display: block;
-        padding: 0;
-        padding-inline-end: $gutter;
-        background-color: transparent;
-        overflow-y: auto;
-        overflow-x: visible;
-        position: relative;
-        inset-inline-start: -10px;
-        max-height: 80vh;
-        width: calc(100% - 10px);
-    }
+  .copy-button {
+    margin-top: $gutter;
+    margin-inline-end: 0;
 
-    &.is-visible {
-        display: block;
+    .copy-button__toggle {
+      height: auto;
     }
+  }
+
+  .language-selector {
+    margin-top: $gutter;
+  }
 }

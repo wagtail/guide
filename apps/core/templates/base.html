@@ -1,9 +1,10 @@
-{% load core_tags wagtailcore_tags wagtailroutablepage_tags wagtailuserbar manifest i18n %}
+{% load core_tags wagtailcore_tags wagtailroutablepage_tags wagtailuserbar wagtail_cache manifest i18n %}
 
 {% wagtail_site as current_site %}
 {% get_current_language_bidi as LANGUAGE_BIDI %}
+{% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
-<html lang="{% block lang %}{{ self.locale.language_code }}{% endblock %}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}" class="no-js">
+<html lang="{% block lang %}{{ self.locale.language_code|default:LANGUAGE_CODE }}{% endblock %}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}" class="no-js">
     <head>
         <meta charset="utf-8" />
         <title>
@@ -18,6 +19,9 @@
         <meta name="description" content="{{ page.search_description }}" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light dark">
+
+        {# WebMCP origin trial until Chrome 162 #}
+        <meta http-equiv="origin-trial" content="AmXV/Pu7QOW0gCV9tEZDFAQ9hcSd+Hw42EpnR6d23qfJE8SuVEI1H3GYjhPU16+GGfwgycjFJ3rFLbjKD9lK7gcAAABReyJvcmlnaW4iOiJodHRwczovL2d1aWRlLndhZ3RhaWwub3JnOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDB9">
 
         {% comment %}
         Prevent specific views indexing, with the robots=noindex meta tag.
@@ -39,8 +43,13 @@
         {% hreflangs %}
 
         {% if page %}
-            <link rel="canonical" href="{% get_translation_url page 'en' %}">
+            <link rel="canonical" href="{{ page.full_url }}">
         {% endif %}
+
+        <link rel="ard" href="/.well-known/ard.json">
+        <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
+        <link rel="api-catalog" href="/.well-known/api-catalog">
+        <link rel="service-desc" type="application/vnd.oai.openapi+json;version=3.1" href="{% url 'wagtailapi_v3:openapi-json' %}">
 
         {% if page.has_markdown_route %}
             <link rel="alternate" type="text/markdown;charset=utf-8" href="{{ page.get_site.root_url }}{% routablepageurl page 'markdown' %}" />
@@ -58,9 +67,10 @@
 
         {# facebook opengraph tags #}
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="{{ site.root_url }}{{ page.url }}" />
+        <meta property="og:url" content="{{ page.full_url }}" />
         <meta property="og:title" content="{{ page.title }}" />
-        <meta name="og:image" content="{{ current_site.root_url }}{% manifest 'images/social-image.png' %}">
+        <meta property="og:image" content="{{ current_site.root_url }}{% manifest 'images/social-image.png' %}">
+        <meta property="og:image:alt" content="{% trans 'Wagtail bird logo on a teal background' %}" />
         <meta property="og:description" content="{% if page.search_description %}{{ page.search_description }}{% endif %}" />
         <meta property="og:site_name" content="{{ current_site.site_name }}" />
 
@@ -71,15 +81,7 @@
         {# Override this in templates to add extra stylesheets #}
         {% endblock %}
 
-        <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          "headline": "{{ page.title|escapejs }}",
-          "datePublished": "{{ page.first_published_at|date:'c' }}",
-          "dateModified": "{{ page.last_published_at|date:'c' }}"
-        }
-        </script>
+        {% structured_data current_site %}
     </head>
 
     <body class="app">
@@ -96,12 +98,15 @@
             </div>
 
             <div class="app__content">
-                <div class="page-tools">
+                <div class="page-tools" data-markdown-ignore>
                     {% include "components/theme_toggle.html" %}
                     {% if page.has_markdown_route %}
                         {% include "components/copy_button.html" %}
                     {% endif %}
-                    {% include "components/language_selector.html" %}
+                    {# The selector only changes when the page's translations do. #}
+                    {% wagtailcache 86400 page_language_selector_v2 LANGUAGE_CODE page.id %}
+                        {% language_selector %}
+                    {% endwagtailcache %}
                 </div>
                 <main id="main-content">
                     {% block content %}{% endblock %}
@@ -116,8 +121,6 @@
         {% include "components/search_modal.html" %}
 
         {# Global javascript #}
-        <script nonce="{{ csp_nonce }}">var languageCode = '{{ self.locale.language_code }}';</script>
-        <script src="{% url 'javascript-catalog' %}"></script>
         <script src="{% manifest 'main.js' %}"></script>
 
         {% block extra_js %}

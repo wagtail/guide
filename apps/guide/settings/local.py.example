@@ -28,6 +28,12 @@ WAGTAIL_AI = {
     },
     "IMAGE_DESCRIPTION_PROVIDER": "vision",
     "PROVIDERS": {
+        "embedding": {
+            "provider": "openai",
+            "model": os.environ.get("WAGTAIL_AI_EMBEDDING_MODEL", "text-embedding-nomic-embed-text-v1.5"),
+            "api_key": os.environ.get("WAGTAIL_AI_EMBEDDING_API_KEY", "not-needed"),
+            "api_base": os.environ.get("WAGTAIL_AI_EMBEDDING_API_BASE", "http://127.0.0.1:1234/v1"),
+        },
         "default": {
             "provider": os.environ.get("WAGTAIL_AI_DEFAULT_PROVIDER", "openai"),
             "model": os.environ.get(
