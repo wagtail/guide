@@ -74,7 +74,7 @@ Use the keyboard only for the scenarios that happen on the site, to check focus 
 
 ### Site navigation
 
-Check that the sidebar is announced as “Main menu”. On desktop, tab from the logo through wagtail.org, dev docs, Search, the theme toggle and the language selector. Check that search stays within the viewport in English and Arabic. Verify that the five footer groups wrap on smaller screens and that “This Week in Wagtail” opens the newsletter signup page.
+Check that the sidebar is announced as “Main menu”. On desktop, tab from the logo through wagtail.org, dev docs, Search, the theme toggle and the language selector. Check that search stays within the viewport in English and Arabic. Check that each footer heading is followed by a list in the accessibility tree. Verify that the five footer groups wrap on smaller screens and that “This Week in Wagtail” opens the newsletter signup page.
 
 Check that the mobile menu icon stays centered in the header when opened and closed. On the homepage, check that Copy page sits beside the title when space allows and wraps below it on narrow screens.
 

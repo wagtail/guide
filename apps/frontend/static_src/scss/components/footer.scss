@@ -65,6 +65,12 @@
     margin-bottom: 0.5rem;
   }
 
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
   a {
     display: block;
     color: $color--light-teal;
