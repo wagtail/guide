@@ -51,6 +51,9 @@ msgstr ""
 msgid "Note"
 msgstr ""
 
+msgid "Related pages"
+msgstr ""
+
 msgid "Page not found"
 msgstr ""
 

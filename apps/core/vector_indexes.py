@@ -1,85 +1,60 @@
 from bs4 import BeautifulSoup
-from django.template import Context, Template
-from django_ai_core.contrib.index import VectorIndex, registry
-from django_ai_core.contrib.index.chunking import ParagraphChunkTransformer
-from django_ai_core.contrib.index.embedding import CoreEmbeddingTransformer
-from django_ai_core.contrib.index.source import ModelSource
+from django.core.exceptions import ImproperlyConfigured
+from django_ai_core.contrib.index import (
+    CoreEmbeddingTransformer,
+    ModelSource,
+    VectorIndex,
+    registry,
+)
 from django_ai_core.contrib.index.storage.pgvector import PgVectorProvider
 from wagtail_ai.agents.base import get_llm_service
 
-from apps.core.models.content import ContentPage
+from apps.core.models.content import ContentPage, get_rich_text_sources
+from apps.core.models.related_pages import suggestions_enabled
 
 
-def render_body_text(obj) -> str:
-    """Render a page's StreamField body to plain text (HTML tags stripped)."""
-    template = Template("{% load wagtailcore_tags %}{% include_block body %}")
-    html = template.render(Context({"body": obj.body}))
-    return BeautifulSoup(html, "lxml").get_text()
-
-
-def render_first_paragraph(obj) -> str:
-    """
-    Render the first substantive text block of a page's StreamField body,
-    skipping non-text blocks such as "alert" callouts, which tend to
-    restate the search description rather than add distinct content.
-    """
-    for block in obj.body:
-        if block.block_type == "text":
-            html = str(block.value)
-        elif block.block_type == "text_annotated":
-            html = str(block.value["content"])
-        else:
-            continue
-        text = BeautifulSoup(html, "lxml").get_text().strip()
-        if text:
-            return text
-    return ""
+def page_summary(page):
+    """Keep each page within one 1,000-character ModelSource chunk."""
+    if isinstance(page, ContentPage):
+        html = " ".join(get_rich_text_sources(page.body))
+    else:
+        html = page.introduction.source
+    text = BeautifulSoup(html, "html.parser").get_text(" ", strip=True)
+    return "\n".join(filter(None, [page.title, page.search_description, text]))[:1000]
 
 
 class PageSource(ModelSource):
-    """ModelSource that renders StreamField body to plain text for embeddings."""
-
-    def __init__(self, queryset=None, **kwargs):
-        super().__init__(queryset=queryset, **kwargs)
-        self.chunk_transformer = ParagraphChunkTransformer(
-            min_chunk_size=100,
-            max_chunk_size=1500,
-        )
-
     def get_content(self, obj):
-        text = render_body_text(obj)
-        parts = [obj.title]
-        if obj.search_description:
-            parts.append(obj.search_description)
-        if obj.seo_title and obj.seo_title != obj.title:
-            parts.append(obj.seo_title)
-        parts.append(text)
-        return "\n\n".join(parts)
-
-    def get_metadata(self, obj):
-        metadata = super().get_metadata(obj)
-        if obj.locale:
-            metadata["locale"] = obj.locale.language_code
-        return metadata
+        return page_summary(obj)
 
 
 @registry.register()
 class PageIndex(VectorIndex):
-    storage_provider = PgVectorProvider()
-
     def __init__(self):
+        if not suggestions_enabled():
+            raise ImproperlyConfigured(
+                "PageIndex requires PostgreSQL and a configured embedding provider."
+            )
         self.sources = [
             PageSource(
                 queryset=ContentPage.objects.live().public(),
+                metadata_fields=["locale_id"],
             )
         ]
+        self.storage_provider = PgVectorProvider()
         self.embedding_transformer = CoreEmbeddingTransformer(
             get_llm_service("embedding")
         )
         super().__init__()
 
-    def search_sources(self, query, *, locale=None, **kwargs):
-        qs = super().search_sources(query, **kwargs)
-        if locale:
-            qs = qs.filter(locale=locale)
-        return qs
+    def related_pages(self, query, locale_id, exclude_pks, limit):
+        # Recheck visibility at query time. Pages may have been unpublished,
+        # restricted or deleted since the last index rebuild.
+        matches = self.search_documents(query).filter(locale_id=str(locale_id))
+        ids = [
+            match.metadata["pk"]
+            for match in matches[:100]
+            if str(match.metadata["pk"]) not in exclude_pks
+        ]
+        pages = self.sources[0].queryset.filter(locale_id=locale_id).in_bulk(ids)
+        return [pages[pk] for pk in ids if pk in pages][:limit]

@@ -72,3 +72,18 @@ class TestRelatedPages(TestCase):
         html = self._get_related_pages_html(self.client.get(self.home.url))
 
         self.assertIn(self.related_1.title, html)
+
+    def test_related_pages_in_markdown_response(self):
+        response = self.client.get(self.source.url + "markdown/")
+        markdown = response.content.decode().split("## Related pages", 1)[1]
+        self.assertLess(markdown.index("[Concepts]"), markdown.index("[How-to guides]"))
+
+    def test_unsaved_relations_in_preview(self):
+        self.source.related_pages = [
+            RelatedPage(related_page=self.source),
+            RelatedPage(related_page=self.related_1),
+            RelatedPage(related_page=self.related_1),
+        ]
+        self.assertEqual(
+            [page.pk for page in self.source.visible_related_pages], [self.related_1.pk]
+        )

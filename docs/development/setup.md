@@ -65,6 +65,21 @@ See [Testing and QA](testing.md) for more on tests.
 - The database is SQLite by default. Set `DATABASE_URL` to use PostgreSQL, like production and CI do.
 - For settings specific to your machine, create `apps/guide/settings/local.py`. The `local.py.example` file next to it configures Wagtail AI with a local LLM.
 
+## Related pages
+
+You can choose and reorder up to five related pages on any homepage or content page, including with SQLite. Suggestions also need PostgreSQL with pgvector and an embedding model.
+
+Run `just related-pages test` with Docker running to test indexing and the CMS suggestion endpoint. This uses real pgvector and fixed test vectors, so you don’t need an API key or a model.
+
+To try the editor workflow with local embeddings:
+
+1. Run `just frontend` once. Start the LM Studio server at `http://127.0.0.1:1234/v1` with `text-embedding-nomic-embed-text-v1.5` available.
+2. Run `just related-pages`. It starts a disposable PostgreSQL 18 container, builds sample pages without images, embeds them locally and starts the site. Stopping the command removes the database.
+3. Sign in at [the local CMS](http://127.0.0.1:8000/admin/) as `admin` with password `changeme`. Edit **Manage images** and click **Suggest** under **Related pages**. Check the links, reorder or remove any you don’t want, then publish.
+4. Check the list on [Manage images](http://127.0.0.1:8000/en/how-to-guides/manage-images/) and its [Markdown version](http://127.0.0.1:8000/en/how-to-guides/manage-images/markdown/).
+
+For an existing PostgreSQL development database, use the [embedding settings and rebuild command](hosting-environment.md#related-page-suggestions).
+
 ## Git hooks
 
 `prek.toml` defines git hooks that run the formatters and linters on commit. To use them, install [prek](https://prek.j178.dev) and run `prek install`.

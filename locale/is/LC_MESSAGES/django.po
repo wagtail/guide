@@ -51,6 +51,9 @@ msgstr "Viðvörun"
 msgid "Note"
 msgstr "Athugasemd"
 
+msgid "Related pages"
+msgstr "Tengdar síður"
+
 msgid "Page not found"
 msgstr "Síða fannst ekki"
 

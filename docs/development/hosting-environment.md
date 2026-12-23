@@ -139,6 +139,18 @@ If your local PostgreSQL tools are older than the backup, use the PostgreSQL 18 
 docker compose exec -T db pg_restore --clean --no-acl --if-exists --no-owner -d guide < database_dumps/YYYYMMDD-wagtail-guide-production.dump
 ```
 
+### Related page suggestions
+
+The `pgvector` storage app’s migration enables the PostgreSQL `vector` extension and creates the embedding table. Verify the extension and cosine distance operator with a read-only query. Expect one row with the installed version and a distance of 1.
+
+```sh
+heroku pg:psql --app wagtail-guide-production -c "SELECT extversion, '[1,0]'::vector <=> '[0,1]'::vector AS distance FROM pg_extension WHERE extname = 'vector';"
+```
+
+To enable **Suggest**, set `WAGTAIL_AI_EMBEDDING_API_KEY` and `WAGTAIL_AI_EMBEDDING_MODEL` for an embedding service. Set `WAGTAIL_AI_EMBEDDING_API_BASE` for an OpenAI-compatible endpoint or `WAGTAIL_AI_EMBEDDING_PROVIDER` to change the provider from `openai`. The manual chooser works without these settings.
+
+After migrations, run `python manage.py rebuild_indexes PageIndex` on a one-off dyno. Repeat after changing models and schedule regular rebuilds with Heroku Scheduler to pick up published changes and remove stale entries. Rebuilding sends summaries of live, public content pages to the provider. Each summary includes the title, search description and opening body text, up to 1,000 characters in total. The chooser sends the query when an editor requests suggestions. It checks language and publication status again before showing results.
+
 ## File storage
 
 AWS S3 via `django-storages` (`S3Boto3Storage`), `boto3` env credentials. Settings in `settings/base.py`:

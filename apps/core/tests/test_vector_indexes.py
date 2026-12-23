@@ -1,100 +1,119 @@
-import json
-from unittest import mock
+from io import StringIO
+from types import SimpleNamespace
+from unittest import skipUnless
+from unittest.mock import patch
 
-from django.test import TestCase
+from django.contrib.auth import get_user_model
+from django.core.management import call_command
+from django.db import connection
+from django.test import TestCase, override_settings
+from django.urls import reverse
+from django_ai_core.contrib.index.storage.pgvector.models import PgVectorEmbedding
+from wagtail.models import Locale, PageViewRestriction
+from wagtail_ai.panels import AIMultipleChooserPanel
 
 from apps.core.factories import ContentPageFactory, HomePageFactory
-from apps.core.vector_indexes import PageIndex, PageSource, render_first_paragraph
+from apps.core.models.related_pages import related_pages_panel
+from apps.core.vector_indexes import page_summary
 
 
-class TestRenderFirstParagraph(TestCase):
-    def _page_with_body(self, blocks):
-        return ContentPageFactory(body=json.dumps(blocks))
-
-    def test_skips_alert_and_returns_first_text_block(self):
-        page = self._page_with_body(
-            [
-                {
-                    "type": "alert",
-                    "value": {
-                        "alert_type": "Note",
-                        "alert_body": "<p>An alert callout.</p>",
-                    },
-                },
-                {"type": "text", "value": "<p>The real content.</p>"},
-            ]
-        )
-        self.assertEqual(render_first_paragraph(page), "The real content.")
-
-    def test_returns_text_annotated_block_content(self):
-        page = self._page_with_body(
-            [
-                {
-                    "type": "text_annotated",
-                    "value": {"content": "<p>Annotated paragraph.</p>"},
-                }
-            ]
-        )
-        self.assertEqual(render_first_paragraph(page), "Annotated paragraph.")
-
-
-class TestPageSource(TestCase):
-    def setUp(self):
-        self.home = HomePageFactory()
-
-    def _make_source(self):
-        from apps.core.models.content import ContentPage
-
-        return PageSource(queryset=ContentPage.objects.live().public())
-
-    def test_get_content_includes_title_description_and_body(self):
+class TestPageSummary(TestCase):
+    def test_summary_without_description(self):
         page = ContentPageFactory(
-            parent=self.home,
-            title="Managing snippets",
-            search_description="A short summary.",
-            body=json.dumps([{"type": "text", "value": "<p>Snippet content.</p>"}]),
+            title="Images",
+            body=[("text_annotated", {"content": "<p>Resize <b>images</b></p>"})],
         )
-        content = self._make_source().get_content(page)
+        self.assertEqual(page_summary(page), "Images\nResize images")
 
-        self.assertIn("Managing snippets", content)
-        self.assertIn("A short summary.", content)
-        self.assertIn("Snippet content.", content)
-
-    def test_get_content_strips_html_tags(self):
+    def test_summary_fits_one_chunk(self):
         page = ContentPageFactory(
-            parent=self.home,
-            body=json.dumps(
-                [{"type": "text", "value": "<p>Text with <strong>bold</strong>.</p>"}]
-            ),
+            title="Images",
+            search_description="Add images",
+            body=[("text", "<p>" + "Text " * 500 + "</p>")],
         )
-        content = self._make_source().get_content(page)
+        summary = page_summary(page)
+        self.assertTrue(summary.startswith("Images\nAdd images\nText"))
+        self.assertEqual(len(summary), 1000)
 
-        self.assertNotIn("<p>", content)
-        self.assertIn("Text with bold.", content)
-
-    def test_get_metadata_includes_locale(self):
-        page = ContentPageFactory(parent=self.home, title="Managing snippets")
-        metadata = self._make_source().get_metadata(page)
-
-        self.assertEqual(metadata["locale"], page.locale.language_code)
+    @override_settings(WAGTAIL_AI={"PROVIDERS": {}})
+    def test_manual_chooser_without_provider(self):
+        panel = related_pages_panel()
+        self.assertNotIsInstance(panel, AIMultipleChooserPanel)
+        self.assertEqual(panel.max_num, 5)
 
 
+@skipUnless(connection.vendor == "postgresql", "Requires pgvector")
+@override_settings(
+    WAGTAIL_AI={"PROVIDERS": {"embedding": {"model": "test", "api_key": "test"}}}
+)
 class TestPageIndex(TestCase):
-    def test_search_sources_applies_locale_filter(self):
-        with mock.patch(
-            "apps.core.vector_indexes.get_llm_service"
-        ) as mock_get_llm_service:
-            mock_get_llm_service.return_value = mock.Mock()
-            index = PageIndex()
+    def setUp(self):
+        self.client.force_login(get_user_model().objects.create_superuser("admin"))
+        self.home = HomePageFactory()
+        self.source = ContentPageFactory(title="Images")
+        self.first = ContentPageFactory(title="Images and captions")
+        self.second = ContentPageFactory(title="Documents")
+        self.chosen = ContentPageFactory(title="Images already selected")
 
-        fake_queryset = mock.Mock()
-        fake_queryset.filter.return_value = "filtered"
+    def suggest(self, limit=3, current_id=None):
+        response = self.client.post(
+            reverse("wagtail_ai:suggested_content"),
+            {
+                "arguments": {
+                    "vector_index": "PageIndex",
+                    "exclude_pks": [
+                        current_id or str(self.source.pk),
+                        str(self.chosen.pk),
+                    ],
+                    "content": "Preview with navigation",
+                    "limit": limit,
+                }
+            },
+            content_type="application/json",
+        )
+        return [item["id"] for item in response.json()["data"]]
 
-        with mock.patch(
-            "django_ai_core.contrib.index.base.VectorIndex.search_sources",
-            return_value=fake_queryset,
-        ):
-            result = index.search_sources("query", locale="en")
+    @patch("apps.core.vector_indexes.get_llm_service")
+    def test_rebuild_and_query_through_chooser(self, service):
+        # Only stub the external API. Use the real registry, migrations, storage,
+        # metadata filter and cosine distance ordering.
+        def embed(texts):
+            if isinstance(texts, str):
+                texts = [texts]
+            return SimpleNamespace(
+                data=[
+                    SimpleNamespace(
+                        embedding=[1.0, 0.0]
+                        if text.startswith("Images")
+                        else [0.0, 1.0]
+                    )
+                    for text in texts
+                ]
+            )
 
-        fake_queryset.filter.assert_called_once_with(locale="en")
-        self.assertEqual(result, "filtered")
+        service.return_value.embedding.side_effect = embed
+        self.assertIsInstance(related_pages_panel(), AIMultipleChooserPanel)
+        ContentPageFactory(title="Draft", live=False)
+        french = self.home.copy_for_translation(
+            Locale.objects.create(language_code="fr")
+        )
+        translation = ContentPageFactory(
+            parent=french, locale=french.locale, title="Images en français"
+        )
+        private = ContentPageFactory(title="Images private")
+        removed = ContentPageFactory(title="Images removed")
+        call_command("rebuild_indexes", "PageIndex", stdout=StringIO())
+        self.assertEqual(PgVectorEmbedding.objects.count(), 7)
+        removed.delete()
+        PageViewRestriction.objects.create(
+            page=private, restriction_type=PageViewRestriction.LOGIN
+        )
+        self.assertEqual(self.suggest(), [str(self.first.pk), str(self.second.pk)])
+        self.assertEqual(self.suggest(limit=1), [str(self.first.pk)])
+        self.assertEqual(
+            self.suggest(current_id=f"new:{french.locale_id}"), [str(translation.pk)]
+        )
+        self.first.unpublish()
+        self.assertEqual(self.suggest(), [str(self.second.pk)])
+        call_command("rebuild_indexes", "PageIndex", stdout=StringIO())
+        self.assertEqual(PgVectorEmbedding.objects.count(), 4)

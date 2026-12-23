@@ -69,6 +69,9 @@ msgstr "تحذير"
 msgid "Note"
 msgstr "ملاحظة"
 
+msgid "Related pages"
+msgstr "صفحات ذات صلة"
+
 msgid "Page not found"
 msgstr "الصفحة غير موجودة"
 

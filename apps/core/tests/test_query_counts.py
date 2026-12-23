@@ -7,6 +7,7 @@ from django.test import TestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 
 from apps.core.factories import ContentPageFactory, HomePageFactory
+from apps.core.models import RelatedPage
 
 # Production uses Redis, so cache reads and writes aren't database queries
 # there. Use an in-memory cache so the counts only reflect page rendering.
@@ -57,13 +58,13 @@ class TestPageQueryCounts(TestCase):
     def test_content_page(self):
         # Warm the cached fragments, as for most requests in production.
         self.client.get(self.page.url)
-        with self.assertNumQueries(20):
+        with self.assertNumQueries(21):
             self.client.get(self.page.url)
 
     def test_home_page(self):
         self.set_home_sections([self.page])
         self.client.get(self.home.url)
-        with self.assertNumQueries(14):
+        with self.assertNumQueries(15):
             self.client.get(self.home.url)
 
     def test_child_pages_do_not_add_queries(self):
@@ -93,3 +94,11 @@ class TestPageQueryCounts(TestCase):
         self.set_home_sections(pages)
 
         self.assertEqual(self.get_query_count(self.home.url), expected)
+
+    def test_related_links_are_fetched_in_bulk(self):
+        links = [ContentPageFactory(parent=self.home) for _ in range(5)]
+        RelatedPage.objects.create(source_page=self.page, related_page=links[0])
+        expected = self.get_query_count(self.page.url)
+        for link in links[1:]:
+            RelatedPage.objects.create(source_page=self.page, related_page=link)
+        self.assertEqual(self.get_query_count(self.page.url), expected)

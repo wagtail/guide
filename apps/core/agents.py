@@ -1,23 +1,16 @@
-from django_ai_core.contrib.agents import registry as agent_registry
-from django_ai_core.contrib.index import registry as index_registry
+from django_ai_core.contrib.agents import registry
 from wagtail.admin.admin_url_finder import AdminURLFinder
 from wagtail.models import Page
 from wagtail_ai.agents.suggested_content import MAX_LIMIT, SuggestedContentAgent
 
-from apps.core.vector_indexes import render_first_paragraph
+from apps.core.models import ContentPage, HomePage
+from apps.core.models.related_pages import suggestions_enabled
+from apps.core.vector_indexes import PageIndex, page_summary
 
 
-@agent_registry.register()
+@registry.register()
 class LocalizedSuggestedContentAgent(SuggestedContentAgent):
-    """
-    Suggests related content using the page's own title, search
-    description, and a short body snippet as the search query (instead of
-    the raw preview text), and restricts suggestions to the current page's
-    locale.
-    """
-
-    slug = "wai_suggested_content"
-    BODY_SNIPPET_LENGTH = 300
+    """Use the page's language and skip site navigation in the preview."""
 
     def execute(
         self,
@@ -27,50 +20,39 @@ class LocalizedSuggestedContentAgent(SuggestedContentAgent):
         limit: int = 3,
         chunk_size: int = 1000,
     ) -> list:
-        locale = None
-        current_page = None
-        if exclude_pks:
-            try:
-                current_page = Page.objects.get(pk=exclude_pks[0])
-                if current_page.locale:
-                    locale = current_page.locale.language_code
-            except Page.DoesNotExist:
-                pass
+        if (
+            not suggestions_enabled()
+            or vector_index != "PageIndex"
+            or not 0 < limit <= MAX_LIMIT - len(exclude_pks)
+            or not exclude_pks
+        ):
+            return []
 
-        if current_page is not None:
-            specific = current_page.specific
-            query_parts = [specific.title]
-
-            description = getattr(specific, "search_description", "") or ""
-            if description:
-                query_parts.append(description)
-
-            if hasattr(specific, "body"):
-                body_snippet = render_first_paragraph(specific)
-                if body_snippet:
-                    query_parts.append(body_snippet[: self.BODY_SNIPPET_LENGTH])
-
-            query = ". ".join(query_parts)
+        # Wagtail AI sends the current page first, followed by seen and chosen IDs.
+        current_id = exclude_pks[0]
+        query = content.strip()[:1000]
+        if current_id.startswith("new:"):
+            locale_id = current_id.removeprefix("new:")
+            if not locale_id.isdecimal():
+                return []
+        elif current_id.isdecimal():
+            page = Page.objects.public().filter(pk=current_id).specific().first()
+            if not isinstance(page, (ContentPage, HomePage)):
+                return []
+            locale_id = page.locale_id
+            if page.live:
+                query = page_summary(page)
         else:
-            query = content[:chunk_size] if content else ""
-
+            return []
         if not query:
             return []
 
-        index_cls = index_registry.get(vector_index)
-        index = index_cls()
         finder = AdminURLFinder()
-
-        extended_limit = limit + len(exclude_pks)
-        if extended_limit > MAX_LIMIT:
-            return []
-
         return [
             {
-                "id": str(page.pk),
-                "title": page.title,
-                "editUrl": finder.get_edit_url(page),
+                "id": str(match.pk),
+                "title": match.title,
+                "editUrl": finder.get_edit_url(match),
             }
-            for page in index.search_sources(query, locale=locale)[:extended_limit]
-            if str(page.pk) not in exclude_pks
-        ][:limit]
+            for match in PageIndex().related_pages(query, locale_id, exclude_pks, limit)
+        ]
