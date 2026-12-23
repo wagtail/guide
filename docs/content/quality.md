@@ -17,6 +17,28 @@ Use these measures to decide where readers need help and whether a change helped
 
 For the first pass, freeze the question set before assessing the drafts. Include at least one job for each [audience](audiences.md), including a failed attempt or recovery. Record who tested, whether anyone offered help and the success condition. Use anonymous participant IDs. Keep a second set of new questions to spot needs the fixed sample misses. Small samples are useful for finding problems. Show the raw counts and avoid extrapolating to all readers.
 
+Break down verified coverage by [frequency](coverage.md#how-often-do-people-use-a-feature). For each of Daily, Monthly, Yearly and unknown, report verified tasks out of all in-scope tasks in that group. Count distinct task IDs and show unknowns separately. Use the same inventory and group assignments when comparing two drafts. Keep each task equally weighted in the overall coverage measure.
+
+Include both a repeat visit and a return after a long gap in reader tests. Can a regular editor locate the preview steps quickly? Can an administrator who has forgotten the setup identify which workflows use a task before disabling it? Record the reader's actual experience of the task alongside the result.
+
+## Search and agent checks
+
+Alongside the [100-point writing rubric](#rubric-v1), report three scores out of two for each job. Use recent Search Console queries, guide searches and reader feedback to choose test questions in each language. Treat [older keyword research](https://github.com/wagtail/guide/issues/215) as a source of ideas. For example, can someone searching for “video upload” tell how to handle a file or a hosted video?
+
+| Check               | First point                                                                                                 | Second point                                                                                                                      |
+| ------------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| SEO                 | A heading or opening sentence naturally matches a relevant query or reader question with a recorded source. | The page title and search description together distinguish the intended job from nearby topics and the page delivers that answer. |
+| Agent discovery     | The localized guide index or a guide search result identifies a suitable page for the question.             | Following that result returns a passage with a usable source URL, the answer and its material conditions in the right language.   |
+| Agent understanding | The section alone identifies the actor, target, starting state and precise action or decision.              | It distinguishes the expected outcome from a likely mistake and explains the relevant limit, warning or recovery.                 |
+
+For each point record pass, fail or unknown with evidence. Show a range for missing evidence, such as 1–2/2 for one pass and one unknown. Mark the action check **not applicable** when there is no action or decision. Label simulated results. Unsafe instructions still block publication.
+
+Measure actual outcomes separately using the same sample before and after changes.
+
+- **Search.** Count queries answered in the first three guide results out of all queries tried. Compare web impressions and clicks for the intended queries and landing pages over equivalent periods.
+- **Agents answering.** Start with the question alone. Use the [agent readiness evaluations](../../content/evals/agent-readiness/README.md) to count retrievals of the right passage and correct answers with supporting guide citations, each out of all attempts. Investigate misses in the [localized index, Markdown and MCP](../development/architecture.md#agent-facing-features).
+- **Agents acting.** Give the agent the section and a specific request on a [disposable site](../../screenshots/README.md). Check the CMS before and after. Count correct outcomes per role, safe stops for blocked cases and any unintended changes. For example, resubmission should return the revised content to review, leave the live page unchanged and stop if already under review.
+
 ## Fast checks with Vale
 
 Install [Vale](https://docs.vale.sh/) for local writing checks, for example with `brew install vale`. We tested with Vale 3.27.0. The [configuration](../../.vale.ini) uses [local rules](../../.vale/styles/Guide/) and the built-in repetition check. No style downloads, AI account or credentials are required.

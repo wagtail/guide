@@ -20,6 +20,8 @@ Check the [feature inventory](coverage.md) against user-facing changes since the
 
 Go through the guide’s content and update the pages that describe each new or changed feature. Link to them from the release page.
 
+Repeat the [search and agent checks](quality.md#search-and-agent-checks) for affected tasks. Try the previous wording as well as the new label. Check that the current instructions, version notes and warnings reach readers in HTML and Markdown. For changed actions, test the intended outcome and a blocked case on a disposable site.
+
 Use the “Text (annotated)” block for anything version-specific: paragraphs, list items, and similar rich text. Set its _version_, like `8.1`, and its _change type_: _Added_, _Changed_ or _Removed_. The page shows a badge next to the content, like “Added in Wagtail 8.1”.
 
 - Describe the behavior of the latest release. Keep the guidance a Wagtail user needs regardless of the version they run where possible.

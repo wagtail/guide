@@ -63,6 +63,31 @@ All pages start with an opening paragraph, followed with sections of content. Se
 - Give an alternative to dragging or hovering when one is available. Keep the steps usable without a screenshot.
 - End with a result the reader can check. Explain the next step if another person needs to act. For a common problem, describe what the reader sees and how to recover.
 
+### How often the reader does the task
+
+Check the [frequency estimate](coverage.md#how-often-do-people-use-a-feature) for the specific task. Use it to decide what readers may need to look up. Keep the labels out of the published instructions.
+
+- **Daily.** Make the common action easy to find again. For example, put the steps to preview a page together near the start of the section. Follow them with options for different preview sizes. Include a clear starting point for a first-time user.
+- **Monthly.** Remind readers which option to choose and how to check the result. For example, when moving a page, explain how to choose the new parent and find the page afterwards.
+- **Yearly.** Assume the reader may have forgotten the setup. Give the route from the Sidebar, required access, scope of the change and a way to check it. For example, before disabling a workflow task, explain how to find the workflows that use it and what happens to reviews in progress.
+- **Unknown.** Start with the reader's question and test the steps with someone in that role. Avoid assuming familiarity just because the surrounding screen is used often.
+
+Keep essential warnings before the action at every frequency. Even a reader who deletes images regularly needs to know how to check where an image is used.
+
+### Search terms and page descriptions
+
+Start with the question someone types into search. Use the reader's words naturally in a descriptive heading or opening sentence, then give the exact Wagtail label. For example, “send a page back for review” can introduce **Resubmit to**. If the search term suggests the wrong action, explain the distinction. A reader searching for “video upload” might have a video file or a link to a hosted video.
+
+Keep established page titles and URLs where the topic still fits. Add a task heading and a descriptive link to it. In the page’s search description, explain which jobs the page helps with. Distinguish similar pages such as submitting a draft and configuring a workflow. Write a short sentence someone can use to choose a result. Avoid keyword lists and promises the page cannot fulfil.
+
+### Instructions that work on their own
+
+Read one section without the screenshot or the preceding section. Name the object, who can act, the starting state and any important conditions. Keep the steps, warning and expected result together. Use labels a reader can also find with a keyboard. Distinguish an example page, site or task name from the control itself.
+
+For example, “If a reviewer requested changes, open **More actions** and choose **Resubmit to** followed by the task name. Check for confirmation that you submitted the page for moderation.” Explain what to check if the control is missing and when to stop. Name the action that would publish, restart or change access before someone chooses it.
+
+Check [search and agent access](quality.md#search-and-agent-checks) for the published page. Keep the instructions in the visible guide text so the HTML and Markdown versions carry the same meaning.
+
 ### Section index pages
 
 Top-level section pages (Concepts, How-to guides, Getting started, Releases, Reference) are concise navigation entry points. Keep them small with a short orientation paragraph. The pages will auto-generate links to all child pages within their section.

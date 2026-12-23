@@ -50,14 +50,26 @@ Use this table to plan a walkthrough. The [task inventory](coverage.csv) records
 | Integrations          | API token list, creation, permissions, revocation, activity history                      | Whose access does an integration use?                           |
 | Developer tools       | Bundled styleguide and diagnostic screens                                                | Is there a task for a CMS user here? Record the scope decision. |
 
+## How often do people use a feature?
+
+The **5.1 frequency** column in the [task inventory](coverage.csv) contains historical estimates from a Wagtail 5.1 interface audit. Treat **Daily**, **Monthly** and **Yearly** as starting assumptions to check with readers. A blank means **unknown**. How often people use a feature can differ from how often they need help.
+
+For example, someone who regularly signs in (G142, Daily) may need help only when they forget their password (G143, Monthly). Put a short recovery link beside the sign-in steps. Give the recovery instructions their own heading so someone locked out can find them directly.
+
+When planning work, pair frequent tasks that have gaps with infrequent tasks where a mistake matters. Include tasks with unknown frequency, especially when a reader has reported a problem. For example, review adding an image (G049), disabling a workflow task (G097) and resubmitting a page (W05). Use [frequency to choose the level of detail](style-guide.md#how-often-the-reader-does-the-task). Every in-scope task still needs verified guidance.
+
+Prefer current evidence for the specific task and audience. For example, visiting the Dashboard regularly tells us little about how often someone requests changes. Record newer findings under **Next check** with the audience, site context, date and source.
+
 ## How to audit an area
 
-1. **Identify the job.** Pick an [audience](audiences.md), starting state and observable outcome. Check reader feedback and existing issues for the words people use.
+1. **Identify the job.** Pick an [audience](audiences.md), starting state and observable outcome. Record a likely search phrase, its source and the intended answer under **Next check**. Distinguish questions from requests to act.
 2. **Walk the interface.** Use a disposable site with the target release. Record the account's permissions, configuration, entry points, exact controls and result. Check keyboard operation, failure states and what the next person sees. Use [Bakerydemo and the screenshot scenarios](../../screenshots/README.md) as starting points.
 3. **Look for omissions.** Compare the walkthrough with release notes, registered menu items, views, action menus, panels, dialogs, shortcuts and notification templates. Exercise optional features on a configured site. Track any configuration you could not test.
 4. **Find the published answer.** Search the [live guide](https://guide.wagtail.org/en/) by goal and interface label. The [English snapshot](../../content/README.md) helps search across pages. Check the actual heading and steps. A screenshot, mention in release notes or link to developer documentation alone leaves a gap.
 5. **Fill the gap.** Improve the existing section or add one for a distinct task. Link from the places a reader might start. Draft in the [guide CMS](../../CONTRIBUTING.md#content-contributions), following the [style guide](style-guide.md). Keep a warning before any irreversible step.
 6. **Verify.** Ask another person to find the answer and follow it with the intended permissions. Check the published heading link, record the release, setup, reviewer and date, and [sync translations](translations.md). Mark the task verified only after it passes.
+
+For each writing batch, [test search and agent access](quality.md#search-and-agent-checks). Record the evidence against the task ID. Flag whether the gap is in search, the returned passage or the instructions for acting. An agent run alone cannot mark a task verified.
 
 An AI assistant can enumerate controls, compare sources, draft changes and replay scenarios. Keep evidence for each proposed change. Have a reviewer resolve discrepancies, check the outcome and approve publication.
 

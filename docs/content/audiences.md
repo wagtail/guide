@@ -26,6 +26,15 @@ Use these three audiences to decide whose question a page answers and how to tes
 - Explain the scope of a change before the reader commits it. Cover inherited settings, existing work and how to reverse a decision where possible.
 - Test with the affected account as well as the administrator. For example, check both the section a new editor should be able to edit and a neighboring section they should leave alone.
 
+## When an AI agent uses the guide
+
+Keep the job and audience of the person asking for help. Record whether they want an answer or have delegated a specific action. The same question can lead to very different tests.
+
+- **Finding information.** An editor asks, “I saved my changes. Why hasn’t the reviewer seen them?” An agent needs to discover the relevant Wagtail guide section, explain the difference between saving and resubmitting, and give the editor a link to check. The editor stays in control of the page.
+- **Acting in the CMS.** An editor asks the agent to return a particular revised page to the reviewer. The agent needs to recognize the page, revision and workflow state, distinguish resubmitting from restarting and confirm the result. A request to review a page does not by itself authorize approval. An administrator asking which workflows use a task has requested an inspection only.
+
+Write one set of instructions people can use directly or through an agent. [Test both routes](quality.md#search-and-agent-checks) with the relevant permissions. A tool may expose more actions than the person asked for.
+
 ## Who checks accessibility?
 
 The [W3C Accessibility Roles and Responsibilities Mapping (ARRM) author role group](https://www.w3.org/WAI/planning/arrm/roles/#author-role-group) distinguishes creating material from preparing it for publication. Use that distinction when writing instructions. A person preparing supplied content in Wagtail can do that work even if someone else has permission to publish.
