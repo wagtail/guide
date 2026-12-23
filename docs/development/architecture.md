@@ -14,7 +14,7 @@ See [Hosting environment](hosting-environment.md) for a diagram of the productio
 | -------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `apps/guide`         | Project configuration: settings per environment, URLs, API routers, WSGI entry point, Jinja2 environment.        |
 | `apps/core`          | Page models, StreamField blocks, templates, navigation, cache invalidation, structured data, CMS customizations. |
-| `apps/related_pages` | Related page links, their chooser and suggestions, and the HTML and Markdown lists.                              |
+| `apps/related_pages` | Related page links, their chooser and suggestions, and the HTML list.                                            |
 | `apps/frontend`      | Styles, scripts and images in `static_src`, built into `static`.                                                 |
 | `apps/search`        | Search results page and JSON endpoint.                                                                           |
 | `apps/llms_txt`      | The `llms.txt` index, Markdown versions of pages, and the agent skill.                                           |

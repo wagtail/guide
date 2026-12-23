@@ -29,4 +29,13 @@ Page URL: {{ fullpageurl(page) }}
 
 {% endfor %}
 {%- endif -%}
-{%- include "related_pages/list.md.jinja" %}
+
+{%- set related_pages = page.visible_related_pages %}
+{%- if related_pages %}
+
+## Related pages
+
+{% for related in related_pages -%}
+- [{{ related.title }}]({{ fullpageurl(related) }})
+{% endfor -%}
+{%- endif %}
