@@ -29,6 +29,9 @@ class PageSource(ModelSource):
         return page_summary(obj)
 
 
+# Wagtail AI expects each project to register its own django-ai-core index.
+# We index one summary per live, public ContentPage and store its locale
+# so the chooser can suggest pages in the same language.
 @registry.register()
 class PageIndex(VectorIndex):
     def __init__(self):
