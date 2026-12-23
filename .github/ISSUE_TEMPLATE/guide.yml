@@ -1,0 +1,26 @@
+name: Report an issue with the guide
+description: Tell us about missing, unclear or incorrect guidance, or a problem with the guide website.
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Guide page
+      description: Link to the page you were reading, if there is one.
+      placeholder: https://guide.wagtail.org/en/…
+  - type: textarea
+    id: problem
+    attributes:
+      label: What were you trying to do, and what went wrong?
+      description: Tell us which instructions you followed or what you couldn’t find. If something on the website broke, describe how we can reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would help?
+      description: If you have a correction or suggestion, share it here.
+  - type: input
+    id: version
+    attributes:
+      label: Wagtail version
+      description: If the instructions differ from what you see in Wagtail, which version are you using?

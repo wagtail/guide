@@ -156,7 +156,9 @@ test('GitHub actions reflect the available content snapshot', async ({
   const report = await page
     .getByRole('link', { name: 'Report an issue' })
     .getAttribute('href');
-  expect(new URL(report ?? '').searchParams.get('body')).toContain(
+  const reportUrl = new URL(report ?? '');
+  expect(reportUrl.searchParams.get('template')).toBe('guide.yml');
+  expect(reportUrl.searchParams.get('page')).toContain(
     '/en/how-to-guides/manage-users-and-roles/',
   );
 });

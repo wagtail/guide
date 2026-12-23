@@ -6,17 +6,23 @@ We use [GitHub Discussions](https://github.com/wagtail/guide/discussions) to coo
 
 ## Where to start
 
-| To                                         | Start with                                                   |
-| ------------------------------------------ | ------------------------------------------------------------ |
-| Report a problem or suggest an improvement | The [issue tracker](https://github.com/wagtail/guide/issues) |
-| Write or edit the guide’s pages            | [Content contributions](#content-contributions)              |
-| Translate the guide                        | [Translations](docs/content/translations.md)                 |
-| Update the guide for a Wagtail release     | [Wagtail release updates](docs/content/wagtail-releases.md)  |
-| Work on the website’s code                 | [Code contributions](#code-contributions)                    |
-| Review a pull request                      | [Reviewing pull requests](#reviewing-pull-requests)          |
-| Improve this documentation                 | [Documentation contributions](#documentation-contributions)  |
+| To                                         | Start with                                                  |
+| ------------------------------------------ | ----------------------------------------------------------- |
+| Report a problem or suggest an improvement | [Reporting issues](#reporting-issues)                       |
+| Write or edit the guide’s pages            | [Content contributions](#content-contributions)             |
+| Translate the guide                        | [Translations](docs/content/translations.md)                |
+| Update the guide for a Wagtail release     | [Wagtail release updates](docs/content/wagtail-releases.md) |
+| Work on the website’s code                 | [Code contributions](#code-contributions)                   |
+| Review a pull request                      | [Reviewing pull requests](#reviewing-pull-requests)         |
+| Improve this documentation                 | [Documentation contributions](#documentation-contributions) |
 
 All of our contributor documentation is listed in the [documentation index](docs/README.md).
+
+## Reporting issues
+
+Use **Report an issue** on a guide page to open the [issue form](https://github.com/wagtail/guide/issues/new?template=guide.yml) with the page URL filled in. Describe what you tried and what went wrong.
+
+New issues receive the **needs triage** label. If you’d like to work on an issue, wait for a maintainer to update the triage comment before opening a pull request.
 
 ## Content contributions
 

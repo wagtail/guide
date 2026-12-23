@@ -31,7 +31,7 @@
                         {% trans "Edit this page" %}
                     </a>
                 {% endif %}
-                <a href="https://github.com/wagtail/guide/issues/new?body={{ page.full_url|urlencode:'' }}">
+                <a href="https://github.com/wagtail/guide/issues/new?template=guide.yml&amp;page={{ page.full_url|urlencode:'' }}">
                     {% include "components/svg/issue.svg" %}
                     {% trans "Report an issue" %}
                 </a>

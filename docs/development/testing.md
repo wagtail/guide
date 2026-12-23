@@ -86,7 +86,7 @@ Collapse a section and reload. Filter for a page inside it, then clear the filte
 
 On desktop, tab from the breadcrumbs through “On this page”, the sidebar actions and the copy controls before reaching the article body. On mobile, check that the title controls precede the outline and feedback follows the article. Confirm “Last updated” appears just above the previous and next links and that the copy menu still offers “View page Markdown”.
 
-On a long page, check that the current heading is highlighted as you scroll. Scroll to the end of the article and check that the final section is active, then scroll back up. With reduced motion enabled, the marker and sidebar sections should change immediately. Check that “Edit this page” opens the corresponding synced English Markdown file, when available, and that “Report an issue” includes the page URL.
+On a long page, check that the current heading is highlighted as you scroll. Scroll to the end of the article and check that the final section is active, then scroll back up. With reduced motion enabled, the marker and sidebar sections should change immediately. Check that “Edit this page” opens the corresponding synced English Markdown file, when available, and that “Report an issue” opens the guide issue form on GitHub with the current page URL in the “Guide page” field.
 
 1. Go to the homepage.
 2. Go to the “How-to” page.
