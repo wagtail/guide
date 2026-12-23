@@ -43,6 +43,10 @@ description: Steps for creating a pull request in this project.
 - For frontend changes, add before/after screenshots if possible.
 - Note any manual testing that would be worth doing or areas needing careful review
 
+### Documentation
+
+- List the documentation you updated, or write "None needed" if the change doesn’t affect any documentation.
+
 ### AI usage
 
 - Agent: infer from your context / share user input.

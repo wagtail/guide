@@ -20,9 +20,11 @@ All of our contributor documentation is listed in the [documentation index](docs
 
 ## Content contributions
 
-All of the User Guide pages are maintained in Wagtail, on the guide website itself. They aren’t in this repository.
+We maintain the User Guide pages in Wagtail, on the guide website itself.
 
-If you want to help with content, reach out to us in [GitHub Discussions](https://github.com/wagtail/guide/discussions) or on the #editor-guide channel of the [Wagtail Slack workspace](https://github.com/wagtail/wagtail/wiki/Slack). We will then create an account for you in Wagtail, making sure you have access to the right parts of the content.
+If an English page has an **Edit this page** link, you can use it to suggest a change in a GitHub pull request. The link opens a [Markdown copy of the page](content/README.md). Maintainers apply accepted changes in Wagtail. The next sync replaces the copy in this repository with the published version.
+
+To write or edit pages directly in Wagtail, reach out to us in [GitHub Discussions](https://github.com/wagtail/guide/discussions) or on the #editor-guide channel of the [Wagtail Slack workspace](https://github.com/wagtail/wagtail/wiki/Slack). We will then create an account for you in Wagtail, making sure you have access to the right parts of the content.
 
 Before writing or reviewing a page, read our [documentation style guide](docs/content/style-guide.md). It includes [examples of what readers appreciate](docs/content/style-guide.md#what-readers-appreciate). The style guide is also linked from the CMS dashboard and “Help” menu.
 

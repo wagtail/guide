@@ -13,7 +13,7 @@ The site is built with Wagtail, and this repository contains its code. The guide
 
 ## Quick start
 
-You will need Git, Python (see `.python-version`), [uv](https://docs.astral.sh/uv/), [just](https://github.com/casey/just), and Node (see `.node-version`).
+You will need Git, Python (see `.python-version`), [uv](https://docs.astral.sh/uv/), [just](https://github.com/casey/just), Node (see `.node-version`), and [pnpm](https://pnpm.io/installation) (see `package.json`).
 
 ```sh
 git clone https://github.com/wagtail/guide.git
