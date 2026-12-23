@@ -35,7 +35,7 @@ services:
       db:
         condition: service_healthy
   db:
-    image: postgres:18
+    image: pgvector/pgvector:pg18
     expose:
       - 5432
     environment:

@@ -19,6 +19,8 @@ from wagtail_ai.panels import AITitleFieldPanel
 from apps.core.models.feedback import Feedback
 from apps.core.page_queries import public_pages_for_request
 from apps.llms_txt.mixins import MarkdownRouteMixin
+from apps.related_pages.models import RelatedPagesMixin
+from apps.related_pages.panels import related_pages_panel
 
 from ..blocks import CONTENT_BLOCKS
 
@@ -83,7 +85,7 @@ def first_page_link(pages, request):
     return None, None
 
 
-class ContentPage(MarkdownRouteMixin, Page):
+class ContentPage(RelatedPagesMixin, MarkdownRouteMixin, Page):
     show_in_menus_default = True
     subpage_types = ["core.ContentPage"]
 
@@ -100,6 +102,7 @@ class ContentPage(MarkdownRouteMixin, Page):
     content_panels = [
         AITitleFieldPanel("title"),
         FieldPanel("body"),
+        related_pages_panel(),
     ]
 
     search_fields = Page.search_fields + [index.SearchField("body")]

@@ -65,6 +65,8 @@
                 {% endif %}
             {% endwith %}
 
+            {% include "related_pages/list.html" %}
+
             {% if page.last_published_at or page.first_published_at %}
                 <p class="byline" data-markdown-ignore>{% blocktrans with last_updated=page.last_published_at|default:page.first_published_at|date:"DATE_FORMAT" trimmed %}Last updated: {{ last_updated }}{% endblocktrans %}</p>
             {% endif %}

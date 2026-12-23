@@ -12,3 +12,11 @@ DATABASES = {
 }
 
 WAGTAILADMIN_BASE_URL = "http://127.0.0.1:8000"
+
+# Show the chooser in browser tests. Playwright supplies the suggestions.
+WAGTAIL_AI["PROVIDERS"]["embedding"] = {  # noqa: F405
+    "provider": "openai",
+    "api_key": "unused",
+    "api_base": "http://127.0.0.1:8000/",
+    "model": "test",
+}

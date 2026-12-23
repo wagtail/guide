@@ -139,6 +139,20 @@ If your local PostgreSQL tools are older than the backup, use the PostgreSQL 18 
 docker compose exec -T db pg_restore --clean --no-acl --if-exists --no-owner -d guide < database_dumps/YYYYMMDD-wagtail-guide-production.dump
 ```
 
+### Related page suggestions
+
+The `pgvector` storage app’s migration enables the PostgreSQL `vector` extension and creates the embedding table. Verify the extension and cosine distance operator with a read-only query. Expect one row with the installed version and a distance of 1.
+
+```sh
+heroku pg:psql --app wagtail-guide-production -c "SELECT extversion, '[1,0]'::vector <=> '[0,1]'::vector AS distance FROM pg_extension WHERE extname = 'vector';"
+```
+
+For **Suggest**, the default embedding model is [Scaleway’s `qwen3-embedding-8b`](https://www.scaleway.com/en/docs/generative-apis/model-capabilities/supported-models/). Set `WAGTAIL_AI_EMBEDDING_API_KEY` in Heroku to the Scaleway secret key. Without it, editors can still choose pages manually.
+
+The OpenAI client uses the [Scaleway project](https://www.scaleway.com/en/docs/generative-apis/api-cli/using-embeddings-api/) in `WAGTAIL_AI_DEFAULT_API_BASE` when available, falling back to `https://api.scaleway.ai/v1`. Set `WAGTAIL_AI_EMBEDDING_API_BASE` to override it.
+
+Run `python manage.py rebuild_indexes PageIndex` on a one-off dyno after migrations or when switching embedding models. Use Heroku Scheduler to refresh the index regularly.
+
 ## File storage
 
 AWS S3 via `django-storages` (`S3Boto3Storage`), `boto3` env credentials. Settings in `settings/base.py`:

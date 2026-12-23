@@ -71,6 +71,9 @@ msgstr "Links internos"
 msgid "Linking pages"
 msgstr "Páginas vinculadas"
 
+msgid "Related pages"
+msgstr "Páginas relacionadas"
+
 msgid "Page not found"
 msgstr "Página não encontrada"
 

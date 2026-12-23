@@ -1,0 +1,16 @@
+{% load wagtailcore_tags i18n %}
+
+{% with pages=page.visible_related_pages %}
+    {% if pages %}
+        <section class="toc related-pages">
+            <h2 class="toc__heading">{% trans "Related pages" %}</h2>
+            <div class="toc__content">
+                <ul>
+                    {% for related in pages %}
+                        <li><a href="{% pageurl related %}" dir="auto">{{ related.title }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+    {% endif %}
+{% endwith %}

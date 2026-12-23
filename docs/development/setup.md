@@ -49,6 +49,31 @@ Run `just demo-build` once, then `just demo` to serve the [local guide](http://1
 
 Try [Manage pages](http://127.0.0.1:8016/en/how-to-guides/manage-pages/) for a nested outline and screenshots. Search for “autosave” to test body text, then compare the [Markdown page](http://127.0.0.1:8016/en/how-to-guides/manage-pages/markdown/) and [index](http://127.0.0.1:8016/llms.txt). The snapshot provides modification dates but omits original publication dates. The demo imports the Markdown as rich text, so annotated blocks and alerts can look different from production. Static discovery catalogs in `public/` still refer to the production domain.
 
+### Related page suggestions
+
+On content pages, editors can choose and reorder up to five related pages without any extra setup. To try **Suggest** in the existing SQLite demo, use a local embedding model. SQLite stores the vectors and Python ranks pages by cosine distance.
+
+1. In LM Studio, load `text-embedding-nomic-embed-text-v1.5` and start the local server on port 1234.
+2. Add these lines to `.env` in the project root. If you override `WAGTAIL_AI` in `local.py`, include the `embedding` provider from [local.py.example](../../apps/guide/settings/local.py.example).
+
+   ```dotenv
+   WAGTAIL_AI_EMBEDDING_API_KEY=not-needed
+   WAGTAIL_AI_EMBEDDING_API_BASE=http://127.0.0.1:1234/v1
+   WAGTAIL_AI_EMBEDDING_MODEL=text-embedding-nomic-embed-text-v1.5
+   ```
+
+3. Stop the demo, apply migrations and index its published pages. Run `just demo-build` first only if you haven’t created the demo yet. It replaces existing demo content. Using `just --command` loads the same `.env` as `just demo`.
+
+   ```sh
+   just --command uv run python manage.py migrate --settings=apps.guide.settings.demo
+   just --command uv run python manage.py rebuild_indexes PageIndex --settings=apps.guide.settings.demo
+   just demo
+   ```
+
+4. Sign in to [the demo CMS](http://127.0.0.1:8016/admin/) with `admin` and `changeme`. Edit **Manage images** and click **Suggest** under **Related pages**. Review the links, reorder or remove any you don’t want, then publish. Check the list on [Manage images](http://127.0.0.1:8016/en/how-to-guides/manage-images/) and its [Markdown version](http://127.0.0.1:8016/en/how-to-guides/manage-images/markdown/).
+
+Repeat the `rebuild_indexes` command after changing models, publishing new pages or rebuilding the demo. To use your regular development database instead, omit `--settings=apps.guide.settings.demo` from both commands and start the site with `just run`. See [production setup](hosting-environment.md#related-page-suggestions) for PostgreSQL and Scaleway.
+
 ## Everyday commands
 
 Run `just` to list all recipes. The ones you will use most:

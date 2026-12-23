@@ -70,6 +70,9 @@ msgstr "Internal links"
 msgid "Linking pages"
 msgstr "Linking pages"
 
+msgid "Related pages"
+msgstr "Related pages"
+
 msgid "Page not found"
 msgstr "Page not found"
 

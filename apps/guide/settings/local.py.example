@@ -1,5 +1,7 @@
 import os
 
+from . import base
+
 # Overrides to run Wagtail AI with a local LLM.
 WAGTAIL_AI = {
     "BACKENDS": {
@@ -28,6 +30,7 @@ WAGTAIL_AI = {
     },
     "IMAGE_DESCRIPTION_PROVIDER": "vision",
     "PROVIDERS": {
+        "embedding": base.WAGTAIL_AI["PROVIDERS"]["embedding"],
         "default": {
             "provider": os.environ.get("WAGTAIL_AI_DEFAULT_PROVIDER", "openai"),
             "model": os.environ.get(

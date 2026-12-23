@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "scout_apm.django",
     "apps.frontend",
     "apps.core",
+    "apps.related_pages",
     "apps.llms_txt",
     "apps.mcp_server",
     "apps.search",
@@ -64,6 +65,9 @@ INSTALLED_APPS = [
     "wagtail",
     "modelcluster",
     "taggit",
+    "django_ai_core",
+    "django_ai_core.contrib.index",
+    "django_ai_core.contrib.index.storage.pgvector",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -657,6 +661,11 @@ if (
             {"BEARER_TOKEN": env["FRONTEND_CACHE_CLOUDFLARE_BEARER_TOKEN"]}
         )
 
+# Use the guide's Scaleway project for embeddings when one is configured.
+scaleway_api_base = env.get("WAGTAIL_AI_DEFAULT_API_BASE", "")
+if not scaleway_api_base.startswith("https://api.scaleway.ai/"):
+    scaleway_api_base = "https://api.scaleway.ai/v1"
+
 WAGTAIL_AI = {
     "PROVIDERS": {
         "default": {
@@ -683,6 +692,15 @@ WAGTAIL_AI = {
             ),
             "api_key": os.environ.get("WAGTAIL_AI_VISION_API_KEY"),
             "api_base": os.environ.get("WAGTAIL_AI_VISION_API_BASE"),
+        },
+        "embedding": {
+            # Scaleway Generative APIs use the OpenAI client.
+            "provider": os.environ.get("WAGTAIL_AI_EMBEDDING_PROVIDER", "openai"),
+            "model": os.environ.get("WAGTAIL_AI_EMBEDDING_MODEL", "qwen3-embedding-8b"),
+            "api_key": os.environ.get("WAGTAIL_AI_EMBEDDING_API_KEY"),
+            "api_base": os.environ.get(
+                "WAGTAIL_AI_EMBEDDING_API_BASE", scaleway_api_base
+            ),
         },
     },
     "IMAGE_DESCRIPTION_PROVIDER": "vision",

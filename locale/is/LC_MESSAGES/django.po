@@ -71,6 +71,9 @@ msgstr "Innri tenglar"
 msgid "Linking pages"
 msgstr "Síður sem tengja hingað"
 
+msgid "Related pages"
+msgstr "Tengdar síður"
+
 msgid "Page not found"
 msgstr "Síða fannst ekki"
 
