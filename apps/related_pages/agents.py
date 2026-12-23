@@ -1,9 +1,8 @@
 from django_ai_core.contrib.agents import registry
 from wagtail.admin.admin_url_finder import AdminURLFinder
-from wagtail.models import Page
 from wagtail_ai.agents.suggested_content import MAX_LIMIT, SuggestedContentAgent
 
-from apps.core.models import ContentPage, HomePage
+from apps.core.models import ContentPage
 
 from .conf import suggestions_enabled
 from .vector_indexes import PageIndex, page_summary
@@ -37,8 +36,8 @@ class LocalizedSuggestedContentAgent(SuggestedContentAgent):
             if not locale_id.isdecimal():
                 return []
         elif current_id.isdecimal():
-            page = Page.objects.public().filter(pk=current_id).specific().first()
-            if not isinstance(page, (ContentPage, HomePage)):
+            page = ContentPage.objects.public().filter(pk=current_id).first()
+            if page is None:
                 return []
             locale_id = page.locale_id
             if page.live:

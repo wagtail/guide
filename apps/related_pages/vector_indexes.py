@@ -19,10 +19,7 @@ from .conf import suggestions_enabled
 
 def page_summary(page):
     """Keep each page within one 1,000-character ModelSource chunk."""
-    if isinstance(page, ContentPage):
-        html = " ".join(get_rich_text_sources(page.body))
-    else:
-        html = page.introduction.source
+    html = " ".join(get_rich_text_sources(page.body))
     text = BeautifulSoup(html, "html.parser").get_text(" ", strip=True)
     return "\n".join(filter(None, [page.title, page.search_description, text]))[:1000]
 

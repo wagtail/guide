@@ -51,7 +51,7 @@ Try [Manage pages](http://127.0.0.1:8016/en/how-to-guides/manage-pages/) for a n
 
 ### Related page suggestions
 
-Editors can choose and reorder up to five related pages without any extra setup. To try **Suggest** in the existing SQLite demo, use a local embedding model. SQLite stores the vectors and Python ranks pages by cosine distance.
+On content pages, editors can choose and reorder up to five related pages without any extra setup. To try **Suggest** in the existing SQLite demo, use a local embedding model. SQLite stores the vectors and Python ranks pages by cosine distance.
 
 1. In LM Studio, load `text-embedding-nomic-embed-text-v1.5` and start the local server on port 1234.
 2. Add these lines to `.env` in the project root. If you override `WAGTAIL_AI` in `local.py`, include the `embedding` provider from [local.py.example](../../apps/guide/settings/local.py.example).

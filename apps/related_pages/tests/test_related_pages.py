@@ -64,14 +64,11 @@ class TestRelatedPages(TestCase):
         self.assertIn("## Related pages", markdown)
         self.assertIn(f"[{self.related_1.title}]({self.related_1.full_url})", markdown)
 
-    def test_home_page_related_pages_render(self):
-        RelatedPage.objects.create(
-            source_page=self.home, related_page=self.related_1, sort_order=0
-        )
-
-        html = self._get_related_pages_html(self.client.get(self.home.url))
-
-        self.assertIn(self.related_1.title, html)
+    def test_home_page_has_no_related_pages(self):
+        form = self.home.get_edit_handler().get_form_class()
+        self.assertNotIn("related_pages", form.formsets)
+        self.assertNotContains(self.client.get(self.home.url), "related-pages")
+        self.assertNotIn("## Related pages", self.home.to_markdown())
 
     def test_related_pages_in_markdown_response(self):
         response = self.client.get(self.source.url + "markdown/")

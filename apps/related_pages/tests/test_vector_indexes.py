@@ -71,6 +71,11 @@ class TestPageIndex(TestCase):
         return [item["id"] for item in response.json()["data"]]
 
     @patch("apps.related_pages.vector_indexes.get_llm_service")
+    def test_home_page_does_not_request_suggestions(self, service):
+        self.assertEqual(self.suggest(current_id=str(self.home.pk)), [])
+        service.assert_not_called()
+
+    @patch("apps.related_pages.vector_indexes.get_llm_service")
     def test_rebuild_and_query_through_chooser(self, service):
         # Only stub the external API. Use the real registry, migrations, storage,
         # metadata filter and cosine distance ordering.

@@ -6,13 +6,11 @@ from wagtail.fields import RichTextField, StreamField
 from wagtail.models import Page
 
 from apps.llms_txt.mixins import MarkdownRouteMixin
-from apps.related_pages.models import RelatedPagesMixin
-from apps.related_pages.panels import related_pages_panel
 
 from ..blocks import HOME_BLOCKS
 
 
-class HomePage(RelatedPagesMixin, MarkdownRouteMixin, Page):
+class HomePage(MarkdownRouteMixin, Page):
     subpage_types = ["core.ContentPage"]
     max_count = 1
     introduction = RichTextField(blank=True)
@@ -27,7 +25,6 @@ class HomePage(RelatedPagesMixin, MarkdownRouteMixin, Page):
     content_panels = Page.content_panels + [
         FieldPanel("introduction"),
         FieldPanel("sections"),
-        related_pages_panel(),
     ]
 
     api_fields = [

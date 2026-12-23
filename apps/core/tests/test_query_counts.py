@@ -64,7 +64,7 @@ class TestPageQueryCounts(TestCase):
     def test_home_page(self):
         self.set_home_sections([self.page])
         self.client.get(self.home.url)
-        with self.assertNumQueries(14):
+        with self.assertNumQueries(13):
             self.client.get(self.home.url)
 
     def test_child_pages_do_not_add_queries(self):
