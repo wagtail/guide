@@ -8,6 +8,19 @@ class MobileMenu {
 
   constructor(private node: HTMLElement) {
     this.bindEventListeners();
+    window
+      .matchMedia?.('(min-width: 1023px)')
+      .addEventListener('change', () => this.close());
+    document.addEventListener('keydown', (event) => {
+      if (
+        event.key === 'Escape' &&
+        this.state.open &&
+        !document.querySelector(':popover-open, dialog[open]')
+      ) {
+        this.close();
+        this.node.focus();
+      }
+    });
   }
 
   bindEventListeners() {
@@ -37,6 +50,9 @@ class MobileMenu {
     this.node.setAttribute('aria-expanded', 'true');
     document.body.classList.add('no-scroll');
     this.mobileMenu?.classList.add('is-visible');
+    document
+      .querySelectorAll('.app__content, .app__footer')
+      .forEach((element) => element.setAttribute('inert', ''));
 
     this.state.open = true;
   }
@@ -46,6 +62,9 @@ class MobileMenu {
     this.node.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('no-scroll');
     this.mobileMenu?.classList.remove('is-visible');
+    document
+      .querySelectorAll('.app__content, .app__footer')
+      .forEach((element) => element.removeAttribute('inert'));
 
     this.state.open = false;
   }

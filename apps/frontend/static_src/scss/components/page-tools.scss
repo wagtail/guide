@@ -1,14 +1,35 @@
-@use '../variables' as *;
-
 .page-tools {
-  position: relative;
-  z-index: 4;
-  display: none;
-  justify-content: flex-end;
-  margin-bottom: ($gutter * 2);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
 
-  @media (--large) {
-    display: flex;
-    margin-bottom: ($gutter * 5);
+  &--home {
+    justify-content: space-between;
+    row-gap: 0.875rem;
+    color: inherit;
+
+    .heading {
+      margin: 0;
+    }
+
+    .copy-button {
+      margin: 0;
+    }
+  }
+
+  .copy-button__btn,
+  .copy-button__toggle {
+    font-size: inherit;
+    font-weight: 500;
+    padding: 0.25rem 0.5rem;
+    background: transparent;
+    min-height: 2rem;
+    border-color: var(--line);
   }
 }

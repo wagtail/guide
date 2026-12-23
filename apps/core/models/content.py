@@ -90,6 +90,10 @@ class ContentPage(MarkdownRouteMixin, Page):
     body = StreamField(CONTENT_BLOCKS)
 
     @cached_property
+    def breadcrumb_ancestors(self):
+        return self.get_ancestors().filter(depth__gt=1).live()
+
+    @cached_property
     def table_of_contents(self):
         return create_table_of_contents(self.body)
 

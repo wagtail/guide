@@ -1,140 +1,284 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: fa\n"
+"Language: fa\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "نسخه ای را در قالب x.y وارد کنید، به عنوان مثال 7.4 یا 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · نسخه ای را در قالب x.y وارد کنید، به عنوان مثال 7.4 یا 8.10"
+
+msgid "Added"
+msgstr "اضافه شده"
+
+msgid "Changed"
+msgstr "تغییر کرد"
+
+msgid "Removed"
+msgstr "حذف شد"
+
+msgid "Text (annotated)"
+msgstr "متن (به اشاره)"
+
 msgid "Tutorial"
-msgstr ""
+msgstr "آموزش"
 
 msgid "How-to"
-msgstr ""
+msgstr "چطور؟"
 
 msgid "Reference"
-msgstr ""
+msgstr "مرجع"
 
 msgid "Explanation"
-msgstr ""
+msgstr "توضیح"
 
 msgid "Section"
-msgstr ""
+msgstr "بخش"
 
 msgid "Title"
-msgstr ""
+msgstr "عنوان"
 
 msgid "Text"
-msgstr ""
+msgstr "متن"
 
 msgid "Page"
-msgstr ""
+msgstr "صفحه"
 
 msgid "Section grid"
-msgstr ""
+msgstr "شبکه بخش"
 
 msgid "Warning"
-msgstr ""
+msgstr "هشدار"
 
 msgid "Note"
-msgstr ""
+msgstr "يادداشت"
+
+msgid "Internal links"
+msgstr "لینک های داخلی"
+
+msgid "Linking pages"
+msgstr "صفحات مرتبط"
 
 msgid "Page not found"
-msgstr ""
+msgstr "صفحه یافت نشد"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "ببخشيد، اين صفحه پيدا نشد"
+
+msgid "Try:"
+msgstr "سعی کن:"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · لوگو پرنده واگتایل بر روی پس زمینه تیل"
+
+msgid "Link to section"
+msgstr "لینک به بخش"
+
+msgid "Content copy tools"
+msgstr "ابزار کپی محتوا"
+
+msgid "Copied!"
+msgstr "کپي شده!"
+
+msgid "Copy page"
+msgstr "کپی صفحه"
+
+msgid "Toggle options"
+msgstr "گزینه های نمایش یا پنهان کردن"
+
+msgid "Copy Markdown link"
+msgstr "کپی لینک Markdown"
+
+msgid "View page Markdown"
+msgstr "صفحه را مشاهده کنید (Markdown)"
+
+msgid "View llms.txt"
+msgstr "مشاهده llms.txt"
+
+msgid "Copy prompt"
+msgstr "دستورات رو کپي کن"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "این صفحه کمک کرد؟"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "بله"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "خیر"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "بازخورد شما"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "ممنون از بازخوردتون!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "به ما کمک کن تا بهتر بشیم با گذاشتن نظر در زیر"
+
+msgid "Submit"
+msgstr "ارسال"
+
+msgid "About"
+msgstr "دربارهٔ Wagtail"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail و هوش مصنوعی"
+
+msgid "Accessibility"
+msgstr "دسترس‌پذیری"
+
+msgid "Sustainability"
+msgstr "پایداری"
+
+msgid "Security"
+msgstr "امنیت"
+
+msgid "Showcase"
+msgstr "نمونه‌کارها"
+
+msgid "Resources"
+msgstr "منابع"
+
+msgid "Developer docs"
+msgstr "اسناد برای توسعه دهندگان"
+
+msgid "Packages"
+msgstr "بسته های نرم افزار"
+
+msgid "Community"
+msgstr "جامعه"
+
+msgid "Blog"
+msgstr "وبلاگ"
+
+msgid "Get help"
+msgstr "دریافت کمک"
+
+msgid "Events"
+msgstr "رویدادها"
+
+msgid "Contributing"
+msgstr "مشارکت"
+
+msgid "Get involved"
+msgstr "درگیر شو"
+
+msgid "Roadmap"
+msgstr "نقشه راه"
+
+msgid "Guide on GitHub"
+msgstr "راهنما در GitHub"
+
+msgid "Issues"
+msgstr "مسائل باز"
+
+msgid "Sponsor Wagtail"
+msgstr "حمایت مالی از Wagtail"
+
+msgid "Socials"
+msgstr "شبکه‌های اجتماعی"
+
+msgid "user guide"
+msgstr "راهنمای کاربر"
+
+msgid "dev docs"
+msgstr "اسناد برای توسعه دهندگان"
+
+msgid "Search"
+msgstr "جستجو"
+
+msgid "Mobile menu toggle"
+msgstr "منو را نمایش بده یا پنهان کن"
+
+msgid "Language"
+msgstr "زبان"
+
+msgid "Home"
+msgstr "خانه"
+
+msgid "Previous and next pages"
+msgstr "صفحات قبلی و بعدی"
+
+msgid "Previous"
+msgstr "قبلی"
+
+msgid "Next"
+msgstr "بعدی"
+
+msgid "Main menu"
+msgstr "منوی اصلی"
+
+msgid "Filter pages"
+msgstr "فیلتر کردن صفحه‌ها"
+
+msgid "No matching pages"
+msgstr "هیچ صفحه مشابهی وجود ندارد"
+
+msgid "Close search"
+msgstr "بستن جستجو"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "نتایج جستجو (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "انتقال به محتوای اصلی"
+
+msgid "Dark"
+msgstr "موضوع تاریک"
+
+msgid "Dark mode"
+msgstr "حالت تاریک"
+
+msgid "Light"
+msgstr "موضوع نور"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "به راهنما CMS خوش آمدید!"
+
+msgid "Breadcrumb"
+msgstr "خرده نان"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "آخرين بار به روز رسيد: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "منظره Markdown"
+
+msgid "On this page"
+msgstr "در اين صفحه"
+
+msgid "Edit this page"
+msgstr "ویرایش صفحه"
+
+msgid "Report an issue"
+msgstr "گزارش یک مسئله"
+
+msgid "In this section"
+msgstr "در این بخش"
+
+msgid "LLM Translator"
+msgstr "مترجم LLM"
+
+msgid "image"
+msgstr "تصویر"
+
+msgid "test"
+msgstr "آزمایش"
+
+msgid "No results found"
+msgstr "هیچ نتیجه ای پیدا نشد"

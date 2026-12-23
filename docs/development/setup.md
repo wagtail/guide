@@ -25,7 +25,7 @@ just buildfixtures
 
 - `just backend` installs the Python dependencies, creates the database and the cache table, and prompts you to create a superuser.
 - `just frontend` installs the Node dependencies and builds the static files.
-- `just buildfixtures` builds the English page tree from the [synced Markdown](../../content/README.md) in `content/en/`, in the order listed in `llms.txt`. It adds sample homepages in French, Portuguese (Brazil) and Arabic. It also creates an `admin` user with the password `changeme`, if there isn’t one.
+- `just buildfixtures` builds the English page tree from the [synced Markdown](../../content/README.md) in `content/en/`, in the order listed in `llms.txt`. It adds sample homepages and Getting started pages in Arabic, French, German, Icelandic and Brazilian Portuguese. It also creates an `admin` user with the password `changeme`, if there isn’t one.
 
 `just buildfixtures` deletes all existing pages, images, documents and collections first. Don’t run it on a database you want to keep.
 
@@ -42,6 +42,12 @@ The site is at [http://127.0.0.1:8000](http://127.0.0.1:8000), and the CMS at [h
 To rebuild the static files as you change them, run `pnpm start` in another terminal.
 
 `uv` manages the project’s virtual environment, so there’s no need to activate it. To run a command in the environment, prefix it with `uv run`, for example `uv run python manage.py shell`.
+
+## Isolated demo with indexed content
+
+Run `just demo-build` once, then `just demo` to serve the [local guide](http://127.0.0.1:8016/en/). The demo uses the same fixture builder and admin account described above. Its SQLite database, image downloads and media live in `.cache/guide-demo/`. Stop the demo before running `just demo-build` again. Rebuilding replaces demo content and rebuilds the search index. Restarting with `just demo` preserves edits.
+
+Try [Manage pages](http://127.0.0.1:8016/en/how-to-guides/manage-pages/) for a nested outline and screenshots. Search for “autosave” to test body text, then compare the [Markdown page](http://127.0.0.1:8016/en/how-to-guides/manage-pages/markdown/) and [index](http://127.0.0.1:8016/llms.txt). The snapshot provides modification dates but omits original publication dates. The demo imports the Markdown as rich text, so annotated blocks and alerts can look different from production. Static discovery catalogs in `public/` still refer to the production domain.
 
 ## Everyday commands
 

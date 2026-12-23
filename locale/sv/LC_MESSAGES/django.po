@@ -1,140 +1,284 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: sv\n"
+"Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "Ange en version i x.y-format, t.ex. 7.4 eller 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · Ange en version i x.y-format, t.ex. 7.4 eller 8.10"
+
+msgid "Added"
+msgstr "Lägga till"
+
+msgid "Changed"
+msgstr "Förändrad"
+
+msgid "Removed"
+msgstr "Avlägsnas"
+
+msgid "Text (annotated)"
+msgstr "Texten (anoterad)"
+
 msgid "Tutorial"
-msgstr ""
+msgstr "Tutorial"
 
 msgid "How-to"
-msgstr ""
+msgstr "Hur?"
 
 msgid "Reference"
-msgstr ""
+msgstr "Referens"
 
 msgid "Explanation"
-msgstr ""
+msgstr "Förklaring"
 
 msgid "Section"
-msgstr ""
+msgstr "Sektion"
 
 msgid "Title"
-msgstr ""
+msgstr "Rubrik"
 
 msgid "Text"
-msgstr ""
+msgstr "Text"
 
 msgid "Page"
-msgstr ""
+msgstr "Sida"
 
 msgid "Section grid"
-msgstr ""
+msgstr "Sektionsnät"
 
 msgid "Warning"
-msgstr ""
+msgstr "Varning"
 
 msgid "Note"
-msgstr ""
+msgstr "Anmärkning"
+
+msgid "Internal links"
+msgstr "Interna länkar"
+
+msgid "Linking pages"
+msgstr "länkande sidor"
 
 msgid "Page not found"
-msgstr ""
+msgstr "Sidan kunde inte hittas"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "Förlåt, den här sidan kunde inte hittas"
+
+msgid "Try:"
+msgstr "Försök"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtailfåglarlogotyp på en tealbakgrund"
+
+msgid "Link to section"
+msgstr "länk till avsnittet"
+
+msgid "Content copy tools"
+msgstr "Innehållskopieringsverktyg"
+
+msgid "Copied!"
+msgstr "Kopierad!"
+
+msgid "Copy page"
+msgstr "Kopiera sidan"
+
+msgid "Toggle options"
+msgstr "Visa eller dölja alternativ"
+
+msgid "Copy Markdown link"
+msgstr "Kopiera Markdown länk"
+
+msgid "View page Markdown"
+msgstr "Visa sidan Markdown"
+
+msgid "View llms.txt"
+msgstr "Visa llms.txt"
+
+msgid "Copy prompt"
+msgstr "Kopiera instruktionerna"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "Hjälpte den här sidan?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "Ja"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "Nej"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "Din feedback"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "Tack för din feedback!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "Hjälp oss att förbättra genom att lämna en kommentar nedan"
+
+msgid "Submit"
+msgstr "Skicka"
+
+msgid "About"
+msgstr "Om Wagtail"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail och AI"
+
+msgid "Accessibility"
+msgstr "Tillgänglighet"
+
+msgid "Sustainability"
+msgstr "Hållbarhet"
+
+msgid "Security"
+msgstr "Säkerhet"
+
+msgid "Showcase"
+msgstr "Exempel"
+
+msgid "Resources"
+msgstr "Resurser"
+
+msgid "Developer docs"
+msgstr "Dokumentation för utvecklare"
+
+msgid "Packages"
+msgstr "Programvarupaket"
+
+msgid "Community"
+msgstr "Gemenskap"
+
+msgid "Blog"
+msgstr "Bloggen"
+
+msgid "Get help"
+msgstr "Få hjälp"
+
+msgid "Events"
+msgstr "Evenemang"
+
+msgid "Contributing"
+msgstr "Bidra"
+
+msgid "Get involved"
+msgstr "Bli inblandad"
+
+msgid "Roadmap"
+msgstr "Vägkarta"
+
+msgid "Guide on GitHub"
+msgstr "Guid på GitHub"
+
+msgid "Issues"
+msgstr "Öppna frågor"
+
+msgid "Sponsor Wagtail"
+msgstr "Sponsra Wagtail"
+
+msgid "Socials"
+msgstr "Sociala medier"
+
+msgid "user guide"
+msgstr "Användarguide"
+
+msgid "dev docs"
+msgstr "Dokumentation för utvecklare"
+
+msgid "Search"
+msgstr "Sök"
+
+msgid "Mobile menu toggle"
+msgstr "Visa eller dölja menyn"
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "Home"
+msgstr "Hem"
+
+msgid "Previous and next pages"
+msgstr "Föregående och följande sidor"
+
+msgid "Previous"
+msgstr "Föregående"
+
+msgid "Next"
+msgstr "Nästa"
+
+msgid "Main menu"
+msgstr "Huvudmeny"
+
+msgid "Filter pages"
+msgstr "Filtrera sidor"
+
+msgid "No matching pages"
+msgstr "Inga motsvarande sidor"
+
+msgid "Close search"
+msgstr "Stäng sökningen"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "Sökresultat (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "Hoppa till huvudinnehåll"
+
+msgid "Dark"
+msgstr "Mörk tema"
+
+msgid "Dark mode"
+msgstr "Mörkt läge"
+
+msgid "Light"
+msgstr "Ljustema"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "Välkommen till CMS!"
+
+msgid "Breadcrumb"
+msgstr "Sökvägsnavigering"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "Senast uppdaterad: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Se Markdown"
+
+msgid "On this page"
+msgstr "På den här sidan"
+
+msgid "Edit this page"
+msgstr "Redigera denna sida"
+
+msgid "Report an issue"
+msgstr "Anmäla ett problem"
+
+msgid "In this section"
+msgstr "I detta avsnitt"
+
+msgid "LLM Translator"
+msgstr "Översättare för LLM"
+
+msgid "image"
+msgstr "bild"
+
+msgid "test"
+msgstr "provning"
+
+msgid "No results found"
+msgstr "Inga resultat hittades"

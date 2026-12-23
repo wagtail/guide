@@ -1,6 +1,16 @@
-@use '../variables' as *;
-
 .byline {
-  font-size: var(--font-size-xs);
-  margin-bottom: $gutter * 1.5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &::before {
+    content: '';
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 1px solid;
+    border-radius: 50%;
+    background:
+      linear-gradient(currentColor, currentColor) center 25% / 1px 38% no-repeat,
+      linear-gradient(currentColor, currentColor) 70% center / 25% 1px no-repeat;
+  }
 }

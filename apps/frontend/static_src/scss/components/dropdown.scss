@@ -77,3 +77,13 @@
     outline-offset: -$focus-outline-width;
   }
 }
+
+.dropdown-toggle:has(+ :popover-open)::after {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dropdown-toggle::after {
+    transition: transform 150ms ease;
+  }
+}

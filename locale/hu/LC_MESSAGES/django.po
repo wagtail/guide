@@ -1,140 +1,284 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: hu\n"
+"Language: hu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "Adjon be egy x.y formátumú verziót, pl. 7.4 vagy 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · Adjon be egy x.y formátumú verziót, pl. 7.4 vagy 8.10"
+
+msgid "Added"
+msgstr "Hasonló"
+
+msgid "Changed"
+msgstr "Átváltozás"
+
+msgid "Removed"
+msgstr "Kivágták"
+
+msgid "Text (annotated)"
+msgstr "szöveg (megjegyzés)"
+
 msgid "Tutorial"
-msgstr ""
+msgstr "Tanulság"
 
 msgid "How-to"
-msgstr ""
+msgstr "Hogyan?"
 
 msgid "Reference"
-msgstr ""
+msgstr "Referencia"
 
 msgid "Explanation"
-msgstr ""
+msgstr "Magyarázat"
 
 msgid "Section"
-msgstr ""
+msgstr "Szekció"
 
 msgid "Title"
-msgstr ""
+msgstr "Cím"
 
 msgid "Text"
-msgstr ""
+msgstr "Szöveg"
 
 msgid "Page"
-msgstr ""
+msgstr "Oldal"
 
 msgid "Section grid"
-msgstr ""
+msgstr "Részes rács"
 
 msgid "Warning"
-msgstr ""
+msgstr "Figyelmeztetés"
 
 msgid "Note"
-msgstr ""
+msgstr "Megjegyzés"
+
+msgid "Internal links"
+msgstr "Belső kapcsolatok"
+
+msgid "Linking pages"
+msgstr "Következő oldalak"
 
 msgid "Page not found"
-msgstr ""
+msgstr "Nincs ilyen oldal"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "Sajnálom, de ezt a oldalt nem találtuk"
+
+msgid "Try:"
+msgstr "Próbáld meg!"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · A szállaplapú háttéren található szállánylólógó"
+
+msgid "Link to section"
+msgstr "Következtetés a szakaszhoz"
+
+msgid "Content copy tools"
+msgstr "Tartalomkopia-eszközök"
+
+msgid "Copied!"
+msgstr "Képzelték!"
+
+msgid "Copy page"
+msgstr "Oldal másolása"
+
+msgid "Toggle options"
+msgstr "Mutasd vagy elrejtőzd a lehetőséget"
+
+msgid "Copy Markdown link"
+msgstr "Másolja a linket. (Markdown)"
+
+msgid "View page Markdown"
+msgstr "Lásd az oldalt (Markdown)"
+
+msgid "View llms.txt"
+msgstr "Látás llms.txt"
+
+msgid "Copy prompt"
+msgstr "Másolja le az utasításokat"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "Segített ez a oldal?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "Igen"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "Nem"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "A visszajelzéseid"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "Köszönöm a visszajelzést!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "Segítsen javítani, és hagyjon meg egy megjegyzést!"
+
+msgid "Submit"
+msgstr "Küldés"
+
+msgid "About"
+msgstr "A projektről"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail és a mesterséges intelligencia"
+
+msgid "Accessibility"
+msgstr "Akadálymentesség"
+
+msgid "Sustainability"
+msgstr "Fenntarthatóság"
+
+msgid "Security"
+msgstr "Biztonság"
+
+msgid "Showcase"
+msgstr "Bemutató"
+
+msgid "Resources"
+msgstr "Az erőforrások"
+
+msgid "Developer docs"
+msgstr "A fejlesztők dokumentációja"
+
+msgid "Packages"
+msgstr "szoftvercsomagok"
+
+msgid "Community"
+msgstr "Közösség"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Get help"
+msgstr "Segítségkérés"
+
+msgid "Events"
+msgstr "Események"
+
+msgid "Contributing"
+msgstr "Közreműködés"
+
+msgid "Get involved"
+msgstr "Csatlakozz!"
+
+msgid "Roadmap"
+msgstr "Útmutató"
+
+msgid "Guide on GitHub"
+msgstr "GitHub útmutató"
+
+msgid "Issues"
+msgstr "Nyitott kérdések"
+
+msgid "Sponsor Wagtail"
+msgstr "A Wagtail támogatása"
+
+msgid "Socials"
+msgstr "Közösségi média"
+
+msgid "user guide"
+msgstr "Felhasználói útmutató"
+
+msgid "dev docs"
+msgstr "A fejlesztők dokumentációja"
+
+msgid "Search"
+msgstr "Keresés"
+
+msgid "Mobile menu toggle"
+msgstr "A menü megjelenítése vagy elrejtése"
+
+msgid "Language"
+msgstr "Nyelv"
+
+msgid "Home"
+msgstr "Nyitólap"
+
+msgid "Previous and next pages"
+msgstr "Előző és következő oldalak"
+
+msgid "Previous"
+msgstr "Előző"
+
+msgid "Next"
+msgstr "Következő"
+
+msgid "Main menu"
+msgstr "Főmenü"
+
+msgid "Filter pages"
+msgstr "Oldalak szűrése"
+
+msgid "No matching pages"
+msgstr "Nem egyeztető oldalak"
+
+msgid "Close search"
+msgstr "Keresés bezárása"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "Keresési eredmények (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "Előre a fő tartalomig"
+
+msgid "Dark"
+msgstr "Sötét téma"
+
+msgid "Dark mode"
+msgstr "Sötét mód"
+
+msgid "Light"
+msgstr "Fény téma"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "Üdv a CMS szerkesztői útmutatóban!"
+
+msgid "Breadcrumb"
+msgstr "Navigációs sáv"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "Újabb frissítés: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Lásd a Markdown"
+
+msgid "On this page"
+msgstr "Ezen a oldalon"
+
+msgid "Edit this page"
+msgstr "Oldal szerkesztése"
+
+msgid "Report an issue"
+msgstr "Jelentés"
+
+msgid "In this section"
+msgstr "Ebben a szakaszban"
+
+msgid "LLM Translator"
+msgstr "LLM fordító"
+
+msgid "image"
+msgstr "kép"
+
+msgid "test"
+msgstr "teszt"
+
+msgid "No results found"
+msgstr "Nem találtak eredményeket"

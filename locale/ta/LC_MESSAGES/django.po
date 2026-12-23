@@ -1,140 +1,285 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: ta\n"
+"Language: ta\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Tutorial"
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "x.y வடிவத்தில் ஒரு பதிப்பை உள்ளிடவும், எடுத்துக்காட்டாக 7.4 அல்லது 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
 msgstr ""
+"Wagtail · x.y வடிவத்தில் ஒரு பதிப்பை உள்ளிடவும், எடுத்துக்காட்டாக 7.4 அல்லது 8.10"
+
+msgid "Added"
+msgstr "சேர்க்கப்பட்டது"
+
+msgid "Changed"
+msgstr "மாற்றம்"
+
+msgid "Removed"
+msgstr "அகற்றப்பட்டது"
+
+msgid "Text (annotated)"
+msgstr "உரை (குறிப்பிடப்பட்டுள்ளது)"
+
+msgid "Tutorial"
+msgstr "பயிற்சி"
 
 msgid "How-to"
-msgstr ""
+msgstr "எப்படி?"
 
 msgid "Reference"
-msgstr ""
+msgstr "குறிப்பு"
 
 msgid "Explanation"
-msgstr ""
+msgstr "விளக்கம்"
 
 msgid "Section"
-msgstr ""
+msgstr "பிரிவு"
 
 msgid "Title"
-msgstr ""
+msgstr "தலைப்பு"
 
 msgid "Text"
-msgstr ""
+msgstr "உரை"
 
 msgid "Page"
-msgstr ""
+msgstr "பக்கம்"
 
 msgid "Section grid"
-msgstr ""
+msgstr "பிரிவு கட்டம்"
 
 msgid "Warning"
-msgstr ""
+msgstr "எச்சரிக்கை"
 
 msgid "Note"
-msgstr ""
+msgstr "குறிப்பு"
+
+msgid "Internal links"
+msgstr "உள் இணைப்புகள்"
+
+msgid "Linking pages"
+msgstr "இணைப்பு பக்கங்கள்"
 
 msgid "Page not found"
-msgstr ""
+msgstr "பக்கத்தைக் காணவில்லை"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "மன்னிக்கவும், இந்த பக்கம் காணப்படவில்லை"
+
+msgid "Try:"
+msgstr "முயற்சிக்கவும்:"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · பறவையின் லோகோ ஒரு பறவை பின்னணியில்"
+
+msgid "Link to section"
+msgstr "பிரிவுக்கான இணைப்பு"
+
+msgid "Content copy tools"
+msgstr "உள்ளடக்க நகல் கருவிகள்"
+
+msgid "Copied!"
+msgstr "நகலெடுக்கப்பட்டது!"
+
+msgid "Copy page"
+msgstr "பக்கத்தை நகலெடு"
+
+msgid "Toggle options"
+msgstr "காண்பி அல்லது மறை விருப்பங்கள்"
+
+msgid "Copy Markdown link"
+msgstr "இணைப்பை நகலெடு (Markdown)"
+
+msgid "View page Markdown"
+msgstr "பக்கத்தைப் பார்க்கவும் (Markdown)"
+
+msgid "View llms.txt"
+msgstr "காட்சி llms.txt"
+
+msgid "Copy prompt"
+msgstr "வழிமுறைகளை நகலெடு"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "இந்த பக்கம் உதவியதா?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "ஆம்"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "இல்லை"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "உங்கள் கருத்துக்கள்"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "உங்கள் பின்னூட்டத்திற்கு நன்றி!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "கீழே ஒரு கருத்தை விட்டு எங்களை மேம்படுத்த உதவுங்கள்"
+
+msgid "Submit"
+msgstr "அனுப்பு"
+
+msgid "About"
+msgstr "அறிமுகம்"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail மற்றும் செயற்கை நுண்ணறிவு"
+
+msgid "Accessibility"
+msgstr "அணுகல்தன்மை"
+
+msgid "Sustainability"
+msgstr "நிலைத்தன்மை"
+
+msgid "Security"
+msgstr "பாதுகாப்பு"
+
+msgid "Showcase"
+msgstr "தளங்களின் தொகுப்பு"
+
+msgid "Resources"
+msgstr "வளங்கள்"
+
+msgid "Developer docs"
+msgstr "டெவலப்பர்களுக்கான ஆவணங்கள்"
+
+msgid "Packages"
+msgstr "மென்பொருள் தொகுப்புகள்"
+
+msgid "Community"
+msgstr "சமூகம்"
+
+msgid "Blog"
+msgstr "வலைப்பதிவு"
+
+msgid "Get help"
+msgstr "உதவி பெறுக"
+
+msgid "Events"
+msgstr "நிகழ்வுகள்"
+
+msgid "Contributing"
+msgstr "பங்களித்தல்"
+
+msgid "Get involved"
+msgstr "ஈடுபடுங்கள்"
+
+msgid "Roadmap"
+msgstr "சாலை வரைபடம்"
+
+msgid "Guide on GitHub"
+msgstr "GitHub இல் வழிகாட்டி"
+
+msgid "Issues"
+msgstr "திறந்த பிரச்சினைகள்"
+
+msgid "Sponsor Wagtail"
+msgstr "Wagtail-க்கு நிதியுதவி அளிக்கவும்"
+
+msgid "Socials"
+msgstr "சமூக ஊடகங்கள்"
+
+msgid "user guide"
+msgstr "பயனர் வழிகாட்டி"
+
+msgid "dev docs"
+msgstr "டெவலப்பர்களுக்கான ஆவணங்கள்"
+
+msgid "Search"
+msgstr "தேடல்"
+
+msgid "Mobile menu toggle"
+msgstr "மெனுவை காட்டவும் அல்லது மறைக்கவும்"
+
+msgid "Language"
+msgstr "மொழி"
+
+msgid "Home"
+msgstr "வீடு"
+
+msgid "Previous and next pages"
+msgstr "முந்தைய மற்றும் அடுத்த பக்கங்கள்"
+
+msgid "Previous"
+msgstr "முந்தைய"
+
+msgid "Next"
+msgstr "அடுத்து"
+
+msgid "Main menu"
+msgstr "முதன்மைப் பட்டி"
+
+msgid "Filter pages"
+msgstr "பக்கங்களை வடிகட்டு"
+
+msgid "No matching pages"
+msgstr "பொருந்தும் பக்கங்கள் இல்லை"
+
+msgid "Close search"
+msgstr "தேடலை மூடு"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "தேடல் முடிவுகள் (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "பிரதான உள்ளடக்கத்திற்குச் செல்லவும்"
+
+msgid "Dark"
+msgstr "இருண்ட தீம்"
+
+msgid "Dark mode"
+msgstr "இருண்ட பயன்முறை"
+
+msgid "Light"
+msgstr "ஒளி தீம்"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "எடிட்டர் வழிகாட்டி CMS க்கு வரவேற்கிறோம்!"
+
+msgid "Breadcrumb"
+msgstr "வழிசெலுத்தல் பாதை"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "கடைசியாக புதுப்பிக்கப்பட்டது: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Markdown ஐ காண்க"
+
+msgid "On this page"
+msgstr "இந்த பக்கத்தில்"
+
+msgid "Edit this page"
+msgstr "இந்த பக்கத்தை திருத்தவும்"
+
+msgid "Report an issue"
+msgstr "ஒரு பிரச்சினையை தெரிவிக்கவும்"
+
+msgid "In this section"
+msgstr "இந்த பிரிவில்"
+
+msgid "LLM Translator"
+msgstr "LLM மொழிபெயர்ப்பாளர்"
+
+msgid "image"
+msgstr "காட்சி"
+
+msgid "test"
+msgstr "சோதனை"
+
+msgid "No results found"
+msgstr "முடிவுகள் காணப்படவில்லை"

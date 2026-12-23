@@ -1,6 +1,7 @@
 {% load wagtailroutablepage_tags i18n llms_txt_tags %}
 
-<div class="copy-button" role="group" aria-label="{% trans 'Content copy tools' %}" data-copy-widget data-success-text="{% trans 'Copied!' %}">
+<div class="copy-button" data-markdown-ignore role="group" aria-label="{% trans 'Content copy tools' %}" data-copy-widget data-success-text="{% trans 'Copied!' %}">
+    <span role="status" aria-label="{% trans 'Content copy tools' %}" class="u-sr-only"></span>
     <button type="button" class="copy-button__btn" data-copy-page>
         {% trans "Copy page" %}
     </button>

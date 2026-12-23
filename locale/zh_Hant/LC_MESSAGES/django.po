@@ -1,0 +1,284 @@
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
+msgid ""
+msgstr ""
+"Project-Id-Version: Wagtail Guide\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: zh_Hant\n"
+"Language: zh_Hant\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "請輸入 x.y 格式的版本號，例如 7.4 或 8.10。"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail 版本號，格式為 x.y，例如 7.4 或 8.10。"
+
+msgid "Added"
+msgstr "已新增"
+
+msgid "Changed"
+msgstr "已變更"
+
+msgid "Removed"
+msgstr "已移除"
+
+msgid "Text (annotated)"
+msgstr "附註解的文字"
+
+msgid "Tutorial"
+msgstr "教學"
+
+msgid "How-to"
+msgstr "操作指南"
+
+msgid "Reference"
+msgstr "參考資料"
+
+msgid "Explanation"
+msgstr "概念說明"
+
+msgid "Section"
+msgstr "章節"
+
+msgid "Title"
+msgstr "標題"
+
+msgid "Text"
+msgstr "文字"
+
+msgid "Page"
+msgstr "頁面"
+
+msgid "Section grid"
+msgstr "章節網格"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Note"
+msgstr "注意"
+
+msgid "Internal links"
+msgstr "內部連結"
+
+msgid "Linking pages"
+msgstr "連結至此頁的頁面"
+
+msgid "Page not found"
+msgstr "找不到頁面"
+
+msgid "Sorry, this page could not be found."
+msgstr "抱歉，找不到此頁面。"
+
+msgid "Try:"
+msgstr "請嘗試以下操作："
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "藍綠色背景上的 Wagtail 鳥形標誌"
+
+msgid "Link to section"
+msgstr "本節連結"
+
+msgid "Content copy tools"
+msgstr "內容複製工具"
+
+msgid "Copied!"
+msgstr "已複製！"
+
+msgid "Copy page"
+msgstr "複製頁面"
+
+msgid "Toggle options"
+msgstr "顯示或隱藏選項"
+
+msgid "Copy Markdown link"
+msgstr "複製 Markdown 連結"
+
+msgid "View page Markdown"
+msgstr "檢視頁面的 Markdown 原始碼"
+
+msgid "View llms.txt"
+msgstr "檢視 llms.txt"
+
+msgid "Copy prompt"
+msgstr "複製提示詞"
+
+msgid "Was this page helpful?"
+msgstr "此頁面對您有幫助嗎？"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "No"
+msgstr "否"
+
+msgid "Your feedback"
+msgstr "您的意見"
+
+msgid "Thanks for your feedback!"
+msgstr "感謝您的意見！"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "請在下方留言，協助我們改進。"
+
+msgid "Submit"
+msgstr "送出"
+
+msgid "About"
+msgstr "關於"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail 與人工智慧"
+
+msgid "Accessibility"
+msgstr "無障礙存取"
+
+msgid "Sustainability"
+msgstr "永續發展"
+
+msgid "Security"
+msgstr "安全性"
+
+msgid "Showcase"
+msgstr "案例展示"
+
+msgid "Resources"
+msgstr "資源"
+
+msgid "Developer docs"
+msgstr "開發者文件"
+
+msgid "Packages"
+msgstr "套件"
+
+msgid "Community"
+msgstr "社群"
+
+msgid "Blog"
+msgstr "部落格"
+
+msgid "Get help"
+msgstr "取得協助"
+
+msgid "Events"
+msgstr "活動"
+
+msgid "Contributing"
+msgstr "參與貢獻"
+
+msgid "Get involved"
+msgstr "參與貢獻"
+
+msgid "Roadmap"
+msgstr "發展藍圖"
+
+msgid "Guide on GitHub"
+msgstr "GitHub 上的指南"
+
+msgid "Issues"
+msgstr "問題清單"
+
+msgid "Sponsor Wagtail"
+msgstr "贊助 Wagtail"
+
+msgid "Socials"
+msgstr "社群媒體"
+
+msgid "user guide"
+msgstr "使用者指南"
+
+msgid "dev docs"
+msgstr "開發者文件"
+
+msgid "Search"
+msgstr "搜尋"
+
+msgid "Mobile menu toggle"
+msgstr "展開或收合行動版選單"
+
+msgid "Language"
+msgstr "語言"
+
+msgid "Home"
+msgstr "首頁"
+
+msgid "Previous and next pages"
+msgstr "上一頁與下一頁"
+
+msgid "Previous"
+msgstr "上一頁"
+
+msgid "Next"
+msgstr "下一頁"
+
+msgid "Main menu"
+msgstr "主選單"
+
+msgid "Filter pages"
+msgstr "篩選頁面"
+
+msgid "No matching pages"
+msgstr "沒有符合的頁面"
+
+msgid "Close search"
+msgstr "關閉搜尋"
+
+#, python-format
+msgid "Search results (%(count)s)"
+msgstr "搜尋結果（%(count)s）"
+
+msgid "Skip to main content"
+msgstr "跳至主要內容"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Dark mode"
+msgstr "深色模式"
+
+msgid "Light"
+msgstr "淺色"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "歡迎使用編輯指南內容管理系統！"
+
+msgid "Breadcrumb"
+msgstr "麵包屑導覽"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "上次更新：%(last_updated)s"
+
+msgid "View Markdown"
+msgstr "檢視 Markdown"
+
+msgid "On this page"
+msgstr "本頁目錄"
+
+msgid "Edit this page"
+msgstr "編輯此頁"
+
+msgid "Report an issue"
+msgstr "回報問題"
+
+msgid "In this section"
+msgstr "本節內容"
+
+msgid "LLM Translator"
+msgstr "大型語言模型翻譯工具"
+
+msgid "image"
+msgstr "圖片"
+
+msgid "test"
+msgstr "測試"
+
+msgid "No results found"
+msgstr "找不到結果"

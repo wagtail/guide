@@ -18,7 +18,7 @@
 <ul>
     {% for result, url in search_results %}
     <li>
-        <h4 dir="auto"><a href="{{ url }}">{{ result }}</a></h4>
+        <h2 dir="auto"><a href="{{ url }}">{{ result }}</a></h2>
         {% if result.search_description %}
         <div dir="auto">{{ result.search_description }}</div>
         {% endif %}

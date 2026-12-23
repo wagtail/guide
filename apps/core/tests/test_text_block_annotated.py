@@ -38,8 +38,12 @@ class TestAnnotatedTextBlock(TestCase):
             "<p>Some text</p>", change_type="changed"
         )
         response = self.client.get(page.url)
-        self.assertContains(response, "version-badge version-badge--changed", count=1)
-        self.assertNotContains(response, "in Wagtail")
+        self.assertContains(
+            response,
+            '<span class="version-badge version-badge--changed">Changed</span>',
+            count=1,
+            html=True,
+        )
 
     def test_renders_badge_with_version_only(self):
         page = self._page_with_annotated_block(

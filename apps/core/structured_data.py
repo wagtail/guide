@@ -106,7 +106,7 @@ def page_nodes(page, website_id, image_url, request=None):
         return [node]
 
     # Skip the tree root; the trail starts at the locale's home page.
-    trail = [*page.get_ancestors().filter(depth__gt=1).live(), page]
+    trail = [*page.breadcrumb_ancestors, page]
     breadcrumb = {
         "@type": "BreadcrumbList",
         "@id": f"{url}#breadcrumb",

@@ -3,19 +3,17 @@
 <div class="feedback" data-markdown-ignore>
     {% csrf_token %}
     <div class="feedback__container" data-feedback-container>
-        <h2 class="feedback__heading" dir="auto">{% trans 'Was this page helpful?' %}</h2>
-        <div class="feedback__options">
-            <button class="feedback__button" data-feedback-tooltip-target popovertarget="feedback-happy-tooltip" popovertargetaction="show" aria-describedby="feedback-happy-tooltip" data-happy-button aria-label="{% trans 'Happy' %}">
-                {% include "./svg/happy.svg" %}
+        <h2 class="feedback__heading" dir="auto"><span id="feedback-question">{% trans 'Was this page helpful?' %}</span></h2>
+        <div class="feedback__options" role="group" aria-labelledby="feedback-question">
+            <button type="button" class="feedback__button" data-happy-button>
+                {% include "./svg/happy.svg" %} {% trans "Yes" %}
             </button>
-            <div class="feedback__tooltip" id="feedback-happy-tooltip" popover="auto" role="tooltip" dir="auto">{% trans 'This page was helpful' %}</div>
-            <button class="feedback__button" data-feedback-tooltip-target popovertarget="feedback-unhappy-tooltip" popovertargetaction="show" aria-describedby="feedback-unhappy-tooltip" data-unhappy-button aria-label="{% trans 'Unhappy' %}">
-                {% include "./svg/unhappy.svg" %}
+            <button type="button" class="feedback__button" data-unhappy-button>
+                {% include "./svg/unhappy.svg" %} {% trans "No" %}
             </button>
-            <div class="feedback__tooltip" id="feedback-unhappy-tooltip" popover="auto" role="tooltip" dir="auto">{% trans 'This page could be improved' %}</div>
         </div>
     </div>
-    <div class="feedback__status" role="status" tabindex="-1" dir="auto" data-feedback-status data-feedback-confirmation="{% trans 'Thanks for your feedback!' %}"></div>
+    <div class="feedback__status" role="status" aria-label="{% trans 'Your feedback' %}" tabindex="-1" dir="auto" data-feedback-status data-feedback-confirmation="{% trans 'Thanks for your feedback!' %}"></div>
 
     <div class="feedback__form" data-additional-feedback-container>
         <div class="feedback__form-container">

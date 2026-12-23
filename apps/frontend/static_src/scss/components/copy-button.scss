@@ -47,11 +47,12 @@
     }
 
     &:hover,
-    &:focus {
+    &:focus-visible {
+      background: var(--highlight);
       color: light-dark($color--active, $color--light-teal);
       border-color: light-dark($color--active, $color--light-teal);
       // Show a full outline around the button.
-      z-index: 3;
+      z-index: 1;
     }
   }
 
@@ -61,9 +62,9 @@
     cursor: pointer;
 
     &:hover,
-    &:active {
+    &:focus-visible {
       color: light-dark($color--active, $color--light-teal);
-      background-color: light-dark(transparent, rgba($color--white, 0.1));
+      background-color: var(--highlight);
     }
   }
 }

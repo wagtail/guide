@@ -2,14 +2,14 @@
 
 {% if self.page %}
 <div class="section">
-    <a href="{% pageurl self.page %}" class="section__container">
-        <div class="section__icon">
+    <div class="section__container">
+        <div class="section__icon" aria-hidden="true">
           {% include self.icon %}
         </div>
         <div class="section__content">
-            <h2 class="section__heading" dir="auto">{{ self.title }}</h2>
+            <h2 class="section__heading" dir="auto"><a href="{% pageurl self.page %}">{{ self.title }}</a></h2>
             <p class="section__description" dir="auto">{{ self.text }}</p>
         </div>
-    </a>
+    </div>
 </div>
 {% endif %}

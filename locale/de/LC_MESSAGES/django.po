@@ -1,140 +1,285 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: de\n"
+"Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Tutorial"
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
 msgstr ""
+"Geben Sie eine Version im X.y-Format ein, z.B. 7.4 oder 8.10 (x.y, 7.4, 8.10)"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail-Version im Format x.y, z. B. 7.4 oder 8.10."
+
+msgid "Added"
+msgstr "Hinzugefügt"
+
+msgid "Changed"
+msgstr "Geändert"
+
+msgid "Removed"
+msgstr "Entfernt"
+
+msgid "Text (annotated)"
+msgstr "Text mit Anmerkungen"
+
+msgid "Tutorial"
+msgstr "Tutorial"
 
 msgid "How-to"
-msgstr ""
+msgstr "Anleitung"
 
 msgid "Reference"
-msgstr ""
+msgstr "Referenz"
 
 msgid "Explanation"
-msgstr ""
+msgstr "Erklärung"
 
 msgid "Section"
-msgstr ""
+msgstr "Abschnitt"
 
 msgid "Title"
-msgstr ""
+msgstr "Titel"
 
 msgid "Text"
-msgstr ""
+msgstr "Text"
 
 msgid "Page"
-msgstr ""
+msgstr "Seite"
 
 msgid "Section grid"
-msgstr ""
+msgstr "Abschnittsraster"
 
 msgid "Warning"
-msgstr ""
+msgstr "Warnung"
 
 msgid "Note"
-msgstr ""
+msgstr "Hinweis"
+
+msgid "Internal links"
+msgstr "Interne Links"
+
+msgid "Linking pages"
+msgstr "Verweisende Seiten"
 
 msgid "Page not found"
-msgstr ""
+msgstr "Seite nicht gefunden"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "Diese Seite wurde leider nicht gefunden."
+
+msgid "Try:"
+msgstr "Versuchen Sie Folgendes:"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail-Vogellogo auf türkisfarbenem Hintergrund"
+
+msgid "Link to section"
+msgstr "Link zum Abschnitt"
+
+msgid "Content copy tools"
+msgstr "Werkzeuge zum Kopieren von Inhalten"
+
+msgid "Copied!"
+msgstr "Kopiert!"
+
+msgid "Copy page"
+msgstr "Seite kopieren"
+
+msgid "Toggle options"
+msgstr "Optionen ein- oder ausblenden"
+
+msgid "Copy Markdown link"
+msgstr "Markdown-Link kopieren"
+
+msgid "View page Markdown"
+msgstr "Seite als Markdown anzeigen"
+
+msgid "View llms.txt"
+msgstr "llms.txt anzeigen"
+
+msgid "Copy prompt"
+msgstr "Prompt kopieren"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "War diese Seite hilfreich?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "Ja"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "Nein"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "Ihre Rückmeldung"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "Vielen Dank für Ihre Rückmeldung!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "Helfen Sie uns mit einem Kommentar, diese Seite zu verbessern."
+
+msgid "Submit"
+msgstr "Absenden"
+
+msgid "About"
+msgstr "Über Wagtail"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail und KI"
+
+msgid "Accessibility"
+msgstr "Barrierefreiheit"
+
+msgid "Sustainability"
+msgstr "Nachhaltigkeit"
+
+msgid "Security"
+msgstr "Sicherheit"
+
+msgid "Showcase"
+msgstr "Beispielseiten"
+
+msgid "Resources"
+msgstr "Ressourcen"
+
+msgid "Developer docs"
+msgstr "Entwicklerdokumentation"
+
+msgid "Packages"
+msgstr "Pakete"
+
+msgid "Community"
+msgstr "Community"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Get help"
+msgstr "Hilfe erhalten"
+
+msgid "Events"
+msgstr "Veranstaltungen"
+
+msgid "Contributing"
+msgstr "Mitmachen"
+
+msgid "Get involved"
+msgstr "Mitmachen"
+
+msgid "Roadmap"
+msgstr "Roadmap"
+
+msgid "Guide on GitHub"
+msgstr "Handbuch auf GitHub"
+
+msgid "Issues"
+msgstr "Probleme"
+
+msgid "Sponsor Wagtail"
+msgstr "Wagtail unterstützen"
+
+msgid "Socials"
+msgstr "Soziale Medien"
+
+msgid "user guide"
+msgstr "Handbuch"
+
+msgid "dev docs"
+msgstr "Entwicklerdokumentation"
+
+msgid "Search"
+msgstr "Suche"
+
+msgid "Mobile menu toggle"
+msgstr "Mobiles Menü ein- oder ausblenden"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Home"
+msgstr "Startseite"
+
+msgid "Previous and next pages"
+msgstr "Vorherige und nächste Seite"
+
+msgid "Previous"
+msgstr "Zurück"
+
+msgid "Next"
+msgstr "Weiter"
+
+msgid "Main menu"
+msgstr "Hauptmenü"
+
+msgid "Filter pages"
+msgstr "Seiten filtern"
+
+msgid "No matching pages"
+msgstr "Keine passenden Seiten"
+
+msgid "Close search"
+msgstr "Suche schließen"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "Suchergebnisse (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "Zum Hauptinhalt springen"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "Dark mode"
+msgstr "Dunkler Modus"
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "Willkommen im CMS des Redaktionshandbuchs!"
+
+msgid "Breadcrumb"
+msgstr "Brotkrumennavigation"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "Zuletzt aktualisiert am %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Markdown anzeigen"
+
+msgid "On this page"
+msgstr "Auf dieser Seite"
+
+msgid "Edit this page"
+msgstr "Diese Seite bearbeiten"
+
+msgid "Report an issue"
+msgstr "Problem melden"
+
+msgid "In this section"
+msgstr "In diesem Abschnitt"
+
+msgid "LLM Translator"
+msgstr "LLM-Übersetzer"
+
+msgid "image"
+msgstr "Bild"
+
+msgid "test"
+msgstr "Test"
+
+msgid "No results found"
+msgstr "Keine Ergebnisse gefunden"

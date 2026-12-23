@@ -1,140 +1,284 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: af\n"
+"Language: af\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "Voer 'n weergawe in x.y-formaat in, byvoorbeeld 7.4 of 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · Voer 'n weergawe in x.y-formaat in, byvoorbeeld 7.4 of 8.10"
+
+msgid "Added"
+msgstr "Voeg by"
+
+msgid "Changed"
+msgstr "Verandering"
+
+msgid "Removed"
+msgstr "Verwyder"
+
+msgid "Text (annotated)"
+msgstr "Teks (vernoot)"
+
 msgid "Tutorial"
-msgstr ""
+msgstr "Tutoriaal"
 
 msgid "How-to"
-msgstr ""
+msgstr "Hoe-om"
 
 msgid "Reference"
-msgstr ""
+msgstr "Verwysings"
 
 msgid "Explanation"
-msgstr ""
+msgstr "Verduideliking"
 
 msgid "Section"
-msgstr ""
+msgstr "Afdeling"
 
 msgid "Title"
-msgstr ""
+msgstr "Titel"
 
 msgid "Text"
-msgstr ""
+msgstr "Teks"
 
 msgid "Page"
-msgstr ""
+msgstr "bladsy"
 
 msgid "Section grid"
-msgstr ""
+msgstr "Afdeling rooster"
 
 msgid "Warning"
-msgstr ""
+msgstr "Waarskuwing"
 
 msgid "Note"
-msgstr ""
+msgstr "Nota"
+
+msgid "Internal links"
+msgstr "Interne skakels"
+
+msgid "Linking pages"
+msgstr "Verbindingsbladsye"
 
 msgid "Page not found"
-msgstr ""
+msgstr "Bladsy nie gevind nie"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "Jammer, hierdie bladsy kon nie gevind word nie"
+
+msgid "Try:"
+msgstr "Probeer dit:"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtailvoël logo op 'n teel agtergrond"
+
+msgid "Link to section"
+msgstr "Skakel na afdeling"
+
+msgid "Content copy tools"
+msgstr "Inhoud kopieer gereedskap"
+
+msgid "Copied!"
+msgstr "Kopieer!"
+
+msgid "Copy page"
+msgstr "Kopieer bladsy"
+
+msgid "Toggle options"
+msgstr "Wys of verberg opsies"
+
+msgid "Copy Markdown link"
+msgstr "Kopieer Markdown skakel"
+
+msgid "View page Markdown"
+msgstr "Sien bladsy Markdown"
+
+msgid "View llms.txt"
+msgstr "Sien llms.txt"
+
+msgid "Copy prompt"
+msgstr "Kopieer die instruksies"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "Was hierdie bladsy nuttig?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "Ja"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "Nee"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "Jou terugvoer"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "Dankie vir jou terugvoer!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "Help ons om te verbeter deur 'n opmerking hieronder te laat"
+
+msgid "Submit"
+msgstr "Stuur"
+
+msgid "About"
+msgstr "Oor"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail en KI"
+
+msgid "Accessibility"
+msgstr "Toeganklikheid"
+
+msgid "Sustainability"
+msgstr "Volhoubaarheid"
+
+msgid "Security"
+msgstr "Sekuriteit"
+
+msgid "Showcase"
+msgstr "Vertoonvenster"
+
+msgid "Resources"
+msgstr "Hulpbronne"
+
+msgid "Developer docs"
+msgstr "Die dokumentasie vir ontwikkelaars"
+
+msgid "Packages"
+msgstr "Sagtewarepakkette"
+
+msgid "Community"
+msgstr "Gemeenskap"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Get help"
+msgstr "Kry hulp"
+
+msgid "Events"
+msgstr "Geleenthede"
+
+msgid "Contributing"
+msgstr "Dra by"
+
+msgid "Get involved"
+msgstr "Word betrokke"
+
+msgid "Roadmap"
+msgstr "Padkaart"
+
+msgid "Guide on GitHub"
+msgstr "Gids op GitHub"
+
+msgid "Issues"
+msgstr "Geopende kwessies"
+
+msgid "Sponsor Wagtail"
+msgstr "Borg Wagtail"
+
+msgid "Socials"
+msgstr "Sosiale media"
+
+msgid "user guide"
+msgstr "Gebruikersgids"
+
+msgid "dev docs"
+msgstr "Die dokumentasie vir ontwikkelaars"
+
+msgid "Search"
+msgstr "Soek"
+
+msgid "Mobile menu toggle"
+msgstr "Wys of verberg die spyskaart"
+
+msgid "Language"
+msgstr "Taal"
+
+msgid "Home"
+msgstr "Tuis"
+
+msgid "Previous and next pages"
+msgstr "Vorige en volgende bladsye"
+
+msgid "Previous"
+msgstr "Vroeër"
+
+msgid "Next"
+msgstr "Volgende"
+
+msgid "Main menu"
+msgstr "Hoofkieslys"
+
+msgid "Filter pages"
+msgstr "Filtreer bladsye"
+
+msgid "No matching pages"
+msgstr "Geen ooreenstemmende bladsye"
+
+msgid "Close search"
+msgstr "Sluit soektog"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "Soekresultate (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "Gaan direk na hoofinhoud"
+
+msgid "Dark"
+msgstr "Donker tema"
+
+msgid "Dark mode"
+msgstr "Donker modus"
+
+msgid "Light"
+msgstr "Ligte tema"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "Welkom by die redakteur gids CMS!"
+
+msgid "Breadcrumb"
+msgstr "Navigasiepad"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "Laaste opgedateer: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Sien Markdown"
+
+msgid "On this page"
+msgstr "Op hierdie bladsy"
+
+msgid "Edit this page"
+msgstr "Bewerk hierdie bladsy"
+
+msgid "Report an issue"
+msgstr "Verslag 'n kwessie"
+
+msgid "In this section"
+msgstr "In hierdie afdeling"
+
+msgid "LLM Translator"
+msgstr "LLM Vertaler"
+
+msgid "image"
+msgstr "beeld"
+
+msgid "test"
+msgstr "toets"
+
+msgid "No results found"
+msgstr "Geen resultate gevind nie"

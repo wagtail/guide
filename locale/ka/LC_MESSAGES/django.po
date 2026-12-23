@@ -1,140 +1,284 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: ka\n"
+"Language: ka\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
 
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "შეიყვანეთ ვერსია x.y ფორმატში, მაგალითად 7.4 ან 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · შეიყვანეთ ვერსია x.y ფორმატში, მაგალითად 7.4 ან 8.10"
+
+msgid "Added"
+msgstr "დამატება"
+
+msgid "Changed"
+msgstr "შეცვლილი"
+
+msgid "Removed"
+msgstr "ამოღებული"
+
+msgid "Text (annotated)"
+msgstr "ტექსტი (ანოტაცია)"
+
 msgid "Tutorial"
-msgstr ""
+msgstr "გაკვეთილი"
 
 msgid "How-to"
-msgstr ""
+msgstr "როგორ-რა?"
 
 msgid "Reference"
-msgstr ""
+msgstr "რეფერენცია"
 
 msgid "Explanation"
-msgstr ""
+msgstr "განმარტება"
 
 msgid "Section"
-msgstr ""
+msgstr "განყოფილება"
 
 msgid "Title"
-msgstr ""
+msgstr "სათაური"
 
 msgid "Text"
-msgstr ""
+msgstr "ტექსტი"
 
 msgid "Page"
-msgstr ""
+msgstr "გვერდი"
 
 msgid "Section grid"
-msgstr ""
+msgstr "განყოფილების ქსელი"
 
 msgid "Warning"
-msgstr ""
+msgstr "გაფრთხილება"
 
 msgid "Note"
-msgstr ""
+msgstr "შენიშვნა"
+
+msgid "Internal links"
+msgstr "შიდა ბმულები"
+
+msgid "Linking pages"
+msgstr "ბმულების გვერდები"
 
 msgid "Page not found"
-msgstr ""
+msgstr "გვერდი ვერ მოიძებნა"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "ბოდიშს გიხდით, ამ გვერდს ვერ ვიპოვეთ"
+
+msgid "Try:"
+msgstr "სცადე:"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · ტეილის ფონზე ვაგტელის ფრინველის ლოგო"
+
+msgid "Link to section"
+msgstr "განყოფილების ბმული"
+
+msgid "Content copy tools"
+msgstr "შინაარსის გადაწერის ინსტრუმენტები"
+
+msgid "Copied!"
+msgstr "კოპი!"
+
+msgid "Copy page"
+msgstr "გვერდის კოპირება"
+
+msgid "Toggle options"
+msgstr "აჩვენეთ ან მალეთ ვარიანტები"
+
+msgid "Copy Markdown link"
+msgstr "გადაწერეთ ბმული (Markdown)"
+
+msgid "View page Markdown"
+msgstr "ნახვა გვერდი Markdown"
+
+msgid "View llms.txt"
+msgstr "იხილეთ llms.txt"
+
+msgid "Copy prompt"
+msgstr "ასლი ინსტრუქციები"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "ეს გვერდი სასარგებლო იყო?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "კი"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "არა"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "თქვენი უკუკავშირი"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "მადლობას გმადლობთ თქვენი უკუკავშირისათვის!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "დაგვეხმარეთ გაუმჯობესებაში დატოვეთ კომენტარი ქვემოთ"
+
+msgid "Submit"
+msgstr "გაგზავნა"
+
+msgid "About"
+msgstr "პროექტის შესახებ"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail და ხელოვნური ინტელექტი"
+
+msgid "Accessibility"
+msgstr "ხელმისაწვდომობა"
+
+msgid "Sustainability"
+msgstr "მდგრადობა"
+
+msgid "Security"
+msgstr "უსაფრთხოება"
+
+msgid "Showcase"
+msgstr "საიტების მაგალითები"
+
+msgid "Resources"
+msgstr "რესურსები"
+
+msgid "Developer docs"
+msgstr "დოკუმენტაცია დეველოპერებისთვის"
+
+msgid "Packages"
+msgstr "პროგრამული უზრუნველყოფის პაკეტები"
+
+msgid "Community"
+msgstr "ევროკავშირი"
+
+msgid "Blog"
+msgstr "ბლოგი"
+
+msgid "Get help"
+msgstr "დახმარების მიღება"
+
+msgid "Events"
+msgstr "ღონისძიებები"
+
+msgid "Contributing"
+msgstr "წვლილის შეტანა"
+
+msgid "Get involved"
+msgstr "ჩაერთო"
+
+msgid "Roadmap"
+msgstr "საგზაო რუკა"
+
+msgid "Guide on GitHub"
+msgstr "სახელმძღვანელო GitHub- ზე"
+
+msgid "Issues"
+msgstr "ღია საკითხები"
+
+msgid "Sponsor Wagtail"
+msgstr "გახდით Wagtail-ის სპონსორი"
+
+msgid "Socials"
+msgstr "სოციალური ქსელები"
+
+msgid "user guide"
+msgstr "მომხმარებლის სახელმძღვანელო"
+
+msgid "dev docs"
+msgstr "დოკუმენტაცია დეველოპერებისთვის"
+
+msgid "Search"
+msgstr "ძიება"
+
+msgid "Mobile menu toggle"
+msgstr "აჩვენეთ ან მალეთ მენიუ"
+
+msgid "Language"
+msgstr "ენა"
+
+msgid "Home"
+msgstr "მთავარი"
+
+msgid "Previous and next pages"
+msgstr "წინა და მომდევნო გვერდები"
+
+msgid "Previous"
+msgstr "წინა"
+
+msgid "Next"
+msgstr "შემდეგი"
+
+msgid "Main menu"
+msgstr "მთავარი მენიუ"
+
+msgid "Filter pages"
+msgstr "გვერდების გაფილტვრა"
+
+msgid "No matching pages"
+msgstr "არანაირი შედარებითი გვერდები"
+
+msgid "Close search"
+msgstr "ძიების დახურვა"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "ძებნის შედეგები (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "მთავარ შემცველობაზე გადასვლა"
+
+msgid "Dark"
+msgstr "ბნელი თემა"
+
+msgid "Dark mode"
+msgstr "მუქი რეჟიმი"
+
+msgid "Light"
+msgstr "სინათლის თემა"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "კეთილი იყოს თქვენი მობრძანება CMS რედაქტორის სახელმძღვანელოში!"
+
+msgid "Breadcrumb"
+msgstr "ნავიგაციის გზა"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "ბოლო განახლებული: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "ნახვა Markdown"
+
+msgid "On this page"
+msgstr "ამ გვერდზე"
+
+msgid "Edit this page"
+msgstr "ამ გვერდის რედაქტირება"
+
+msgid "Report an issue"
+msgstr "შეტყობინეთ პრობლემის შესახებ"
+
+msgid "In this section"
+msgstr "ამ განყოფილებაში"
+
+msgid "LLM Translator"
+msgstr "LLM თარგმნელი"
+
+msgid "image"
+msgstr "სურათი"
+
+msgid "test"
+msgstr "ტესტი"
+
+msgid "No results found"
+msgstr "არ არის ნაპოვნი შედეგები"

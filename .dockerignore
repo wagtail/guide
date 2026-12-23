@@ -1,5 +1,6 @@
 # Django project
 /media/
+/.cache/guide-demo/
 /static/
 *.sqlite3
 

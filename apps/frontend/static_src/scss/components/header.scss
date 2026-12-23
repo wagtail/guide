@@ -1,166 +1,149 @@
 @use '../variables' as *;
 
 .header {
-  margin-top: $gutter;
-  width: calc(100% + 16px); // burger align with right edge of lang
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  grid-column: 1 / -1;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
 
-  @media (--large) {
-    position: sticky;
-    width: auto;
-    top: ($gutter * 2.5);
-    margin-top: ($gutter * 2.5);
-  }
-
-  &__identity {
-    position: relative;
-    z-index: 6; // sit above primary nav overlay
+  &__container,
+  &__logo-link,
+  &__actions,
+  &__search-toggle {
     display: flex;
-
-    @media (--large) {
-      flex-direction: column;
-      margin-bottom: ($gutter * 2);
-    }
-
-    // Mask off menu behind logo
-    &::after {
-      .no-scroll & {
-        content: '';
-        pointer-events: none;
-        position: absolute;
-        z-index: -1;
-        inset: -20px;
-        background: linear-gradient(
-          180deg,
-          light-dark(rgba($color--page-bg, 1), rgba($color--off-black, 1)) 0%,
-          light-dark(rgba($color--page-bg, 1), rgba($color--off-black, 1)) 40%,
-          light-dark(rgba($color--page-bg, 0), rgba($color--off-black, 0)) 100%
-        );
-        height: 160px;
-
-        // stylelint-disable-next-line max-nesting-depth
-        @media (--large) {
-          content: none;
-        }
-      }
-    }
+    align-items: center;
+    gap: 0.75rem;
   }
 
-  &__logo {
-    .light {
-      fill: light-dark($color--white, $color--black);
-    }
+  &__container {
+    padding-inline: 1rem;
+    min-height: var(--bar);
+    font-size: 0.875rem;
+  }
 
-    .dark {
-      fill: light-dark($color--black, $color--white);
-    }
+  &__logo-link,
+  &__link {
+    text-decoration: none;
+    color: inherit;
+    font-weight: 600;
   }
 
   &__logo-link {
-    display: block;
-    position: relative;
-    transition: opacity $transition;
-    width: 48px;
-    margin-inline-end: ($gutter * 0.5);
-    overflow: hidden;
-    direction: ltr;
+    gap: 0.3em;
+    margin-inline-end: auto;
+    font-size: 1.125rem;
+    letter-spacing: -0.03em;
+  }
 
-    @media (--large) {
-      width: auto;
-      inset-inline-start: -48px;
-      margin-inline-end: 0;
+  &__logo-link:is(:hover, :focus-visible) {
+    color: var(--accent);
+  }
 
-      [dir='rtl'] & {
-        inset-inline-start: auto;
-        grid-column: 1;
-      }
+  &__logo {
+    flex-shrink: 0;
+    width: 6.25rem;
+    height: auto;
+
+    .light {
+      fill: var(--surface);
     }
 
-    &:hover,
-    &:focus {
-      opacity: 0.8;
+    .dark {
+      fill: currentColor;
     }
   }
 
   &__strapline {
-    font-size: var(--font-size-strapline);
-    font-weight: 300;
-    letter-spacing: -0.5px;
-
-    @media (--large) {
-      font-size: var(--font-size-strapline-compact); // prevent wrapping
-    }
-
-    @media only screen and (min-width: $header-large-width) {
-      font-size: var(--font-size-strapline);
-    }
+    // Match the wordmark baseline at y=45 in the 65-unit logo.
+    transform: translateY(0.125em);
+    overflow-wrap: anywhere;
   }
 
+  &__link,
   &__actions {
-    display: flex;
-    align-items: center;
-    inset-inline-start: 48px;
-
-    @media (--large) {
-      position: relative;
-      top: -$gutter;
-      inset-inline-start: 0;
-
-      [dir='rtl'] & {
-        grid-column: 1;
-        justify-content: flex-end;
-      }
-    }
+    display: none;
   }
 
-  &__burger {
-    position: absolute;
-    inset-block-start: 15px;
-    inset-inline-end: 12px;
-    @media (--large) {
-      display: none;
+  @media (--small) {
+    &__search-toggle span {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
     }
   }
 
   &__search-toggle {
-    position: absolute;
-    inset-block-start: 17px;
-    inset-inline-end: 50px;
-    padding: 0;
-    margin: 0;
-    border: 0;
-    background-color: transparent;
-    height: $tap-target-size;
-    width: $tap-target-size;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-inline-start: 20px;
-    transition: opacity $transition;
+    background: var(--tint);
+    color: inherit;
+    font-weight: 500;
+    gap: 0.625rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    min-height: 2.25rem;
+    anchor-name: --guide-search;
 
-    @media (--large) {
-      position: relative;
-      inset: auto;
-
-      &::before {
-        content: '';
-        position: absolute;
-        inset-inline-start: -24px;
-        height: 30px;
-        width: 1px;
-        background-color: light-dark($color--off-black, $color--light-grey);
-        margin-inline-start: 20px;
-        margin-inline-end: 20px;
-      }
-    }
-
-    &:hover,
-    &:focus {
-      opacity: 0.6;
+    &:is(:hover, :focus-visible) {
+      background: var(--highlight);
+      color: var(--accent);
+      border-color: var(--accent);
     }
   }
 
   &__search-icon {
-    display: block;
-    fill: light-dark($color--black, $color--white);
+    flex: none;
+    width: 1rem;
+  }
+
+  @media (--large) {
+    &__container {
+      padding-inline: 1.5rem;
+    }
+
+    &__link {
+      display: inline-block;
+    }
+
+    &__burger,
+    .theme-toggle__label {
+      display: none;
+    }
+
+    &__actions {
+      display: flex;
+    }
+
+    &__link:is(:hover, :focus-visible) {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+      color: var(--accent);
+    }
+
+    .language-selector__toggle {
+      font-size: inherit;
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+  }
+
+  @media (width < 380px) {
+    &__container {
+      gap: 0.25rem;
+      padding-inline: 0.5rem;
+    }
+
+    &__logo-link {
+      font-size: 0.875rem;
+    }
+
+    &__logo {
+      width: 5rem;
+    }
   }
 }

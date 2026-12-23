@@ -9,8 +9,8 @@ Two fragments are cached via {% wagtailcache %} (see base.html):
   whenever any of those happens.
 
 - The language selector is cached per language and page. The fragment for a
-  page lists the page's live translations and their URLs, so it only goes
-  stale when a page in the same translation group is published, unpublished,
+  page lists its live translations and fallback homepages. Homepage changes
+  affect all fragments. Otherwise a translation must be published, unpublished,
   renamed, moved, or deleted. Renames and moves also change the URLs of the
   page's descendants, so their translation groups are invalidated too.
 """
@@ -28,7 +28,7 @@ from wagtail.signals import (
 )
 
 NAVIGATION_CACHE_FRAGMENT = "navigation"
-LANGUAGE_SELECTOR_CACHE_FRAGMENT = "page_language_selector_v2"
+LANGUAGE_SELECTOR_CACHE_FRAGMENT = "page_language_selector_v4"
 
 
 def invalidate_navigation_cache():
@@ -40,10 +40,12 @@ def invalidate_navigation_cache():
 def invalidate_language_selector_cache(page_ids):
     """Delete selector fragments for the given pages, in every language."""
     cache.delete_many(
-        make_template_fragment_key(
-            LANGUAGE_SELECTOR_CACHE_FRAGMENT, [language_code, page_id]
-        )
+        make_template_fragment_key(fragment, [language_code, page_id])
         for page_id in page_ids
+        for fragment in (
+            LANGUAGE_SELECTOR_CACHE_FRAGMENT,
+            "mobile_language_selector_v4",
+        )
         for language_code, _name in settings.WAGTAIL_CONTENT_LANGUAGES
     )
 
@@ -54,6 +56,9 @@ def invalidate_language_selector_for_page(page):
     Publishing, unpublishing, or deleting `page` changes which translations
     are listed in the fragments of every page in its translation group.
     """
+    if page.depth == 2:
+        invalidate_language_selector_cache(Page.objects.values_list("id", flat=True))
+        return
     page_ids = {page.id}
     if page.translation_key:
         page_ids.update(
@@ -86,7 +91,13 @@ def invalidate_caches_for_page_change(sender, instance, **kwargs):
 
 def invalidate_caches_for_url_change(sender, instance, **kwargs):
     invalidate_navigation_cache()
-    invalidate_language_selector_for_subtree(instance)
+    if (
+        instance.depth == 2
+        or getattr(kwargs.get("parent_page_before"), "depth", None) == 1
+    ):
+        invalidate_language_selector_cache(Page.objects.values_list("id", flat=True))
+    else:
+        invalidate_language_selector_for_subtree(instance)
 
 
 def invalidate_navigation_cache_for_signal(sender, **kwargs):

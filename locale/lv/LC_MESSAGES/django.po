@@ -1,141 +1,285 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Wagtail Guide interface translations.
+# Includes machine translation drafts for review.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Wagtail Guide\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-05 00:47+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 01:00+0000\n"
+"Last-Translator: Wagtail Guide contributors\n"
+"Language-Team: lv\n"
+"Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
 
+msgid "Enter a version in x.y format, e.g. 7.4 or 8.10."
+msgstr "Ievieto versiju x.y formātā, piemēram, 7.4 vai 8.10"
+
+msgid "Wagtail version, in x.y format, e.g. 7.4 or 8.10."
+msgstr "Wagtail · Ievieto versiju x.y formātā, piemēram, 7.4 vai 8.10"
+
+msgid "Added"
+msgstr "Pievienota"
+
+msgid "Changed"
+msgstr "Izmainīts"
+
+msgid "Removed"
+msgstr "Izņemts"
+
+msgid "Text (annotated)"
+msgstr "Teksts (apzīmēts)"
+
 msgid "Tutorial"
-msgstr ""
+msgstr "Apmācība"
 
 msgid "How-to"
-msgstr ""
+msgstr "Kā"
 
 msgid "Reference"
-msgstr ""
+msgstr "References"
 
 msgid "Explanation"
-msgstr ""
+msgstr "Atklājums"
 
 msgid "Section"
-msgstr ""
+msgstr "Sekcija"
 
 msgid "Title"
-msgstr ""
+msgstr "Virsraksts"
 
 msgid "Text"
-msgstr ""
+msgstr "Teksts"
 
 msgid "Page"
-msgstr ""
+msgstr "Lapa"
 
 msgid "Section grid"
-msgstr ""
+msgstr "Sekcijas tīkls"
 
 msgid "Warning"
-msgstr ""
+msgstr "brīdinājums"
 
 msgid "Note"
-msgstr ""
+msgstr "Piezīme"
+
+msgid "Internal links"
+msgstr "Internālas saiknes"
+
+msgid "Linking pages"
+msgstr "Savienošanās lapas"
 
 msgid "Page not found"
-msgstr ""
+msgstr "Lapa nav atrasta"
 
 msgid "Sorry, this page could not be found."
-msgstr ""
+msgstr "Atvainojiet, šo lapu nevarēja atrast"
+
+msgid "Try:"
+msgstr "Proba:"
+
+msgid "Wagtail bird logo on a teal background"
+msgstr "Wagtail · Vaktīļa putnu logo tīla fonā"
+
+msgid "Link to section"
+msgstr "Savienojums uz sadaļu"
+
+msgid "Content copy tools"
+msgstr "Kontentu kopēšanas rīki"
+
+msgid "Copied!"
+msgstr "Kopēja!"
+
+msgid "Copy page"
+msgstr "Kopēt lapu"
+
+msgid "Toggle options"
+msgstr "Izskatīt vai slēpot iespējas"
+
+msgid "Copy Markdown link"
+msgstr "Kopēja Markdown savienojumu"
+
+msgid "View page Markdown"
+msgstr "Izskatīt punktu Markdown"
+
+msgid "View llms.txt"
+msgstr "Izskatīt llms.txt"
+
+msgid "Copy prompt"
+msgstr "Kopējiet instrukcijas"
 
 msgid "Was this page helpful?"
-msgstr ""
+msgstr "Vai šī lapa palīdzēja?"
 
-msgid "This page was helpful"
-msgstr ""
+msgid "Yes"
+msgstr "Jā"
 
-msgid "Happy"
-msgstr ""
-
-msgid "This page could be improved"
-msgstr ""
-
-msgid "Unhappy"
-msgstr ""
-
-msgid "Help us improve by telling what you missed"
-msgstr ""
+msgid "No"
+msgstr "Nē"
 
 msgid "Your feedback"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "User guide"
-msgstr ""
-
-msgid "Toggle the search form"
-msgstr ""
-
-msgid "Mobile menu toggle"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Skip to main content"
-msgstr ""
-
-msgid "JavaScript is required to toggle light/dark mode."
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Toggle between dark and light theme"
-msgstr ""
-
-msgid "Light mode"
-msgstr ""
-
-msgid "Dark mode"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "On this page"
-msgstr ""
-
-msgid "image"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "No results found"
-msgstr ""
-
-msgid "Home"
-msgstr ""
+msgstr "Jūsu atsauksmes"
 
 msgid "Thanks for your feedback!"
-msgstr ""
+msgstr "Paldies par jūsu atsauksmēm!"
+
+msgid "Help us improve by leaving a comment below"
+msgstr "Palīdz mums uzlabot, lai paliktu komentāru šeit"
+
+msgid "Submit"
+msgstr "Nosūtīt"
+
+msgid "About"
+msgstr "Par projektu"
+
+msgid "Wagtail and AI"
+msgstr "Wagtail un MI"
+
+msgid "Accessibility"
+msgstr "Piekļūstamība"
+
+msgid "Sustainability"
+msgstr "Ilgtspēja"
+
+msgid "Security"
+msgstr "Drošība"
+
+msgid "Showcase"
+msgstr "Vietņu piemēri"
+
+msgid "Resources"
+msgstr "resursi"
+
+msgid "Developer docs"
+msgstr "Programmatoru dokumentācija"
+
+msgid "Packages"
+msgstr "Programmatūras paketi"
+
+msgid "Community"
+msgstr "Kopiena"
+
+msgid "Blog"
+msgstr "Blogs"
+
+msgid "Get help"
+msgstr "Saņemt palīdzību"
+
+msgid "Events"
+msgstr "Pasākumi"
+
+msgid "Contributing"
+msgstr "Kā piedalīties"
+
+msgid "Get involved"
+msgstr "Pievienoties"
+
+msgid "Roadmap"
+msgstr "Reģistrācijas plāns"
+
+msgid "Guide on GitHub"
+msgstr "Guides GitHub"
+
+msgid "Issues"
+msgstr "Atvērtās izpausmes"
+
+msgid "Sponsor Wagtail"
+msgstr "Atbalstīt Wagtail"
+
+msgid "Socials"
+msgstr "Sociālie tīkli"
+
+msgid "user guide"
+msgstr "Lietotāja rokasgrāmata"
+
+msgid "dev docs"
+msgstr "Programmatoru dokumentācija"
+
+msgid "Search"
+msgstr "Meklēt"
+
+msgid "Mobile menu toggle"
+msgstr "Izskatīt vai slēpt menu"
+
+msgid "Language"
+msgstr "Valoda"
+
+msgid "Home"
+msgstr "Sākumlapa"
+
+msgid "Previous and next pages"
+msgstr "Pirmā un nākamā lapa"
+
+msgid "Previous"
+msgstr "Iepriekšējais"
+
+msgid "Next"
+msgstr "Nākamais"
+
+msgid "Main menu"
+msgstr "Galvenā izvēlne"
+
+msgid "Filter pages"
+msgstr "Filtrēt lapas"
+
+msgid "No matching pages"
+msgstr "Nevienlīdzīgas lapas"
+
+msgid "Close search"
+msgstr "Aizvērt meklēšanu"
 
 #, python-format
 msgid "Search results (%(count)s)"
-msgstr ""
+msgstr "Izmeklēšanas rezultāti (%(count)s)"
+
+msgid "Skip to main content"
+msgstr "Pāriet uz galveno saturu"
+
+msgid "Dark"
+msgstr "Mīrs tema"
+
+msgid "Dark mode"
+msgstr "Mājš režims"
+
+msgid "Light"
+msgstr "Gaisa tema"
+
+msgid "Welcome to the editor guide CMS!"
+msgstr "Sveicināti CMS redakcijas vadlīnijā!"
+
+msgid "Breadcrumb"
+msgstr "Navigācijas ceļš"
+
+#, python-format
+msgid "Last updated: %(last_updated)s"
+msgstr "Pēdējais atjauninājums: %(last_updated)s"
+
+msgid "View Markdown"
+msgstr "Izskatīt Markdown"
+
+msgid "On this page"
+msgstr "Šajā lapā"
+
+msgid "Edit this page"
+msgstr "Labot šo lapu"
+
+msgid "Report an issue"
+msgstr "Ziņo par jautājumu"
+
+msgid "In this section"
+msgstr "Šajā sadaļā"
+
+msgid "LLM Translator"
+msgstr "LLM tulkojums"
+
+msgid "image"
+msgstr "attēls"
+
+msgid "test"
+msgstr "testēšana"
+
+msgid "No results found"
+msgstr "Nav konstatēts rezultāts"

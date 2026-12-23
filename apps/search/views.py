@@ -93,17 +93,18 @@ class PageSerializer(serializers.ModelSerializer):
 @api_view(["GET"])
 def search_json(request):
     if search_query := request.GET.get("query"):
-        search_results = get_searchable_pages(request._request).autocomplete(
-            search_query
-        )
+        pages = get_searchable_pages(request._request)
+        search_results = list(pages.autocomplete(search_query))
+        # Let the dialog and WebMCP find body text when titles don't match.
+        if not search_results:
+            search_results = list(pages.search(search_query))
         query = Query.get(search_query)
 
         # Record hit
         query.add_hit()
     else:
-        search_results = Page.objects.none()
+        search_results = []
     # Look up all the parent sections at once, rather than once per result.
-    search_results = list(search_results)
     serializer = PageSerializer(
         search_results,
         many=True,
