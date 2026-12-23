@@ -118,6 +118,13 @@ The site serves its content to AI agents in several ways:
 - The Wagtail API: read-only at `/api/v2/`, and the v3 preview at `/api/v3-preview/`.
 - Discovery files: an API catalog at `/.well-known/api-catalog` (`apps/core/views.py`), static catalogs in `public/.well-known`, and JSON-LD structured data in pages (`apps/core/structured_data.py`).
 
+Wagtail generates the [v3 OpenAPI schema](https://guide.wagtail.org/api/v3-preview/openapi.json) from its API routers. Anyone can [search the published English pages for images](https://guide.wagtail.org/api/v3-preview/pages/?locale=en&search=images) with `GET /api/v3-preview/pages/?locale=en&search=images`. The response includes the total `count` and an `items` array.
+
+- `locale` limits results to a language code such as `en`. Omit it to include all languages.
+- `search` runs a full-text search, ordered by relevance by default. Omit it to list pages without a search term.
+- `ancestor_of` takes a numeric page ID from `items` and returns its ancestors, excluding the page itself. Use `descendant_of` to look below it instead.
+- `limit` defaults to 20 results. Increase `offset` from zero by the number of items returned to fetch the next page.
+
 Markdown responses chosen from the `Accept` header are marked as private, because Cloudflare ignores `Vary: Accept` by default and could otherwise serve Markdown to browsers.
 
 ## Search

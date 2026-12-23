@@ -25,7 +25,7 @@
       "displayName": "Wagtail guide API (OpenAPI)",
       "type": "application/vnd.oai.openapi+json;version=3.1",
       "url": "https://guide.wagtail.org/api/v3-preview/openapi.json",
-      "description": "OpenAPI description for the guide's read-only Wagtail v3 API, which exposes its published pages.",
+      "description": "List and search published guide pages without authentication. For example, GET /api/v3-preview/pages/?locale=en&search=images returns English pages matching images.",
       "tags": ["api", "rest", "openapi"],
       "representativeQueries": [
         "fetch every Wagtail guide page about image management via the API",
@@ -41,6 +41,7 @@
       "identifier": "urn:air:guide.wagtail.org:mcp:wagtail-guide",
       "type": "application/mcp-server-card+json",
       "url": "https://guide.wagtail.org/mcp/server-card",
+      "description": "Search and read the Wagtail user guide, for people using the Wagtail CMS.",
       "tags": ["mcp", "docs"],
       "representativeQueries": [
         "how do I send a page for moderation in Wagtail",
