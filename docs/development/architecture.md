@@ -56,7 +56,8 @@ CMS customizations are in `apps/core/wagtail_hooks.py`: the dashboard panel and 
 ## Languages and translations
 
 - Page URLs start with a language code, like `/en/` or `/pt-br/` (`i18n_patterns` in `apps/guide/urls.py`).
-- For unprefixed URLs, `GuideLocaleMiddleware` checks that the language-prefixed Wagtail URL can route to a page or redirect before sending visitors there.
+- For unprefixed URLs, `GuideLocaleMiddleware` checks that the language-prefixed Wagtail URL can route to a page or redirect before sending visitors there. If the visitor’s language has no live homepage, it sends them to the default language instead.
+- A language without a live homepage serves no pages. Wagtail would otherwise route its URLs to the default language’s pages, so `HomePage.route` returns a 404 for them (`HomePage.is_language_fallback`).
 - The base template sets `<html lang>` from the Wagtail page’s locale or, for views such as search and 404s, the active request language.
 - `WAGTAIL_GUIDE_LANGUAGES` in `apps/guide/settings/base.py` lists the languages the site serves. To enable a language, publish its content, uncomment it, and deploy.
 - Content is translated with [Wagtail Localize](https://wagtail-localize.org/): each language has its own page tree, synced from the English pages.

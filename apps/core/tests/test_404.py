@@ -1,7 +1,8 @@
 from http import HTTPStatus
 
 from django.conf import settings
-from django.test import TestCase
+from django.test import RequestFactory, TestCase
+from django.utils import translation
 from wagtail.models import Site
 
 from apps.core.factories import ContentPageFactory, HomePageFactory, LocaleFactory
@@ -98,3 +99,55 @@ class TestPageNotFoundFallbackPages(TestCase):
             f"[{self.page_en.title} - {self.page_en.locale}]({self.page_en.full_url})",
             response.content.decode(),
         )
+
+
+class TestLanguageWithoutHomePage(TestCase):
+    """
+    Without a live homepage in a language, Wagtail routes to the default
+    language's homepage. Those pages aren't served again under that language.
+    """
+
+    def setUp(self):
+        self.home_en = HomePageFactory(locale=LocaleFactory(language_code="en"))
+        self.page_en = ContentPageFactory(parent=self.home_en, slug="only-in-english")
+        LocaleFactory(language_code="de")
+
+    def test_pages_return_404(self):
+        for path in ("/de/", "/de/only-in-english/", "/de/only-in-english/markdown/"):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, HTTPStatus.NOT_FOUND)
+                self.assertEqual(response["Content-Language"], "de")
+
+    def test_404_lists_default_language_page(self):
+        response = self.client.get("/de/only-in-english/")
+        self.assertContains(
+            response, self.page_en.url, status_code=HTTPStatus.NOT_FOUND
+        )
+
+    def test_draft_homepage_translation(self):
+        self.home_en.copy_for_translation(LocaleFactory(language_code="ar"))
+        response = self.client.get("/ar/only-in-english/")
+        self.assertEqual(response.status_code, HTTPStatus.NOT_FOUND)
+
+    def test_unprefixed_urls_redirect_to_default_language(self):
+        for path, target in (
+            ("/", "/en/"),
+            ("/only-in-english/", "/en/only-in-english/"),
+        ):
+            with self.subTest(path=path):
+                response = self.client.get(path, headers={"Accept-Language": "de"})
+                self.assertRedirects(response, target)
+                self.assertIn("Accept-Language", response["Vary"])
+
+    def test_default_language_pages_are_still_served(self):
+        response = self.client.get(self.page_en.url)
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+
+    def test_routing_outside_language_prefixes(self):
+        # The API's `find` endpoints route from the default site root, in
+        # whichever language the request activates.
+        request = RequestFactory().get("/api/v3-preview/pages/find/")
+        with translation.override("de"):
+            result = self.home_en.route(request, ["only-in-english"])
+        self.assertEqual(result.page.pk, self.page_en.pk)
