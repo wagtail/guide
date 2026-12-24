@@ -20,7 +20,7 @@
       $color--extra-light-teal,
       rgba($color--light-teal, 0.12)
     );
-    color: light-dark($color--teal, $color--light-teal);
+    color: var(--accent);
   }
 
   &--changed {
@@ -28,6 +28,6 @@
       $color--extra-light-blue,
       rgba($color--light-blue, 0.12)
     );
-    color: light-dark($color--blue, $color--light-blue);
+    color: light-dark($color--blue, #96caff);
   }
 }

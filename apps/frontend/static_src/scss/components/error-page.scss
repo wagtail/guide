@@ -5,7 +5,9 @@
     height: 430px;
     transform: rotate(165deg);
     z-index: -1;
-    inset: 30% 70%;
+    // Allow for the corners of the rotated illustration.
+    top: 30%;
+    inset-inline-start: min(70%, 100% - 420px);
     display: none;
 
     @media (--large) {
