@@ -232,9 +232,7 @@ test('theme announces its state and search has a keyboard close button', async (
   );
   await page.keyboard.press('Control+k');
   await page.getByRole('button', { name: 'Close search' }).press('Enter');
-  await expect(
-    page.getByRole('button', { name: 'Search', exact: true }),
-  ).toBeFocused();
+  await expect(theme).toBeFocused();
 });
 
 test('outline marks a short final section when the article ends', async ({
@@ -314,4 +312,70 @@ test('article sidebar follows breadcrumbs before the title controls on desktop',
   await expect(summary).toBeFocused();
   await summary.press('Tab');
   await expect(page.locator('.article__body :focus')).toHaveCount(1);
+});
+
+test('skip link dismisses the mobile menu before focusing main', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 650 });
+  await page.goto('/en/getting-started/overview/');
+  const menu = page.getByRole('button', { name: 'Mobile menu toggle' });
+  await menu.press('Enter');
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await page.getByRole('link', { name: 'Skip to main content' }).press('Enter');
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByRole('main')).toBeFocused();
+});
+
+test('article controls retain focus when the layout changes', async ({
+  page,
+}) => {
+  await page.goto('/en/how-to-guides/manage-pages/');
+  const yes = page.getByRole('button', { name: 'Yes', exact: true });
+  await yes.focus();
+  await page.setViewportSize({ width: 900, height: 700 });
+  await expect(page.locator('.outline details')).toHaveJSProperty(
+    'open',
+    false,
+  );
+  await expect(yes).toBeFocused();
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await expect(page.locator('.outline details')).toHaveJSProperty('open', true);
+  await expect(yes).toBeFocused();
+  await page.locator('.outline a').first().focus();
+  await page.setViewportSize({ width: 900, height: 700 });
+  await expect(page.locator('.outline summary')).toBeFocused();
+});
+
+test('failed suggestions replace stale results and allow full search', async ({
+  page,
+}) => {
+  await page.goto('/en/');
+  await page.keyboard.press('Control+k');
+  const dialog = page.getByRole('dialog');
+  const input = dialog.getByRole('textbox');
+  await input.fill('page');
+  await expect(dialog.getByRole('link').first()).toBeVisible();
+  await page.route('**/search_json/**', (route) =>
+    route.fulfill({ status: 503 }),
+  );
+  await input.fill('other');
+  await expect(dialog.locator('[aria-live]')).toHaveText(
+    'Suggestions unavailable. Press Enter to search.',
+  );
+  await expect(dialog.getByRole('link')).toHaveCount(0);
+  await expect(input).toBeFocused();
+  await input.press('Enter');
+  await expect(page).toHaveURL(/search\/\?query=other$/);
+});
+
+test('the 404 illustration fits at the desktop breakpoint', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto('/en/test404/');
+  await expect(page.locator('.error-page__icon')).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(1024);
 });

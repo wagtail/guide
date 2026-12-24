@@ -122,6 +122,9 @@ msgstr "Tidak"
 msgid "Your feedback"
 msgstr "Umpan balik Anda"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Terima kasih atas umpan balikmu!"
 
@@ -226,6 +229,9 @@ msgstr "Saring halaman"
 
 msgid "No matching pages"
 msgstr "Tidak ada halaman yang cocok"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Tutup pencarian"

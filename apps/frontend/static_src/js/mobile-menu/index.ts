@@ -24,6 +24,10 @@ class MobileMenu {
   }
 
   bindEventListeners() {
+    document.querySelector('.skip-link')?.addEventListener('click', () => {
+      // Make main focusable before the browser follows the fragment.
+      if (this.state.open) this.close();
+    });
     this.node.addEventListener('click', () => {
       this.toggle();
     });

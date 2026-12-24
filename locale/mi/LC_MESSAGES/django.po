@@ -122,6 +122,9 @@ msgstr "Kāo"
 msgid "Your feedback"
 msgstr "Ko tō urupare"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Mauruuru mo tō urupare!"
 
@@ -226,6 +229,9 @@ msgstr "Tātari whārangi"
 
 msgid "No matching pages"
 msgstr "Kāore he whārangi ōrite"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Katia te rapunga"

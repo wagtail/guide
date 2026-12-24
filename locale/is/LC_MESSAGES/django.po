@@ -125,6 +125,9 @@ msgstr "Nei"
 msgid "Your feedback"
 msgstr "Þitt álit"
 
+msgid "Could not send feedback. Please try again."
+msgstr "Ekki tókst að senda ábendingu. Reyndu aftur."
+
 msgid "Thanks for your feedback!"
 msgstr "Takk fyrir að gefa þitt álit!"
 
@@ -229,6 +232,9 @@ msgstr "Sía síður"
 
 msgid "No matching pages"
 msgstr "Engar síður passa"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr "Tillögur eru ekki tiltækar. Ýttu á Enter til að leita."
 
 msgid "Close search"
 msgstr "Loka leit"

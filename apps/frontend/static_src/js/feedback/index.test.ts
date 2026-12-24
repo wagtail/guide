@@ -26,7 +26,7 @@ describe('handleFeedback', () => {
           <button data-happy-button>Yes</button>
           <button data-unhappy-button>No</button>
         </div>
-        <div role="status" tabindex="-1" data-feedback-status data-feedback-confirmation="Thanks for your feedback!"></div>
+        <div role="status" tabindex="-1" data-feedback-status data-feedback-error="Please retry" data-feedback-confirmation="Thanks for your feedback!"></div>
         <div data-additional-feedback-container>
           <label for="feedback">Your feedback</label>
           <textarea data-feedback-text id="feedback"></textarea>
@@ -115,6 +115,9 @@ describe('handleFeedback', () => {
       submit.click();
 
       await vi.waitFor(() => expect(errorLog).toHaveBeenCalled());
+      expect(document.querySelector('[role="status"]')!.textContent).toBe(
+        'Please retry',
+      );
       expect(document.activeElement).toBe(submit);
       expect(comment.isConnected).toBe(true);
       expect(comment.value).toBe('Add a screenshot');

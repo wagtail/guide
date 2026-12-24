@@ -126,6 +126,9 @@ msgstr "لا"
 msgid "Your feedback"
 msgstr "ملاحظاتك"
 
+msgid "Could not send feedback. Please try again."
+msgstr "تعذّر إرسال الملاحظات. يُرجى المحاولة مرة أخرى."
+
 msgid "Thanks for your feedback!"
 msgstr "شكرًا على ملاحظاتك!"
 
@@ -230,6 +233,9 @@ msgstr "تصفية الصفحات"
 
 msgid "No matching pages"
 msgstr "لا توجد صفحات مطابقة"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr "الاقتراحات غير متاحة. اضغط على Enter للبحث."
 
 msgid "Close search"
 msgstr "إغلاق البحث"

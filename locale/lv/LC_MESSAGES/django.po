@@ -123,6 +123,9 @@ msgstr "Nē"
 msgid "Your feedback"
 msgstr "Jūsu atsauksmes"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Paldies par jūsu atsauksmēm!"
 
@@ -227,6 +230,9 @@ msgstr "Filtrēt lapas"
 
 msgid "No matching pages"
 msgstr "Nevienlīdzīgas lapas"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Aizvērt meklēšanu"

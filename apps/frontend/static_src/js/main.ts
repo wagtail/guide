@@ -122,12 +122,17 @@ function initSearch(searchModal: HTMLDialogElement, searchJsonUrl: string) {
         `${searchJsonUrl}?${new URLSearchParams({ query })}`,
         { signal },
       );
+      if (!res.ok) throw new Error(`Search failed (${res.status})`);
       const data: SearchResult[] = await res.json();
       if (!signal.aborted && searchModal.open) injectResultsInHTML(data);
     } catch (err) {
       if (signal.aborted) return;
       console.log(err);
-      window.alert(`Error: ${err}`);
+      removeExistingChildren(resultsDiv);
+      const message = document.createElement('p');
+      message.className = 'autocomplete__error';
+      message.textContent = searchModal.dataset.searchError ?? '';
+      resultsCountContainer.replaceChildren(message);
     } finally {
       await minDelay;
       if (!signal.aborted) searchContainer.classList.remove('is-loading');
@@ -143,7 +148,7 @@ function initSearch(searchModal: HTMLDialogElement, searchJsonUrl: string) {
   document.addEventListener('keydown', (event) => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
-      if (!searchModal.open) searchToggle.click();
+      if (!searchModal.open) searchModal.showModal();
     }
   });
 

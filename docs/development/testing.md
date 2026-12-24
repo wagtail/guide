@@ -96,6 +96,8 @@ On a long page, check that the current heading is highlighted as you scroll. Scr
 6. Go to the first section under “On this page”.
 7. Open the copy options and Tab through them. Focus should be able to leave the popover. Reopen it and press <kbd>Escape</kbd> to close it and return focus to its button.
 8. Narrow the window to the width of a phone, open the menu, and go to another page.
+9. Open the mobile menu again. Shift+Tab to “Skip to main content” and press Enter. The menu should close and focus should move to the main content.
+10. On a desktop 404 page at 1024px wide, check that the bird illustration does not cause horizontal scrolling.
 
 ### Site search
 
@@ -103,6 +105,8 @@ On a long page, check that the current heading is highlighted as you scroll. Scr
 2. Open the search form by focusing on the header search icon and pressing <kbd>Enter</kbd>. Check that the dialog opens below the button without covering it. With always-visible scrollbars enabled, the header and page content should stay in place when the dialog opens and closes.
 3. Type “collections” in the search field. Check that results appear and focus stays in the field. With a screen reader, check that the result count is announced.
 4. Type “potato” and check that the count is zero. Press <kbd>Escape</kbd> and check that focus returns to the search button.
+5. Focus an article link, press Ctrl+K or Command+K, then Escape. Focus should return to the link.
+6. After getting results, block the `search_json` request in browser developer tools and change the query. Check that a retry instruction replaces the old results and Enter still opens the full search page.
 
 ### Feedback form
 
@@ -112,17 +116,19 @@ On a long page, check that the current heading is highlighted as you scroll. Scr
 4. Add further details and submit the comment. Focus should return to the confirmation if it was still on the form.
 5. With network throttling enabled, repeat each submission and Tab to a link outside the feedback area while the request is pending. Focus should stay there when the response arrives.
 6. In the CMS, check that the feedback and its details are saved, under “Feedback items” in the snippets.
+7. Block each feedback request in turn. Check that a retry message appears, the comment survives and the next successful submission restores the confirmation.
+8. Resize across 1150px with focus in the comment field. Check that typing continues in the same field. When narrowing the page with an outline link focused, focus should move to “On this page”.
 
 ### Themes
 
 1. Switch theme with the toggle in the header. The whole page should change, with readable text and visible focus styles.
 2. Reload the page. The theme should stay the same, without a flash of the other theme.
-3. Check a content page with a note, a warning and a version badge in both themes.
+3. Check a content page with a note, a warning and both “Added” and “Changed” version badges in both themes. Check that the badge text has at least 4.5:1 contrast. The Markdown fixtures omit badge markup, so the automated axe test adds sample badges.
 
 ### Languages
 
 1. On the homepage, switch to French with the language selector. The French homepage should show, with the interface in French. Try the same switch from Getting started. It should open “Premiers pas”. On Manage pages, verify that the French option explicitly points to the homepage. Repeat with the mobile menu and keyboard.
-   Check the focus ring on the filter, the result count announcement and the zero-results message. Switch themes and confirm that the pressed state follows dark mode. Open search, tab to the close button and activate it. Focus should return to the search trigger.
+   Check the focus ring on the filter, the result count announcement and the zero-results message. Switch themes and confirm that the pressed state follows dark mode. Open search, tab to the close button and activate it. Focus should return to the control used to open search.
 2. Go to a page that isn’t translated. In production, change `/en/` to `/fr/` in the URL of a page that only exists in English. Locally, go to `/fr/test404/how-to-guides/manage-users-and-roles/`. The “page not found” page should link to the English page.
 3. Check a right-to-left layout. Go to an Arabic page, like the homepage at `/ar/`. Check for overlaps and clipped text. Check that the Wagtail logo keeps its orientation. If an Arabic page has directional artwork such as the tutorial icon, check that it follows the reading direction.
 

@@ -122,6 +122,9 @@ msgstr "Ոչ"
 msgid "Your feedback"
 msgstr "Ձեր արձագանքները"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Շնորհակալություն ձեր արձագանքների համար:"
 
@@ -226,6 +229,9 @@ msgstr "Զտել էջերը"
 
 msgid "No matching pages"
 msgstr "Ոչ մի հավասար էջ"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Փակել որոնումը"

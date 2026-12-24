@@ -122,6 +122,9 @@ msgstr "არა"
 msgid "Your feedback"
 msgstr "თქვენი უკუკავშირი"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "მადლობას გმადლობთ თქვენი უკუკავშირისათვის!"
 
@@ -226,6 +229,9 @@ msgstr "გვერდების გაფილტვრა"
 
 msgid "No matching pages"
 msgstr "არანაირი შედარებითი გვერდები"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "ძიების დახურვა"

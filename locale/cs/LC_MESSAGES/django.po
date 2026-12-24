@@ -123,6 +123,9 @@ msgstr "Ne"
 msgid "Your feedback"
 msgstr "Vaše zpětná vazba"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Díky za zpětnou vazbu!"
 
@@ -227,6 +230,9 @@ msgstr "Filtrovat stránky"
 
 msgid "No matching pages"
 msgstr "Žádné odpovídající stránky"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Zavřít vyhledávání"

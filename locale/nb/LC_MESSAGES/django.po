@@ -123,6 +123,9 @@ msgstr "Nei"
 msgid "Your feedback"
 msgstr "Din tilbakemelding"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Takk for tilbakemeldingen!"
 
@@ -227,6 +230,9 @@ msgstr "Filtrer sider"
 
 msgid "No matching pages"
 msgstr "Ingen tilsvarende sider"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Lukk søk"

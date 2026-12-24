@@ -123,6 +123,9 @@ msgstr "Ne"
 msgid "Your feedback"
 msgstr "Vaše povratne informacije"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Hvala na povratku!"
 
@@ -227,6 +230,9 @@ msgstr "Filtriraj stranice"
 
 msgid "No matching pages"
 msgstr "Nema odgovarajućih stranica"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Zatvori pretraživanje"

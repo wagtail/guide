@@ -122,6 +122,9 @@ msgstr "না"
 msgid "Your feedback"
 msgstr "আপনার প্রতিক্রিয়া"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "আপনার প্রতিক্রিয়ার জন্য ধন্যবাদ!"
 
@@ -226,6 +229,9 @@ msgstr "পৃষ্ঠা ফিল্টার করুন"
 
 msgid "No matching pages"
 msgstr "কোন পাতা মিলছে না"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "অনুসন্ধান বন্ধ করুন"

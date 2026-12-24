@@ -28,6 +28,11 @@ export const handleFeedback = () => {
 
   let feedbackToken: string | undefined;
 
+  const showFeedbackError = (error: unknown) => {
+    feedbackStatus.textContent = feedbackStatus.dataset.feedbackError ?? '';
+    console.log(error);
+  };
+
   const postFeedback = async (feedback: Feedback) => {
     try {
       const res = await fetch(window.location.pathname, {
@@ -52,7 +57,7 @@ export const handleFeedback = () => {
       feedbackToken = data.token;
       additionalFeedbackContainer.classList.add('active');
     } catch (err) {
-      console.log(err);
+      showFeedbackError(err);
     }
   };
 
@@ -71,12 +76,13 @@ export const handleFeedback = () => {
         },
       });
       if (!res.ok) throw new Error(`Feedback comment failed (${res.status})`);
+      feedbackStatus.textContent = feedbackConfirmation;
       if (additionalFeedbackContainer.contains(document.activeElement)) {
         feedbackStatus.focus();
       }
       additionalFeedbackContainer.innerHTML = '';
     } catch (err) {
-      console.log(err);
+      showFeedbackError(err);
     }
   };
   if (happyButton) {

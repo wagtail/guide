@@ -122,6 +122,9 @@ msgstr "Үгүй"
 msgid "Your feedback"
 msgstr "Таны хариулт"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Та бүхэндээ баярлалаа!"
 
@@ -226,6 +229,9 @@ msgstr "Хуудсуудыг шүүх"
 
 msgid "No matching pages"
 msgstr "Нөхөн хуудас байхгүй"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Хайлтыг хаах"

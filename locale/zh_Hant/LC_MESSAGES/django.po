@@ -122,6 +122,9 @@ msgstr "否"
 msgid "Your feedback"
 msgstr "您的意見"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "感謝您的意見！"
 
@@ -226,6 +229,9 @@ msgstr "篩選頁面"
 
 msgid "No matching pages"
 msgstr "沒有符合的頁面"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "關閉搜尋"

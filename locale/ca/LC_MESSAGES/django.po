@@ -122,6 +122,9 @@ msgstr "No"
 msgid "Your feedback"
 msgstr "El teu feedback"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Gràcies pel vostre feedback!"
 
@@ -226,6 +229,9 @@ msgstr "Filtra les pàgines"
 
 msgid "No matching pages"
 msgstr "No hi ha pàgines corresponents"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Tanca la cerca"

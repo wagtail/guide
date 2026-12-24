@@ -104,7 +104,8 @@ class TestFeedback(TestCase):
         self.assertContains(
             res,
             '<div class="feedback__status" role="status" aria-label="Your feedback" tabindex="-1" dir="auto" '
-            'data-feedback-status data-feedback-confirmation="Thanks for your feedback!"></div>',
+            'data-feedback-status data-feedback-error="Could not send feedback. Please try again." '
+            'data-feedback-confirmation="Thanks for your feedback!"></div>',
             html=True,
         )
 

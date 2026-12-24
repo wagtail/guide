@@ -123,6 +123,9 @@ msgstr "இல்லை"
 msgid "Your feedback"
 msgstr "உங்கள் கருத்துக்கள்"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "உங்கள் பின்னூட்டத்திற்கு நன்றி!"
 
@@ -227,6 +230,9 @@ msgstr "பக்கங்களை வடிகட்டு"
 
 msgid "No matching pages"
 msgstr "பொருந்தும் பக்கங்கள் இல்லை"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "தேடலை மூடு"
