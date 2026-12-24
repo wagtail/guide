@@ -134,8 +134,8 @@ msgstr "Βοήθησέ μας να βελτιωθούμε αφήνοντας έ�
 msgid "Submit"
 msgstr "Υποβολή"
 
-msgid "About"
-msgstr "Σχετικά"
+msgid "About Wagtail"
+msgstr "Σχετικά με το Wagtail"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail και τεχνητή νοημοσύνη"
@@ -160,6 +160,9 @@ msgstr "Τα έγγραφα για τους προγραμματιστές"
 
 msgid "Packages"
 msgstr "Συσκευές λογισμικού"
+
+msgid "Wagtail API docs"
+msgstr "Τεκμηρίωση API του Wagtail"
 
 msgid "Community"
 msgstr "Κοινωνική Κοινότητα"

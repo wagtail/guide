@@ -138,8 +138,8 @@ msgstr "Aşağıda şərh buraxaraq inkişaf etməyə kömək edin"
 msgid "Submit"
 msgstr "Göndər"
 
-msgid "About"
-msgstr "Haqqında"
+msgid "About Wagtail"
+msgstr "Wagtail haqqında"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail və süni intellekt"
@@ -164,6 +164,9 @@ msgstr "İnkişafçılar üçün sənədlər"
 
 msgid "Packages"
 msgstr "Proqram paketləri"
+
+msgid "Wagtail API docs"
+msgstr "Wagtail API sənədləri"
 
 msgid "Community"
 msgstr "İttifaq"

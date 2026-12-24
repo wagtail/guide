@@ -135,8 +135,8 @@ msgstr "Pomôžte nám zlepšiť tým, že zanecháte komentár nižšie"
 msgid "Submit"
 msgstr "Odoslať"
 
-msgid "About"
-msgstr "O projekte"
+msgid "About Wagtail"
+msgstr "O Wagtaili"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail a AI"
@@ -161,6 +161,9 @@ msgstr "Dokumentácia pre vývojárov"
 
 msgid "Packages"
 msgstr "Softvérové balíčky"
+
+msgid "Wagtail API docs"
+msgstr "Dokumentácia API Wagtailu"
 
 msgid "Community"
 msgstr "Spoločenstvo"

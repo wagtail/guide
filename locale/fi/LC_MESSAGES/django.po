@@ -134,7 +134,7 @@ msgstr "Auta meitä parantumaan jättämällä kommentti alla"
 msgid "Submit"
 msgstr "Lähetä"
 
-msgid "About"
+msgid "About Wagtail"
 msgstr "Tietoa Wagtailista"
 
 msgid "Wagtail and AI"
@@ -160,6 +160,9 @@ msgstr "Kehittäjille tarkoitetut asiakirjat"
 
 msgid "Packages"
 msgstr "Ohjelmistopaketit"
+
+msgid "Wagtail API docs"
+msgstr "Wagtailin API-dokumentaatio"
 
 msgid "Community"
 msgstr "Yhteisö"

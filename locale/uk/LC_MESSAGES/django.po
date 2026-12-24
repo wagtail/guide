@@ -137,8 +137,8 @@ msgstr "Допоможіть нам поліпшитись, залишаючи �
 msgid "Submit"
 msgstr "Надіслати"
 
-msgid "About"
-msgstr "Про проєкт"
+msgid "About Wagtail"
+msgstr "Про Wagtail"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail і ШІ"
@@ -163,6 +163,9 @@ msgstr "Документація для розробників"
 
 msgid "Packages"
 msgstr "Пакети програмного забезпечення"
+
+msgid "Wagtail API docs"
+msgstr "Документація API Wagtail"
 
 msgid "Community"
 msgstr "Співтовариство"

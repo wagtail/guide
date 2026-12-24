@@ -134,8 +134,8 @@ msgstr "Bantu kami memperbaiki dengan meninggalkan komentar di bawah ini"
 msgid "Submit"
 msgstr "Kirim"
 
-msgid "About"
-msgstr "Tentang"
+msgid "About Wagtail"
+msgstr "Tentang Wagtail"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail dan AI"
@@ -160,6 +160,9 @@ msgstr "Dokumen untuk pengembang"
 
 msgid "Packages"
 msgstr "Paket perangkat lunak"
+
+msgid "Wagtail API docs"
+msgstr "Dokumentasi API Wagtail"
 
 msgid "Community"
 msgstr "Komunitas"

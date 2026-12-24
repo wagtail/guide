@@ -134,8 +134,8 @@ msgstr "အောက်မှာ မှတ်ချက်ပေးပြီး �
 msgid "Submit"
 msgstr "ပို့မည်"
 
-msgid "About"
-msgstr "အကြောင်း"
+msgid "About Wagtail"
+msgstr "Wagtail အကြောင်း"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail နှင့် AI"
@@ -160,6 +160,9 @@ msgstr "ဆောက်လုပ်ရေးသမားများအတွက
 
 msgid "Packages"
 msgstr "ဆော့ဝဲအိတ်များ"
+
+msgid "Wagtail API docs"
+msgstr "Wagtail API လမ်းညွှန်"
 
 msgid "Community"
 msgstr "ပြည်ထောင်စု"

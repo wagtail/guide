@@ -134,8 +134,8 @@ msgstr "নীচে একটি মন্তব্য রেখে আমা�
 msgid "Submit"
 msgstr "জমা দিন"
 
-msgid "About"
-msgstr "পরিচিতি"
+msgid "About Wagtail"
+msgstr "Wagtail সম্পর্কে"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail ও কৃত্রিম বুদ্ধিমত্তা"
@@ -160,6 +160,9 @@ msgstr "ডেভেলপারদের জন্য তথ্য"
 
 msgid "Packages"
 msgstr "সফটওয়্যার প্যাকেজ"
+
+msgid "Wagtail API docs"
+msgstr "Wagtail API ডকুমেন্টেশন"
 
 msgid "Community"
 msgstr "সম্প্রদায়"

@@ -138,7 +138,7 @@ msgstr "ساعدنا على التحسين بترك تعليق أدناه"
 msgid "Submit"
 msgstr "إرسال"
 
-msgid "About"
+msgid "About Wagtail"
 msgstr "نبذة عن واغتيل"
 
 msgid "Wagtail and AI"
@@ -164,6 +164,9 @@ msgstr "وثائق المطوّرين"
 
 msgid "Packages"
 msgstr "الحزم"
+
+msgid "Wagtail API docs"
+msgstr "وثائق واجهة برمجة تطبيقات واغتيل"
 
 msgid "Community"
 msgstr "المجتمع"

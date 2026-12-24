@@ -134,8 +134,8 @@ msgstr "Aita meil parandada, jättes kommentaar allpool"
 msgid "Submit"
 msgstr "Saada"
 
-msgid "About"
-msgstr "Projektist"
+msgid "About Wagtail"
+msgstr "Wagtailist"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail ja tehisintellekt"
@@ -160,6 +160,9 @@ msgstr "Arendajate dokumentatsioon"
 
 msgid "Packages"
 msgstr "Tarkvarapaked"
+
+msgid "Wagtail API docs"
+msgstr "Wagtaili API dokumentatsioon"
 
 msgid "Community"
 msgstr "Ühendus"

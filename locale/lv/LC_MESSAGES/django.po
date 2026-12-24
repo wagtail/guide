@@ -135,8 +135,8 @@ msgstr "Palīdz mums uzlabot, lai paliktu komentāru šeit"
 msgid "Submit"
 msgstr "Nosūtīt"
 
-msgid "About"
-msgstr "Par projektu"
+msgid "About Wagtail"
+msgstr "Par Wagtail"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail un MI"
@@ -161,6 +161,9 @@ msgstr "Programmatoru dokumentācija"
 
 msgid "Packages"
 msgstr "Programmatūras paketi"
+
+msgid "Wagtail API docs"
+msgstr "Wagtail API dokumentācija"
 
 msgid "Community"
 msgstr "Kopiena"

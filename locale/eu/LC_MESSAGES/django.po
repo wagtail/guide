@@ -134,8 +134,8 @@ msgstr "Lagundu hobetzen ohar bat utziz"
 msgid "Submit"
 msgstr "Bidali"
 
-msgid "About"
-msgstr "Honi buruz"
+msgid "About Wagtail"
+msgstr "Wagtaili buruz"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail eta AA"
@@ -160,6 +160,9 @@ msgstr "Garatzaileentzako dokumentazioa"
 
 msgid "Packages"
 msgstr "Software paketeak"
+
+msgid "Wagtail API docs"
+msgstr "Wagtailen APIaren dokumentazioa"
 
 msgid "Community"
 msgstr "Komunitatea"

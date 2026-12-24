@@ -134,8 +134,8 @@ msgstr "Segítsen javítani, és hagyjon meg egy megjegyzést!"
 msgid "Submit"
 msgstr "Küldés"
 
-msgid "About"
-msgstr "A projektről"
+msgid "About Wagtail"
+msgstr "A Wagtailről"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail és a mesterséges intelligencia"
@@ -160,6 +160,9 @@ msgstr "A fejlesztők dokumentációja"
 
 msgid "Packages"
 msgstr "szoftvercsomagok"
+
+msgid "Wagtail API docs"
+msgstr "A Wagtail API dokumentációja"
 
 msgid "Community"
 msgstr "Közösség"

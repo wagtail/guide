@@ -137,7 +137,7 @@ msgstr "Hjálpaðu okkur að bæta síðuna með athugasemd hér að neðan."
 msgid "Submit"
 msgstr "Senda"
 
-msgid "About"
+msgid "About Wagtail"
 msgstr "Um Wagtail"
 
 msgid "Wagtail and AI"
@@ -163,6 +163,9 @@ msgstr "Gögn fyrir forritara"
 
 msgid "Packages"
 msgstr "Pakkar"
+
+msgid "Wagtail API docs"
+msgstr "Skjöl um forritaskil Wagtail"
 
 msgid "Community"
 msgstr "Samfélag"

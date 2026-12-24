@@ -134,7 +134,7 @@ msgstr "به ما کمک کن تا بهتر بشیم با گذاشتن نظر د
 msgid "Submit"
 msgstr "ارسال"
 
-msgid "About"
+msgid "About Wagtail"
 msgstr "دربارهٔ Wagtail"
 
 msgid "Wagtail and AI"
@@ -160,6 +160,9 @@ msgstr "اسناد برای توسعه دهندگان"
 
 msgid "Packages"
 msgstr "بسته های نرم افزار"
+
+msgid "Wagtail API docs"
+msgstr "مستندات API ‏Wagtail"
 
 msgid "Community"
 msgstr "جامعه"

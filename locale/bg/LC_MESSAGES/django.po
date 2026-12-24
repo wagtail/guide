@@ -134,8 +134,8 @@ msgstr "Помогнете ни да се подобрим, като остав�
 msgid "Submit"
 msgstr "Изпращане"
 
-msgid "About"
-msgstr "За проекта"
+msgid "About Wagtail"
+msgstr "За Wagtail"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail и ИИ"
@@ -160,6 +160,9 @@ msgstr "Документация за разработчиците"
 
 msgid "Packages"
 msgstr "Софтуерни пакети"
+
+msgid "Wagtail API docs"
+msgstr "Документация за API на Wagtail"
 
 msgid "Community"
 msgstr "Общност"

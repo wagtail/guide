@@ -134,8 +134,8 @@ msgstr "Deixe um comentário abaixo para nos ajudar a melhorar."
 msgid "Submit"
 msgstr "Enviar"
 
-msgid "About"
-msgstr "Sobre"
+msgid "About Wagtail"
+msgstr "Sobre o Wagtail"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail e IA"
@@ -160,6 +160,9 @@ msgstr "Documentação técnica"
 
 msgid "Packages"
 msgstr "Pacotes"
+
+msgid "Wagtail API docs"
+msgstr "Documentação da API do Wagtail"
 
 msgid "Community"
 msgstr "Comunidade"

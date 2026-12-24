@@ -134,8 +134,8 @@ msgstr "ช่วยเราปรับปรุงด้วยการทิ
 msgid "Submit"
 msgstr "ส่ง"
 
-msgid "About"
-msgstr "เกี่ยวกับ"
+msgid "About Wagtail"
+msgstr "เกี่ยวกับ Wagtail"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail และ AI"
@@ -160,6 +160,9 @@ msgstr "เอกสารสําหรับผู้พัฒนา"
 
 msgid "Packages"
 msgstr "แพ็คเกจโปรแกรม"
+
+msgid "Wagtail API docs"
+msgstr "เอกสาร API ของ Wagtail"
 
 msgid "Community"
 msgstr "สังคม"

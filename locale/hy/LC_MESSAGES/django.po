@@ -134,8 +134,8 @@ msgstr "Օգնեք մեզ բարելավել՝ թողնելով մեկնաբան
 msgid "Submit"
 msgstr "Ուղարկել"
 
-msgid "About"
-msgstr "Նախագծի մասին"
+msgid "About Wagtail"
+msgstr "Wagtail-ի մասին"
 
 msgid "Wagtail and AI"
 msgstr "Wagtail և արհեստական բանականություն"
@@ -160,6 +160,9 @@ msgstr "Գործարարների համար նախատեսված փաստաթղ�
 
 msgid "Packages"
 msgstr "Ծրագրային փաթեթներ"
+
+msgid "Wagtail API docs"
+msgstr "Wagtail API-ի փաստաթղթեր"
 
 msgid "Community"
 msgstr "Համայնք"
