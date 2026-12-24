@@ -122,6 +122,9 @@ msgstr "Nem"
 msgid "Your feedback"
 msgstr "A visszajelzéseid"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Köszönöm a visszajelzést!"
 
@@ -226,6 +229,9 @@ msgstr "Oldalak szűrése"
 
 msgid "No matching pages"
 msgstr "Nem egyeztető oldalak"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Keresés bezárása"

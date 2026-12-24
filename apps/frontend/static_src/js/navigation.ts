@@ -158,6 +158,10 @@ export function initOutline() {
   // Keep tab order in sync with the single-column layout. Move the existing
   // controls so feedback and copy state survive a change in viewport width.
   const syncLayout = () => {
+    const focused = document.activeElement;
+    const movingFocus =
+      focused instanceof HTMLElement &&
+      (sidebar.contains(focused) || contribute.contains(focused));
     if (wide.matches) {
       if (contribute.parentElement !== sidebar) {
         sidebar.append(contribute);
@@ -168,6 +172,15 @@ export function initOutline() {
       tools.after(sidebar);
     }
     if (outline) outline.open = wide.matches;
+
+    // Reparenting a focused control drops focus back to the document.
+    if (movingFocus) {
+      if (outline && !outline.open && outline.contains(focused)) {
+        outline.querySelector('summary')?.focus();
+      } else {
+        focused.focus();
+      }
+    }
   };
   syncLayout();
   wide.addEventListener('change', syncLayout);

@@ -124,6 +124,9 @@ msgstr "Nie"
 msgid "Your feedback"
 msgstr "Twoje opinie"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Dzięki za opinie!"
 
@@ -228,6 +231,9 @@ msgstr "Filtruj strony"
 
 msgid "No matching pages"
 msgstr "Nie ma stron dopasowanych"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Zamknij wyszukiwanie"

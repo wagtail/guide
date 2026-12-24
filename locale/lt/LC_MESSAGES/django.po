@@ -124,6 +124,9 @@ msgstr "Ne"
 msgid "Your feedback"
 msgstr "Jūsų atsiliepimai"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Ačiū už atsiliepimą!"
 
@@ -228,6 +231,9 @@ msgstr "Filtruoti puslapius"
 
 msgid "No matching pages"
 msgstr "Nėra atitinkamų puslapių"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Uždaryti paiešką"

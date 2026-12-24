@@ -5,6 +5,10 @@
   $row-spacing: ($gutter * 2);
   $meta-color: light-dark($color--grey, $color--light-teal);
 
+  &__error {
+    margin: 0 0.625rem 0.625rem;
+  }
+
   &__count {
     font-size: var(--font-size-s);
     top: $gutter;

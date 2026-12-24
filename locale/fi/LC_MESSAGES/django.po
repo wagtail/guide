@@ -122,6 +122,9 @@ msgstr "Ei"
 msgid "Your feedback"
 msgstr "Sinun palautesi"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Kiitos palautuksestanne!"
 
@@ -226,6 +229,9 @@ msgstr "Suodata sivuja"
 
 msgid "No matching pages"
 msgstr "Ei yhtäläisiä sivuja"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Sulje haku"

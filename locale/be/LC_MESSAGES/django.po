@@ -124,6 +124,9 @@ msgstr "Не"
 msgid "Your feedback"
 msgstr "Вашы водгукі"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Дзякуй за водгукі!"
 
@@ -228,6 +231,9 @@ msgstr "Фільтраваць старонкі"
 
 msgid "No matching pages"
 msgstr "Ніякіх супадаючых старонак"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Закрыць пошук"

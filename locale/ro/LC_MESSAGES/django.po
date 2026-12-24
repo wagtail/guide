@@ -124,6 +124,9 @@ msgstr "Nu"
 msgid "Your feedback"
 msgstr "Feedback-ul tău"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Mulţumesc pentru feedback!"
 
@@ -228,6 +231,9 @@ msgstr "Filtrează paginile"
 
 msgid "No matching pages"
 msgstr "Nu există pagini corespunzătoare"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Închide căutarea"

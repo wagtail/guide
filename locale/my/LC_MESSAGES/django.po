@@ -122,6 +122,9 @@ msgstr "မဟုတ်"
 msgid "Your feedback"
 msgstr "သင့်ရဲ့ ပြန်ကြားချက်"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "ခင်ဗျားရဲ့ အပြန်အလှန် သုံးသပ်ချက်အတွက် ကျေးဇူးပါ။"
 
@@ -226,6 +229,9 @@ msgstr "စာမျက်နှာများကို စစ်ထုတ်�
 
 msgid "No matching pages"
 msgstr "ကိုက်ညီတဲ့ စာမျက်နှာတွေ မရှိဘူး။"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "ရှာဖွေမှုကို ပိတ်ပါ"

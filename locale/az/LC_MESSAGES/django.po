@@ -126,6 +126,9 @@ msgstr "Yox"
 msgid "Your feedback"
 msgstr "Sizin rəyləriniz"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Qaydalarınız üçün təşəkkür edirəm!"
 
@@ -230,6 +233,9 @@ msgstr "Səhifələri süzgəcdən keçir"
 
 msgid "No matching pages"
 msgstr "Müqayisəli səhifə yoxdur"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Axtarışı bağla"

@@ -122,6 +122,9 @@ msgstr "Όχι"
 msgid "Your feedback"
 msgstr "Τα σχόλιά σας"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Σ' ευχαριστώ για το σχόλιο!"
 
@@ -226,6 +229,9 @@ msgstr "Φιλτράρισμα σελίδων"
 
 msgid "No matching pages"
 msgstr "Χωρίς παρόμοιες σελίδες"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Κλείσιμο αναζήτησης"

@@ -125,6 +125,9 @@ msgstr "Hayır"
 msgid "Your feedback"
 msgstr "Sizin geri bildirimleriniz"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Yorumlarınız için teşekkürler!"
 
@@ -229,6 +232,9 @@ msgstr "Sayfaları filtrele"
 
 msgid "No matching pages"
 msgstr "Eşleşen sayfalar yok"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Aramayı kapat"

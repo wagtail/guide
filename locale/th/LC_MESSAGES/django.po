@@ -122,6 +122,9 @@ msgstr "ไม่ใช่"
 msgid "Your feedback"
 msgstr "ความคิดเห็นของคุณ"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "ขอบคุณสําหรับความคิดเห็นของคุณ!"
 
@@ -226,6 +229,9 @@ msgstr "กรองหน้า"
 
 msgid "No matching pages"
 msgstr "ไม่มีหน้าที่ตรงกัน"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "ปิดการค้นหา"

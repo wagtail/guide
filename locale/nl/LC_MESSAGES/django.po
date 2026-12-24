@@ -122,6 +122,9 @@ msgstr "Nee"
 msgid "Your feedback"
 msgstr "Jouw feedback"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Bedankt voor je feedback!"
 
@@ -226,6 +229,9 @@ msgstr "Pagina’s filteren"
 
 msgid "No matching pages"
 msgstr "Geen overeenkomstige pagina's"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Zoeken sluiten"

@@ -122,6 +122,9 @@ msgstr "Ez"
 msgid "Your feedback"
 msgstr "Zure iritzia"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Eskerrik asko zure iritziagatik!"
 
@@ -226,6 +229,9 @@ msgstr "Iragazi orriak"
 
 msgid "No matching pages"
 msgstr "Ez dago orrialdirik"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Itxi bilaketa"

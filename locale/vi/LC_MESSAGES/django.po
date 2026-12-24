@@ -123,6 +123,9 @@ msgstr "Không"
 msgid "Your feedback"
 msgstr "Những phản hồi của bạn"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Cảm ơn phản hồi của anh!"
 
@@ -227,6 +230,9 @@ msgstr "Lọc trang"
 
 msgid "No matching pages"
 msgstr "Không có trang phù hợp"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Đóng tìm kiếm"

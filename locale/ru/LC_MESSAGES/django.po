@@ -124,6 +124,9 @@ msgstr "Нет"
 msgid "Your feedback"
 msgstr "Ваша обратная связь"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Спасибо за обратную связь!"
 
@@ -228,6 +231,9 @@ msgstr "Фильтр страниц"
 
 msgid "No matching pages"
 msgstr "Никаких совпадающих страниц"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Закрыть поиск"

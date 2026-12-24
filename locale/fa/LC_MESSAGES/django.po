@@ -122,6 +122,9 @@ msgstr "خیر"
 msgid "Your feedback"
 msgstr "بازخورد شما"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "ممنون از بازخوردتون!"
 
@@ -226,6 +229,9 @@ msgstr "فیلتر کردن صفحه‌ها"
 
 msgid "No matching pages"
 msgstr "هیچ صفحه مشابهی وجود ندارد"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "بستن جستجو"

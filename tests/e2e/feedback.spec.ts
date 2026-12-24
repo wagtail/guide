@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 
 import type {
   Feedback,
@@ -147,4 +147,40 @@ test.describe('touch', () => {
       feedback_text: 'Needs clearer examples',
     });
   });
+});
+
+test('failed votes and comments can be retried without losing input', async ({
+  page,
+}) => {
+  await page.goto(contentPage);
+  const status = page.getByRole('status', { name: 'Your feedback' });
+  const vote = page.getByRole('button', { name: 'Yes', exact: true });
+  const comment = page.getByRole('textbox', { name: 'Your feedback' });
+  const submit = page.getByRole('button', { name: 'Submit', exact: true });
+
+  const failSubmission = async (button: Locator) => {
+    await page.route(
+      `**${contentPage}`,
+      (route) => route.fulfill({ status: 503 }),
+      { times: 1 },
+    );
+    await button.press('Enter');
+    await expect(status).toHaveText(
+      'Could not send feedback. Please try again.',
+    );
+    await expect(button).toBeFocused();
+  };
+
+  const retry = async (button: Locator) => {
+    await button.press('Enter');
+    await expect(status).toHaveText('Thanks for your feedback!');
+    await expect(status).toBeFocused();
+  };
+
+  await failSubmission(vote);
+  await retry(vote);
+  await comment.fill('More examples');
+  await failSubmission(submit);
+  await expect(comment).toHaveValue('More examples');
+  await retry(submit);
 });

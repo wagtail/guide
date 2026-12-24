@@ -122,6 +122,9 @@ msgstr "Non"
 msgid "Your feedback"
 msgstr "Feedback ou"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "Mèsi pou kòmantè ou!"
 
@@ -226,6 +229,9 @@ msgstr "Filtre paj yo"
 
 msgid "No matching pages"
 msgstr "Pa gen paj matche"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "Fèmen rechèch la"

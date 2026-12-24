@@ -123,6 +123,9 @@ msgstr "לא"
 msgid "Your feedback"
 msgstr "התגובה שלך"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "תודה על התגובה שלך!"
 
@@ -227,6 +230,9 @@ msgstr "סינון דפים"
 
 msgid "No matching pages"
 msgstr "אין דפים מתאימים"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "סגירת החיפוש"

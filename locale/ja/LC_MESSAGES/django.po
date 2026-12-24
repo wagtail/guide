@@ -122,6 +122,9 @@ msgstr "いいえ"
 msgid "Your feedback"
 msgstr "あなたの反省"
 
+msgid "Could not send feedback. Please try again."
+msgstr ""
+
 msgid "Thanks for your feedback!"
 msgstr "感想ありがとうございました!"
 
@@ -226,6 +229,9 @@ msgstr "ページを絞り込む"
 
 msgid "No matching pages"
 msgstr "一致するページはありません"
+
+msgid "Suggestions unavailable. Press Enter to search."
+msgstr ""
 
 msgid "Close search"
 msgstr "検索を閉じる"
