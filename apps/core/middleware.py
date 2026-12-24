@@ -11,6 +11,7 @@ from django.utils import translation
 from django.utils.cache import patch_vary_headers
 from wagtail.contrib.redirects.middleware import get_redirect as get_wagtail_redirect
 from wagtail.contrib.redirects.models import Redirect
+from wagtail.coreutils import get_supported_content_language_variant
 from wagtail.models import Site
 
 from apps.core import redirects
@@ -23,7 +24,7 @@ DOCS_STYLE_LATEST_PATTERN = re.compile(r"^/(?P<lang>[a-z-]+)/latest(?P<rest>/.*)
 
 def route_page(request, path):
     """
-    Route `path` in the active language.
+    Route `path` in the active language, if it has a live homepage.
 
     Like `Page.route_for_request`, without caching the result on the request,
     so routes can be compared across languages.
@@ -31,9 +32,13 @@ def route_page(request, path):
     site = Site.find_for_request(request)
     if site is None:
         return None
+    root_page = site.root_page.localized.specific
+    language = get_supported_content_language_variant(translation.get_language())
+    if root_page.locale.language_code != language:
+        return None
     path_components = [component for component in path.split("/") if component]
     try:
-        return site.root_page.localized.specific.route(request, path_components)
+        return root_page.route(request, path_components)
     except Http404:
         return None
 

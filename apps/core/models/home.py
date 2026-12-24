@@ -34,31 +34,31 @@ class HomePage(MarkdownRouteMixin, Page):
         APIField("sections", writable=True),
     ]
 
-    def is_language_fallback(self):
+    def is_language_fallback(self, request):
         """
-        Whether Wagtail routed to this homepage for another language.
+        Whether Wagtail routed a URL in another language to this homepage.
 
         `Page.localized` falls back to the default language's homepage when the
-        active language has no live homepage, which would serve every
-        default-language page again under that language's URL prefix.
+        URL's language has no live homepage, which would serve every
+        default-language page again under that language's prefix. Only the URL
+        counts: the API routes from this homepage whatever the active language.
         """
-        language = translation.get_language()
+        language = translation.get_language_from_path(request.path_info)
         if not language:
             return False
-        try:
-            language_code = get_supported_content_language_variant(language)
-        except LookupError:
-            return False
-        return language_code != self.locale.language_code
+        return (
+            get_supported_content_language_variant(language)
+            != self.locale.language_code
+        )
 
     def route(self, request, path_components):
-        if self.is_language_fallback():
+        if self.is_language_fallback(request):
             raise Http404
         return super().route(request, path_components)
 
     def get_fallback_pages(self, request, path_components):
-        if self.is_language_fallback():
-            # The active language has no homepage, so offer every other one.
+        if self.is_language_fallback(request):
+            # The URL's language has no homepage, so offer every other one.
             translations = self.get_translations(inclusive=True)
         elif self.locale.language_code == settings.LANGUAGE_CODE:
             # No fallback for main locale.

@@ -1,7 +1,8 @@
 from http import HTTPStatus
 
 from django.conf import settings
-from django.test import TestCase
+from django.test import RequestFactory, TestCase
+from django.utils import translation
 from wagtail.models import Site
 
 from apps.core.factories import ContentPageFactory, HomePageFactory, LocaleFactory
@@ -142,3 +143,11 @@ class TestLanguageWithoutHomePage(TestCase):
     def test_default_language_pages_are_still_served(self):
         response = self.client.get(self.page_en.url)
         self.assertEqual(response.status_code, HTTPStatus.OK)
+
+    def test_routing_outside_language_prefixes(self):
+        # The API's `find` endpoints route from the default site root, in
+        # whichever language the request activates.
+        request = RequestFactory().get("/api/v3-preview/pages/find/")
+        with translation.override("de"):
+            result = self.home_en.route(request, ["only-in-english"])
+        self.assertEqual(result.page.pk, self.page_en.pk)
