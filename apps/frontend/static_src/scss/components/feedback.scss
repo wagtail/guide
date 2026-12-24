@@ -69,7 +69,7 @@
   &__form-textarea {
     width: 100%;
     border-radius: $border-radius--m;
-    border: 1px solid $color--off-black;
+    border: 1px solid var(--muted);
     margin-bottom: ($gutter * 0.5);
   }
 
